@@ -10,6 +10,7 @@ import {
   SALVACION_DEF,
   nivelLabel,
 } from "@/lib/dnd";
+import SpellAreaDiagram from "@/components/SpellAreaDiagram";
 
 function Dato({ etiqueta, children }) {
   return (
@@ -195,6 +196,8 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
               {spell.materiales}
             </p>
           ) : null}
+
+          <SpellAreaDiagram spell={spell} unidad={unidad} />
 
           <div className="filete my-5" />
 

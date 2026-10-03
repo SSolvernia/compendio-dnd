@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "srd:extract": "node scripts/extract-srd.mjs && node scripts/slice-srd.mjs",
-    "srd:build": "node scripts/assemble-classes.mjs && node scripts/validate-srd.mjs"
+    "srd:build": "node scripts/assemble-classes.mjs && node scripts/validate-srd.mjs",
+    "spells:areas": "node scripts/derive-spell-areas.mjs"
   },
   "dependencies": {
     "next": "^16.0.10",
