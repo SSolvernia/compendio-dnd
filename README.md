@@ -27,7 +27,7 @@ Producción: `npm run build && npm start`.
 
 ## Stack
 
-- **Next.js 16** (App Router) + **React 19**
+- **Next.js 16.5** (App Router) + **React 19.3**
 - **Tailwind CSS v4**
 - Datos estáticos en `src/data/` · filtrado y acordeones con `useState`/`useMemo` (sin `useEffect`)
 
