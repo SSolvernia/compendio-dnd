@@ -1,0 +1,39 @@
+{
+  "draconido": [
+    { "nombre": "Ataque de aliento", "rasgo": "Ataque de aliento", "tipo": "ataque", "nivel": 1, "hastaNivel": 4, "usos": "{competencia}/descanso largo", "resumen": "Sustituye un ataque: cono de 4,5 m o línea de 9 × 1,5 m. Salvación de DES CD {cd.CON}; 1d10 del daño de tu linaje (mitad si la supera)." },
+    { "nombre": "Ataque de aliento", "rasgo": "Ataque de aliento", "tipo": "ataque", "nivel": 5, "hastaNivel": 10, "usos": "{competencia}/descanso largo", "resumen": "Sustituye un ataque: cono de 4,5 m o línea de 9 × 1,5 m. Salvación de DES CD {cd.CON}; 2d10 del daño de tu linaje (mitad si la supera)." },
+    { "nombre": "Ataque de aliento", "rasgo": "Ataque de aliento", "tipo": "ataque", "nivel": 11, "hastaNivel": 16, "usos": "{competencia}/descanso largo", "resumen": "Sustituye un ataque: cono de 4,5 m o línea de 9 × 1,5 m. Salvación de DES CD {cd.CON}; 3d10 del daño de tu linaje (mitad si la supera)." },
+    { "nombre": "Ataque de aliento", "rasgo": "Ataque de aliento", "tipo": "ataque", "nivel": 17, "usos": "{competencia}/descanso largo", "resumen": "Sustituye un ataque: cono de 4,5 m o línea de 9 × 1,5 m. Salvación de DES CD {cd.CON}; 4d10 del daño de tu linaje (mitad si la supera)." },
+    { "nombre": "Vuelo dracónico", "rasgo": "Vuelo dracónico", "tipo": "adicional", "nivel": 5, "usos": "1/descanso largo", "resumen": "Te brotan alas espectrales durante 10 minutos: velocidad volando igual a tu velocidad." }
+  ],
+  "enano": [
+    { "nombre": "Afinidad con la piedra", "rasgo": "Afinidad con la piedra", "tipo": "adicional", "nivel": 1, "usos": "{competencia}/descanso largo", "resumen": "Sentido sísmico a 18 m durante 10 minutos mientras toques piedra." }
+  ],
+  "elfo": [
+    { "nombre": "Zancada del elfo de los bosques", "rasgo": "Linaje élfico", "tipo": "movimiento", "nivel": 1, "condicion": "solo elfo de los bosques", "resumen": "Tu velocidad base es de 10,5 m en lugar de 9 m (súmalo tú si es tu linaje)." }
+  ],
+  "gnomo": [
+    { "nombre": "Activar dispositivo mecánico", "rasgo": "Linaje gnomo", "tipo": "adicional", "nivel": 1, "condicion": "solo gnomo de las rocas", "resumen": "Tocas uno de tus dispositivos (hasta 3) para que produzca su efecto de prestidigitación." }
+  ],
+  "goliat": [
+    { "nombre": "Abrasión del fuego", "rasgo": "Linaje gigante", "tipo": "turno", "nivel": 1, "condicion": "gigante de fuego", "usos": "{competencia}/descanso largo", "resumen": "Al acertar un ataque que cause daño, añades 1d10 de daño de fuego." },
+    { "nombre": "Caída de las colinas", "rasgo": "Linaje gigante", "tipo": "turno", "nivel": 1, "condicion": "gigante de las colinas", "usos": "{competencia}/descanso largo", "resumen": "Al acertar un ataque que cause daño a una criatura Grande o menor, puedes derribarla." },
+    { "nombre": "Excursión de las nubes", "rasgo": "Linaje gigante", "tipo": "adicional", "nivel": 1, "condicion": "gigante de las nubes", "usos": "{competencia}/descanso largo", "resumen": "Te teletransportas hasta 9 m a un espacio sin ocupar que veas." },
+    { "nombre": "Frío de la escarcha", "rasgo": "Linaje gigante", "tipo": "turno", "nivel": 1, "condicion": "gigante de escarcha", "usos": "{competencia}/descanso largo", "resumen": "Al acertar un ataque que cause daño, añades 1d6 de frío y reduces su velocidad 3 m hasta el inicio de tu siguiente turno." },
+    { "nombre": "Resistencia de la piedra", "rasgo": "Linaje gigante", "tipo": "reaccion", "nivel": 1, "condicion": "gigante de piedra", "usos": "{competencia}/descanso largo", "resumen": "Cuando recibes daño, tiras 1d12 + {mod.CON} y reduces el daño en ese total." },
+    { "nombre": "Trueno de la tormenta", "rasgo": "Linaje gigante", "tipo": "reaccion", "nivel": 1, "condicion": "gigante de las tormentas", "usos": "{competencia}/descanso largo", "resumen": "Cuando una criatura a 18 m o menos te daña, le causas 1d8 de daño de trueno." },
+    { "nombre": "Forma grande", "rasgo": "Forma grande", "tipo": "adicional", "nivel": 5, "usos": "1/descanso largo", "resumen": "Pasas a tamaño Grande durante 10 minutos: ventaja en pruebas de FUE y +3 m de velocidad." }
+  ],
+  "mediano": [
+    { "nombre": "Agilidad de mediano", "rasgo": "Agilidad de mediano", "tipo": "movimiento", "nivel": 1, "resumen": "Puedes atravesar el espacio de criaturas más grandes que tú, sin detenerte en él." },
+    { "nombre": "Fortuna", "rasgo": "Fortuna", "tipo": "turno", "nivel": 1, "resumen": "Cuando saques un 1 en una prueba con d20, repites la tirada y usas el nuevo resultado." }
+  ],
+  "orco": [
+    { "nombre": "Descarga de adrenalina", "rasgo": "Descarga de adrenalina", "tipo": "adicional", "nivel": 1, "usos": "{competencia}/descanso corto o largo", "resumen": "Haces la acción de Correr y ganas {competencia} PG temporales." },
+    { "nombre": "Aguante incansable", "rasgo": "Aguante incansable", "tipo": "turno", "nivel": 1, "usos": "1/descanso largo", "resumen": "Cuando caes a 0 PG sin morir, puedes quedarte con 1 PG." }
+  ],
+  "humano": [
+    { "nombre": "Inspiración heroica", "rasgo": "Ingenioso", "tipo": "turno", "nivel": 1, "usos": "la recuperas tras cada descanso largo", "resumen": "Gástala para repetir cualquier tirada de dado que hagas; debes usar el nuevo resultado." }
+  ],
+  "tiefling": []
+}

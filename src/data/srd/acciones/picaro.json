@@ -1,0 +1,119 @@
+{
+  "clase": "picaro",
+  "acciones": [
+    {
+      "nombre": "Ataque furtivo",
+      "rasgo": "ataque-furtivo",
+      "tipo": "turno",
+      "nivel": 1,
+      "usos": "1 vez por turno",
+      "condicion": "arma sutil o a distancia; con ventaja, o con un aliado no incapacitado a 1,5 m del objetivo y sin desventaja",
+      "resumen": "Al acertar a una criatura con un arma sutil o a distancia, le infliges {mitadNivel}d6 de daño adicional del mismo tipo que el del arma."
+    },
+    {
+      "nombre": "Maestría con armas",
+      "rasgo": "maestria-con-armas",
+      "tipo": "ataque",
+      "nivel": 1,
+      "resumen": "Al atacar con uno de tus dos tipos de arma elegidos aplicas su propiedad de maestría (p. ej. Mellar con dagas o Molestar con espada corta). Puedes cambiarlos tras un descanso largo."
+    },
+    {
+      "nombre": "Acción astuta",
+      "rasgo": "accion-astuta",
+      "tipo": "adicional",
+      "nivel": 2,
+      "resumen": "Usas tu acción adicional para Correr, Destrabarte o Esconderte."
+    },
+    {
+      "nombre": "Puntería certera",
+      "rasgo": "punteria-certera",
+      "tipo": "adicional",
+      "nivel": 3,
+      "condicion": "no te has movido este turno",
+      "resumen": "Te concedes ventaja en tu siguiente tirada de ataque de este turno. Después, tu velocidad es 0 hasta el final del turno."
+    },
+    {
+      "nombre": "Esquiva asombrosa",
+      "rasgo": "esquiva-asombrosa",
+      "tipo": "reaccion",
+      "nivel": 5,
+      "resumen": "Cuando un atacante que puedes ver te acierta con una tirada de ataque, reduces a la mitad (redondeando hacia abajo) el daño que te inflige ese ataque."
+    },
+    {
+      "nombre": "Golpe astuto",
+      "rasgo": "golpe-astuto",
+      "tipo": "turno",
+      "nivel": 5,
+      "hastaNivel": 10,
+      "coste": "dados de Ataque furtivo (se retiran antes de tirar)",
+      "condicion": "Tropiezo solo contra criaturas Grandes o menores; Veneno requiere llevar útiles de envenenador",
+      "resumen": "Al infligir daño de Ataque furtivo, cambias dados por un efecto (CD {cd.DES}): Retirada 1d6 (mueves media velocidad sin provocar ataques), Tropiezo 1d6 (salv. DES o derribado), Veneno 1d6 (salv. CON o envenenado)."
+    },
+    {
+      "nombre": "Golpe astuto",
+      "rasgo": "golpe-astuto-mejorado",
+      "tipo": "turno",
+      "nivel": 11,
+      "coste": "dados de Ataque furtivo (se retiran antes de tirar)",
+      "condicion": "Tropiezo solo contra criaturas Grandes o menores; Veneno requiere llevar útiles de envenenador",
+      "resumen": "Al infligir daño de Ataque furtivo, renuncias a dados para añadir hasta dos efectos (CD {cd.DES}): Retirada 1d6, Tropiezo 1d6 (salv. DES o derribado), Veneno 1d6 (salv. CON o envenenado 1 min)."
+    },
+    {
+      "nombre": "Golpes taimados",
+      "rasgo": "golpes-taimados",
+      "tipo": "turno",
+      "nivel": 14,
+      "coste": "dados de Ataque furtivo (se retiran antes de tirar)",
+      "resumen": "Nuevas opciones de Golpe astuto (CD {cd.DES}): Confundir 2d6 (salv. CON o en su turno solo se mueve, actúa o usa acción adicional), Ofuscar 3d6 (salv. DES o cegado), Noquear 6d6 (salv. CON o inconsciente)."
+    },
+    {
+      "nombre": "Golpe de suerte",
+      "rasgo": "golpe-de-suerte",
+      "tipo": "turno",
+      "nivel": 20,
+      "usos": "1 · recuperas en descanso corto o largo",
+      "resumen": "Si fallas una prueba con d20, conviertes el resultado del dado en un 20."
+    }
+  ],
+  "subclases": {
+    "ladron": [
+      {
+        "nombre": "Balconero",
+        "rasgo": "balconero",
+        "tipo": "movimiento",
+        "nivel": 3,
+        "resumen": "Tienes una velocidad trepando igual a tu velocidad y calculas la distancia de tus saltos con Destreza en lugar de Fuerza."
+      },
+      {
+        "nombre": "Manos rápidas",
+        "rasgo": "manos-rapidas",
+        "tipo": "adicional",
+        "nivel": 3,
+        "resumen": "Haces una prueba de Destreza (Juego de manos) para robar a alguien, forzar una cerradura o desarmar una trampa con herramientas de ladrón, o usas Utilizar o Magia para activar un objeto mágico."
+      },
+      {
+        "nombre": "Sigilo supremo",
+        "rasgo": "sigilo-supremo",
+        "tipo": "turno",
+        "nivel": 9,
+        "coste": "1d6 de Ataque furtivo",
+        "resumen": "Nueva opción de Golpe astuto, Ataque sigiloso: si eres invisible por haberte escondido, el ataque no rompe la invisibilidad si acabas el turno tras cobertura de tres cuartos o completa."
+      },
+      {
+        "nombre": "Usar objetos mágicos",
+        "rasgo": "usar-objetos-magicos",
+        "tipo": "accion",
+        "nivel": 13,
+        "resumen": "Usas cualquier pergamino de conjuro con INT como aptitud; si es de nivel 2+, antes superas INT (Conocimiento arcano) CD 10 + nivel o se desintegra. Al gastar cargas, con un 6 en 1d6 no se gastan."
+      },
+      {
+        "nombre": "Reflejos de ladrón",
+        "rasgo": "reflejos-de-ladron",
+        "tipo": "turno",
+        "nivel": 17,
+        "condicion": "primer asalto del combate",
+        "resumen": "En el primer asalto de cada combate juegas dos turnos: uno con tu iniciativa normal y otro con tu iniciativa menos 10."
+      }
+    ]
+  }
+}

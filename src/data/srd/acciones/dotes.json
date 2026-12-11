@@ -1,0 +1,38 @@
+{
+  "alerta": [
+    { "nombre": "Intercambio de iniciativa", "tipo": "turno", "resumen": "Justo después de tirar iniciativa, puedes intercambiarla con un aliado dispuesto (ninguno incapacitado)." }
+  ],
+  "atacante-salvaje": [
+    { "nombre": "Atacante salvaje", "tipo": "turno", "usos": "1/turno", "resumen": "Al acertar con un arma, tiras dos veces sus dados de daño y te quedas con el resultado que prefieras." }
+  ],
+  "apresador": [
+    { "nombre": "Golpear y agarrar", "tipo": "ataque", "usos": "1/turno", "resumen": "Al acertar un ataque sin armas con la acción de Atacar, aplicas a la vez daño y agarre. Ventaja al atacar a quien agarras; moverlo no te cuesta movimiento extra." }
+  ],
+  "combate-con-dos-armas": [
+    { "nombre": "Combate con dos armas", "tipo": "turno", "resumen": "Sumas tu modificador de característica al daño del ataque extra de la propiedad ligera." }
+  ],
+  "tiro-con-arco": [
+    { "nombre": "Tiro con arco", "tipo": "turno", "resumen": "+2 a las tiradas de ataque con armas a distancia (ya incluido en tus ataques)." }
+  ],
+  "combate-con-armas-a-dos-manos": [
+    { "nombre": "Combate con armas a dos manos", "tipo": "turno", "resumen": "Con un arma cuerpo a cuerpo a dos manos o versátil empuñada a dos manos, los 1 y 2 de los dados de daño cuentan como 3." }
+  ],
+  "don-de-la-pericia-en-combate": [
+    { "nombre": "Precisión sin igual", "tipo": "turno", "usos": "1 hasta el inicio de tu siguiente turno", "resumen": "Cuando falles una tirada de ataque, puedes convertirla en acierto." }
+  ],
+  "don-del-ataque-imparable": [
+    { "nombre": "Golpe arrollador", "tipo": "turno", "resumen": "Con un 20 natural, daño extra igual a la puntuación aumentada por la dote. Tu daño contundente, cortante y perforante ignora la resistencia." }
+  ],
+  "don-del-destino": [
+    { "nombre": "Mejorar el destino", "tipo": "turno", "usos": "1 hasta tirar iniciativa o descanso", "resumen": "Cuando tú u otra criatura a 18 m superéis o falléis una prueba con d20, sumas o restas 2d4." }
+  ],
+  "don-del-espiritu-de-la-noche": [
+    { "nombre": "Fusionarse con las sombras", "tipo": "adicional", "resumen": "En luz tenue u oscuridad te vuelves invisible hasta que hagas una acción, acción adicional o reacción." }
+  ],
+  "don-del-recuerdo-de-conjuros": [
+    { "nombre": "Lanzamiento gratuito", "tipo": "turno", "resumen": "Al lanzar con un espacio de nivel 1–4, tira 1d4: si coincide con el nivel del espacio, no lo gastas." }
+  ],
+  "don-del-viaje-dimensional": [
+    { "nombre": "Pasos desplazadores", "tipo": "movimiento", "resumen": "Justo después de hacer la acción de Atacar o la de Magia, te teletransportas hasta 9 m a un espacio que veas." }
+  ]
+}

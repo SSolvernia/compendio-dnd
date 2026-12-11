@@ -1,0 +1,180 @@
+{
+  "clase": "guerrero",
+  "acciones": [
+    {
+      "nombre": "Maestría con armas",
+      "rasgo": "maestria-con-armas",
+      "tipo": "ataque",
+      "nivel": 1,
+      "resumen": "Al atacar con un tipo de arma que hayas elegido, aplicas su propiedad de maestría. Eliges 3 tipos (4 en nivel 4, 5 en nivel 10, 6 en nivel 16) y puedes cambiar uno tras un descanso largo."
+    },
+    {
+      "nombre": "Tomar aliento",
+      "rasgo": "tomar-aliento",
+      "tipo": "adicional",
+      "nivel": 1,
+      "hastaNivel": 3,
+      "usos": "2 · recuperas 1 en descanso corto y todos en largo",
+      "resumen": "Recobras fuerzas y recuperas 1d10 + {nivel} puntos de golpe."
+    },
+    {
+      "nombre": "Tomar aliento",
+      "rasgo": "tomar-aliento",
+      "tipo": "adicional",
+      "nivel": 4,
+      "hastaNivel": 4,
+      "usos": "3 · recuperas 1 en descanso corto y todos en largo",
+      "resumen": "Recobras fuerzas y recuperas 1d10 + {nivel} puntos de golpe."
+    },
+    {
+      "nombre": "Tomar aliento",
+      "rasgo": "tomar-aliento",
+      "tipo": "adicional",
+      "nivel": 5,
+      "hastaNivel": 9,
+      "usos": "3 · recuperas 1 en descanso corto y todos en largo",
+      "resumen": "Recuperas 1d10 + {nivel} puntos de golpe y, gracias a Desplazamiento táctico, puedes moverte hasta la mitad de tu velocidad sin provocar ataques de oportunidad."
+    },
+    {
+      "nombre": "Tomar aliento",
+      "rasgo": "tomar-aliento",
+      "tipo": "adicional",
+      "nivel": 10,
+      "usos": "4 · recuperas 1 en descanso corto y todos en largo",
+      "resumen": "Recuperas 1d10 + {nivel} puntos de golpe y, gracias a Desplazamiento táctico, puedes moverte hasta la mitad de tu velocidad sin provocar ataques de oportunidad."
+    },
+    {
+      "nombre": "Mente táctica",
+      "rasgo": "mente-tactica",
+      "tipo": "turno",
+      "nivel": 2,
+      "coste": "1 uso de Tomar aliento",
+      "resumen": "Sin gastar acción ni reacción: cuando falles una prueba de característica, tiras 1d10 y lo sumas. Si aun así fallas, no gastas el uso."
+    },
+    {
+      "nombre": "Acción súbita",
+      "rasgo": "accion-subita",
+      "tipo": "turno",
+      "nivel": 2,
+      "hastaNivel": 16,
+      "usos": "1 · recuperas en descanso corto o largo",
+      "resumen": "Durante tu turno puedes llevar a cabo una acción más, que no puede ser la acción de Magia."
+    },
+    {
+      "nombre": "Acción súbita",
+      "rasgo": "accion-subita",
+      "tipo": "turno",
+      "nivel": 17,
+      "usos": "2 (máx. 1 por turno) · recuperas en descanso corto o largo",
+      "resumen": "Durante tu turno puedes llevar a cabo una acción más, que no puede ser la acción de Magia."
+    },
+    {
+      "nombre": "Ataque adicional",
+      "rasgo": "ataque-adicional",
+      "tipo": "ataque",
+      "nivel": 5,
+      "hastaNivel": 10,
+      "ataques": 2,
+      "resumen": "Cuando llevas a cabo la acción de Atacar en tu turno, haces dos ataques en lugar de uno."
+    },
+    {
+      "nombre": "Dos ataques adicionales",
+      "rasgo": "dos-ataques-adicionales",
+      "tipo": "ataque",
+      "nivel": 11,
+      "hastaNivel": 19,
+      "ataques": 3,
+      "resumen": "Cuando llevas a cabo la acción de Atacar en tu turno, haces tres ataques en lugar de uno."
+    },
+    {
+      "nombre": "Tres ataques adicionales",
+      "rasgo": "tres-ataques-adicionales",
+      "tipo": "ataque",
+      "nivel": 20,
+      "ataques": 4,
+      "resumen": "Cuando llevas a cabo la acción de Atacar en tu turno, haces cuatro ataques en lugar de uno."
+    },
+    {
+      "nombre": "Indómito",
+      "rasgo": "indomito",
+      "tipo": "turno",
+      "nivel": 9,
+      "hastaNivel": 12,
+      "usos": "1 · recuperas en descanso largo",
+      "resumen": "Sin gastar acción ni reacción: si fallas una tirada de salvación, la repites sumando +{nivel} y te quedas con el nuevo resultado."
+    },
+    {
+      "nombre": "Indómito",
+      "rasgo": "indomito",
+      "tipo": "turno",
+      "nivel": 13,
+      "hastaNivel": 16,
+      "usos": "2 · recuperas en descanso largo",
+      "resumen": "Sin gastar acción ni reacción: si fallas una tirada de salvación, la repites sumando +{nivel} y te quedas con el nuevo resultado."
+    },
+    {
+      "nombre": "Indómito",
+      "rasgo": "indomito",
+      "tipo": "turno",
+      "nivel": 17,
+      "usos": "3 · recuperas en descanso largo",
+      "resumen": "Sin gastar acción ni reacción: si fallas una tirada de salvación, la repites sumando +{nivel} y te quedas con el nuevo resultado."
+    },
+    {
+      "nombre": "Maestro táctico",
+      "rasgo": "maestro-tactico",
+      "tipo": "ataque",
+      "nivel": 9,
+      "resumen": "Al atacar con un arma cuya maestría dominas, puedes cambiar su propiedad de maestría para ese ataque por debilitar, empujar o ralentizar."
+    },
+    {
+      "nombre": "Ataques estudiados",
+      "rasgo": "ataques-estudiados",
+      "tipo": "ataque",
+      "nivel": 13,
+      "resumen": "Si fallas una tirada de ataque contra una criatura, tienes ventaja en tu siguiente tirada de ataque contra ella antes del final de tu siguiente turno."
+    }
+  ],
+  "subclases": {
+    "campeon": [
+      {
+        "nombre": "Atleta sobresaliente",
+        "rasgo": "atleta-sobresaliente",
+        "tipo": "movimiento",
+        "nivel": 3,
+        "resumen": "Justo después de causar un crítico, puedes moverte hasta la mitad de tu velocidad sin provocar ataques de oportunidad. Además, tienes ventaja en iniciativa y en Fuerza (Atletismo)."
+      },
+      {
+        "nombre": "Crítico mejorado",
+        "rasgo": "critico-mejorado",
+        "tipo": "ataque",
+        "nivel": 3,
+        "hastaNivel": 14,
+        "resumen": "Tus tiradas de ataque con armas y tus ataques sin armas causan un crítico con un 19 o 20 en el d20."
+      },
+      {
+        "nombre": "Crítico superior",
+        "rasgo": "critico-superior",
+        "tipo": "ataque",
+        "nivel": 15,
+        "resumen": "Tus tiradas de ataque con armas y tus ataques sin armas causan un crítico con un 18, 19 o 20 en el d20."
+      },
+      {
+        "nombre": "Guerrero heroico",
+        "rasgo": "guerrero-heroico",
+        "tipo": "turno",
+        "nivel": 10,
+        "condicion": "en combate",
+        "resumen": "Si empiezas tu turno sin inspiración heroica, puedes otorgártela."
+      },
+      {
+        "nombre": "Superviviente",
+        "rasgo": "superviviente",
+        "tipo": "turno",
+        "nivel": 18,
+        "condicion": "maltrecho y con al menos 1 PG",
+        "resumen": "Al principio de cada uno de tus turnos recuperas 5 + {mod.CON} puntos de golpe. Además, en las salvaciones contra muerte tienes ventaja y un 18–20 cuenta como un 20."
+      }
+    ]
+  }
+}

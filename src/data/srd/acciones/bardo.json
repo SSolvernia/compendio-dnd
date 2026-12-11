@@ -1,0 +1,83 @@
+{
+  "clase": "bardo",
+  "acciones": [
+    {
+      "nombre": "Inspiración bárdica",
+      "rasgo": "inspiracion-bardica",
+      "tipo": "adicional",
+      "nivel": 1,
+      "hastaNivel": 4,
+      "usos": "{mod.CAR} (mín. 1) · descanso largo",
+      "resumen": "Das a una criatura a 18 m o menos que pueda verte u oírte un dado de Inspiración bárdica (d6). Durante 1 hora, cuando falle una prueba d20, puede tirarlo y sumarlo."
+    },
+    {
+      "nombre": "Inspiración bárdica",
+      "rasgo": "inspiracion-bardica",
+      "tipo": "adicional",
+      "nivel": 5,
+      "hastaNivel": 9,
+      "usos": "{mod.CAR} (mín. 1) · descanso corto o largo · gasta un espacio de conjuro para recuperar 1",
+      "resumen": "Das a una criatura a 18 m o menos que pueda verte u oírte un dado de Inspiración bárdica (d8). Durante 1 hora, cuando falle una prueba d20, puede tirarlo y sumarlo."
+    },
+    {
+      "nombre": "Inspiración bárdica",
+      "rasgo": "inspiracion-bardica",
+      "tipo": "adicional",
+      "nivel": 10,
+      "hastaNivel": 14,
+      "usos": "{mod.CAR} (mín. 1) · descanso corto o largo · gasta un espacio de conjuro para recuperar 1",
+      "resumen": "Das a una criatura a 18 m o menos que pueda verte u oírte un dado de Inspiración bárdica (d10). Durante 1 hora, cuando falle una prueba d20, puede tirarlo y sumarlo."
+    },
+    {
+      "nombre": "Inspiración bárdica",
+      "rasgo": "inspiracion-bardica",
+      "tipo": "adicional",
+      "nivel": 15,
+      "hastaNivel": 17,
+      "usos": "{mod.CAR} (mín. 1) · descanso corto o largo · gasta un espacio de conjuro para recuperar 1",
+      "resumen": "Das a una criatura a 18 m o menos que pueda verte u oírte un dado de Inspiración bárdica (d12). Durante 1 hora, cuando falle una prueba d20, puede tirarlo y sumarlo."
+    },
+    {
+      "nombre": "Inspiración bárdica",
+      "rasgo": "inspiracion-bardica",
+      "tipo": "adicional",
+      "nivel": 18,
+      "usos": "{mod.CAR} (mín. 1) · descanso corto o largo · gasta un espacio de conjuro para recuperar 1 · al tirar iniciativa recuperas hasta tener 2",
+      "resumen": "Das a una criatura a 18 m o menos que pueda verte u oírte un dado de Inspiración bárdica (d12). Durante 1 hora, cuando falle una prueba d20, puede tirarlo y sumarlo."
+    },
+    {
+      "nombre": "Contraencantamiento",
+      "rasgo": "contraencantamiento",
+      "tipo": "reaccion",
+      "nivel": 7,
+      "resumen": "Cuando tú o una criatura a 9 m o menos falláis una salvación contra un efecto que asusta o hechiza, repetís la tirada con ventaja."
+    },
+    {
+      "nombre": "Palabras de creación",
+      "rasgo": "palabras-de-creacion",
+      "tipo": "accion",
+      "nivel": 20,
+      "resumen": "Siempre tienes preparados palabra de poder: sanar y palabra de poder: matar; al lanzar uno puedes afectar a una segunda criatura a 3 m o menos del primer objetivo."
+    }
+  ],
+  "subclases": {
+    "colegio-del-conocimiento": [
+      {
+        "nombre": "Palabras cortantes",
+        "rasgo": "palabras-cortantes",
+        "tipo": "reaccion",
+        "nivel": 3,
+        "coste": "1 uso de Inspiración bárdica",
+        "resumen": "Cuando una criatura que ves a 18 m o menos hace una tirada de daño o tiene éxito en una prueba o un ataque, tiras tu dado de Inspiración bárdica y restas el resultado a su tirada."
+      },
+      {
+        "nombre": "Habilidad sin parangón",
+        "rasgo": "habilidad-sin-parangon",
+        "tipo": "turno",
+        "nivel": 14,
+        "coste": "1 uso de Inspiración bárdica (no se gasta si sigues fallando)",
+        "resumen": "Cuando fallas una prueba de característica o una tirada de ataque, tiras tu dado de Inspiración bárdica y lo sumas al d20, lo que puede convertir el fallo en éxito."
+      }
+    ]
+  }
+}

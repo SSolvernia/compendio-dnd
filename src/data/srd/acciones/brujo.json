@@ -1,0 +1,131 @@
+{
+  "clase": "brujo",
+  "acciones": [
+    {
+      "nombre": "Arcanum místico",
+      "rasgo": "arcanum-mistico",
+      "tipo": "accion",
+      "nivel": 11,
+      "usos": "1 vez por conjuro de arcanum · descanso largo",
+      "resumen": "Lanzas tu conjuro de arcanum sin gastar espacio: nivel 6 (y nivel 7 desde nivel 13, 8 desde 15 y 9 desde 17)."
+    },
+    {
+      "nombre": "Conjuro de invocación sin espacio",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "accion",
+      "nivel": 1,
+      "condicion": "según tus invocaciones",
+      "resumen": "Lanzas sin espacio el conjuro de tu invocación: armadura de mago, disfrazarse, imagen silenciosa, salto, falsa vida (máx.), levitar, alterar el propio aspecto, invisibilidad (en penumbra) y otros."
+    },
+    {
+      "nombre": "Conjurar arma de pacto",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "adicional",
+      "nivel": 1,
+      "condicion": "invocación Pacto del filo",
+      "resumen": "Conjuras o vinculas un arma cuerpo a cuerpo. Con ella atacas y dañas con CAR ({mod.CAR}), eres competente y puedes causar daño necrótico, psíquico o radiante."
+    },
+    {
+      "nombre": "Filo sediento",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "ataque",
+      "nivel": 5,
+      "hastaNivel": 11,
+      "ataques": 2,
+      "condicion": "invocación Filo sediento; solo con tu arma de pacto",
+      "resumen": "Cuando llevas a cabo la acción de Atacar con tu arma de pacto, haces dos ataques en lugar de uno."
+    },
+    {
+      "nombre": "Hoja devoradora",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "ataque",
+      "nivel": 12,
+      "ataques": 3,
+      "condicion": "invocación Hoja devoradora; solo con tu arma de pacto",
+      "resumen": "Cuando llevas a cabo la acción de Atacar con tu arma de pacto, haces tres ataques en lugar de uno."
+    },
+    {
+      "nombre": "Castigo arcano / Devorador de vida",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "turno",
+      "nivel": 5,
+      "condicion": "invocación Castigo arcano (nivel 5) o Devorador de vida (nivel 9)",
+      "resumen": "1/turno al acertar con tu arma de pacto. Castigo: gasta un espacio de pacto para +1d8 de fuerza (+1d8 por nivel del espacio) y derribar. Devorador: +1d6 y gastas un dado de golpe para curarte."
+    },
+    {
+      "nombre": "Encontrar familiar",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "accion",
+      "nivel": 1,
+      "condicion": "invocación Pacto de la cadena",
+      "resumen": "Con la acción de Magia lanzas encontrar familiar sin espacio, con formas especiales como diablillo, quasit, pseudodragón o esfinge de las maravillas."
+    },
+    {
+      "nombre": "Ataque del familiar",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "ataque",
+      "nivel": 1,
+      "condicion": "invocación Pacto de la cadena",
+      "resumen": "Al llevar a cabo la acción de Atacar, renuncias a uno de tus ataques para que tu familiar haga un ataque con su reacción."
+    },
+    {
+      "nombre": "Ataque rápido del familiar",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "adicional",
+      "nivel": 5,
+      "condicion": "invocación Inversión del amo de las cadenas",
+      "resumen": "Ordenas a tu familiar que lleve a cabo la acción de Atacar. Puede causar daño necrótico o radiante y usa tu CD {cdConjuros}."
+    },
+    {
+      "nombre": "Proteger al familiar",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "reaccion",
+      "nivel": 5,
+      "condicion": "invocación Inversión del amo de las cadenas",
+      "resumen": "Cuando tu familiar recibe daño, le das resistencia contra ese daño."
+    },
+    {
+      "nombre": "Mirada de las dos mentes",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "adicional",
+      "nivel": 5,
+      "condicion": "invocación Mirada de las dos mentes",
+      "resumen": "Tocas a una criatura voluntaria y percibes por sus sentidos hasta el final de tu siguiente turno (prorrogable con otra acción adicional); puedes lanzar conjuros desde su espacio si está a 18 m."
+    },
+    {
+      "nombre": "Don de las profundidades",
+      "rasgo": "invocaciones-sobrenaturales",
+      "tipo": "movimiento",
+      "nivel": 5,
+      "condicion": "invocación Don de las profundidades",
+      "resumen": "Respiras bajo el agua y tienes velocidad nadando igual a tu velocidad."
+    }
+  ],
+  "subclases": {
+    "patron-infernal": [
+      {
+        "nombre": "Bendición del oscuro",
+        "rasgo": "bendicion-del-oscuro",
+        "tipo": "turno",
+        "nivel": 3,
+        "resumen": "Cuando reduces a 0 PG a un enemigo (o lo hace otra criatura a 3 m de ti), ganas {mod.CAR} + {nivel} PG temporales (mín. 1)."
+      },
+      {
+        "nombre": "La suerte del oscuro",
+        "rasgo": "la-suerte-del-oscuro",
+        "tipo": "turno",
+        "nivel": 6,
+        "usos": "{mod.CAR} (mín. 1) · descanso largo",
+        "resumen": "Cuando haces una prueba de característica o una salvación, tras ver el resultado y antes de sus efectos, sumas 1d10 (una vez por tirada)."
+      },
+      {
+        "nombre": "Arrastrar por el infierno",
+        "rasgo": "arrastrar-por-el-infierno",
+        "tipo": "turno",
+        "nivel": 14,
+        "usos": "1 vez · descanso largo, o gasta un espacio de Magia del pacto para restablecerlo",
+        "resumen": "1/turno al acertar un ataque: el objetivo hace una salvación de CAR ({cdConjuros}) o viaja a los Planos Inferiores; si no es infernal sufre 8d10 psíquico e incapacitado hasta el fin de tu siguiente turno."
+      }
+    ]
+  }
+}

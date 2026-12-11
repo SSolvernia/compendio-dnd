@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { newId } from "@/lib/character/schema";
 import { Section, Label, SelectField, HelpTip } from "./ui";
+import WeaponPicker from "./WeaponPicker";
 
-function newItemId() {
-  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
-  return `obj-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
-}
 
 const COINS = [
   ["pc", "Cobre"],
@@ -65,7 +63,7 @@ export default function Equipment({ character, derived, srd, update }) {
   const addItem = () => {
     const name = itemName.trim();
     if (!name) return;
-    update(["equipment", "items"], [...eq.items, { id: newItemId(), nombre: name, cantidad: 1, peso: 0 }]);
+    update(["equipment", "items"], [...eq.items, { id: newId(), nombre: name, cantidad: 1, peso: 0 }]);
     setItemName("");
   };
 
@@ -122,6 +120,17 @@ export default function Equipment({ character, derived, srd, update }) {
         </HelpTip>
         : {derived.carryingCapacity}
       </p>
+
+      {/* Armas */}
+      <div className="mt-4">
+        <Label>Armas</Label>
+        <WeaponPicker
+          className="mt-1.5"
+          weapons={eq.weapons}
+          catalog={srd.equipment?.armas}
+          onChange={(list) => update(["equipment", "weapons"], list)}
+        />
+      </div>
 
       {/* Objetos */}
       <div className="mt-4">

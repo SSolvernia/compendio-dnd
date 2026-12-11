@@ -2,7 +2,10 @@
 // Estrategia: "stale-while-revalidate" para GET del mismo origen.
 // Permite navegar páginas y assets ya visitados sin conexión.
 
-const CACHE = "compendio-dnd-v1";
+const CACHE = "compendio-dnd-v2";
+
+// Private or per-user routes: always network, never cache.
+const NETWORK_ONLY = [/^\/turno(\/|$)/];
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -26,6 +29,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // solo mismo origen
+  if (NETWORK_ONLY.some((re) => re.test(url.pathname))) return;
 
   event.respondWith(
     (async () => {

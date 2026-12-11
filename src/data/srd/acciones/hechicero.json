@@ -1,0 +1,102 @@
+{
+  "clase": "hechicero",
+  "acciones": [
+    {
+      "nombre": "Hechicería innata",
+      "rasgo": "hechiceria-innata",
+      "tipo": "adicional",
+      "nivel": 1,
+      "hastaNivel": 6,
+      "usos": "2 · recuperas todos en descanso largo",
+      "resumen": "Desatas tu magia durante 1 minuto: la CD de salvación de tus conjuros de hechicero aumenta en 1 y tienes ventaja en las tiradas de ataque de tus conjuros de hechicero."
+    },
+    {
+      "nombre": "Hechicería innata",
+      "rasgo": "encarnacion-magica",
+      "tipo": "adicional",
+      "nivel": 7,
+      "hastaNivel": 19,
+      "usos": "2 · recuperas todos en descanso largo; sin usos, puedes activarla gastando 2 puntos de hechicería",
+      "resumen": "Durante 1 minuto: +1 a la CD de tus conjuros de hechicero, ventaja en sus tiradas de ataque y puedes aplicar hasta dos opciones de metamagia a cada conjuro que lances."
+    },
+    {
+      "nombre": "Hechicería innata",
+      "rasgo": "apoteosis-arcana",
+      "tipo": "adicional",
+      "nivel": 20,
+      "usos": "2 · recuperas todos en descanso largo; sin usos, puedes activarla gastando 2 puntos de hechicería",
+      "resumen": "Durante 1 minuto: +1 a la CD de tus conjuros de hechicero, ventaja en sus ataques, hasta dos metamagias por conjuro y una metamagia por turno sin gastar puntos de hechicería."
+    },
+    {
+      "nombre": "Crear espacio de conjuro",
+      "rasgo": "fuente-de-magia",
+      "tipo": "adicional",
+      "nivel": 2,
+      "usos": "{nivel} puntos de hechicería · recuperas todos en descanso largo",
+      "coste": "2 / 3 / 5 / 6 / 7 puntos de hechicería para un espacio de nivel 1 / 2 / 3 / 4 / 5",
+      "resumen": "Conviertes puntos de hechicería en un espacio de conjuro (nivel 5 como máximo; necesitas nivel 3, 5, 7 o 9 de hechicero para los de nivel 2 a 5). Desaparece tras un descanso largo."
+    },
+    {
+      "nombre": "Convertir espacio en puntos",
+      "rasgo": "fuente-de-magia",
+      "tipo": "turno",
+      "nivel": 2,
+      "usos": "{nivel} puntos de hechicería · recuperas todos en descanso largo",
+      "resumen": "Sin gastar acción, gastas un espacio de conjuro y ganas tantos puntos de hechicería como su nivel, sin superar tu máximo."
+    },
+    {
+      "nombre": "Conjuro acelerado",
+      "rasgo": "metamagia",
+      "tipo": "adicional",
+      "nivel": 2,
+      "coste": "2 puntos de hechicería",
+      "condicion": "si conoces esta opción de metamagia",
+      "resumen": "Lanzas como acción adicional un conjuro de 1 acción. No puedes si ya lanzaste un conjuro de nivel 1+ este turno, ni lanzar otro de nivel 1+ después."
+    },
+    {
+      "nombre": "Metamagia ofensiva",
+      "rasgo": "metamagia",
+      "tipo": "turno",
+      "nivel": 2,
+      "usos": "Conoces 2 opciones (4 en nivel 10, 6 en nivel 17) · 1 por conjuro, pero Buscador y Potenciado se suman a otra",
+      "coste": "puntos de hechicería indicados",
+      "resumen": "Al lanzar un conjuro: Buscador (1, repites un ataque fallido), Intensificado (2, un objetivo salva con desventaja), Potenciado (1, repites hasta {mod.CAR} dados de daño), Transmutado (1, cambias el tipo de daño)."
+    },
+    {
+      "nombre": "Metamagia de control",
+      "rasgo": "metamagia",
+      "tipo": "turno",
+      "nivel": 2,
+      "usos": "Conoces 2 opciones (4 en nivel 10, 6 en nivel 17) · 1 por conjuro",
+      "coste": "1 punto de hechicería",
+      "resumen": "Al lanzar un conjuro: Cuidadoso ({mod.CAR} criaturas superan la salvación), Distante (alcance doble o toque a 9 m), Extendido (duración doble), Gemelo (+1 nivel efectivo para más objetivos), Sutil (sin componentes)."
+    }
+  ],
+  "subclases": {
+    "hechiceria-draconica": [
+      {
+        "nombre": "Afinidad elemental",
+        "rasgo": "afinidad-elemental",
+        "tipo": "turno",
+        "nivel": 6,
+        "resumen": "Al lanzar un conjuro que inflija daño de tu tipo dracónico (ácido, frío, fuego, relámpago o veneno), sumas {mod.CAR} a una de sus tiradas de daño. Tienes resistencia a ese tipo."
+      },
+      {
+        "nombre": "Alas de dragón",
+        "rasgo": "alas-de-dragon",
+        "tipo": "adicional",
+        "nivel": 14,
+        "usos": "1 · recuperas en descanso largo o gastando 3 puntos de hechicería",
+        "resumen": "Te brotan alas dracónicas durante 1 hora (puedes retirarlas sin gastar acción): mientras duran tienes una velocidad volando de 18 m."
+      },
+      {
+        "nombre": "Compañero dragón",
+        "rasgo": "companero-dragon",
+        "tipo": "accion",
+        "nivel": 18,
+        "usos": "1 lanzamiento sin espacio · recuperas en descanso largo",
+        "resumen": "Lanzas invocar dragón sin componente material (una vez sin gastar espacio). Puedes lanzarlo sin concentración; en ese caso dura 1 minuto."
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "clase": "explorador",
+  "acciones": [
+    {
+      "nombre": "Marca del cazador",
+      "rasgo": "enemigo-predilecto",
+      "tipo": "adicional",
+      "nivel": 1,
+      "hastaNivel": 4,
+      "usos": "2 lanzamientos sin espacio/descanso largo (o con espacios de conjuro)",
+      "resumen": "Lanzas marca del cazador sobre una criatura a 27 m (concentración, 1 h): le causas 1d6 de daño de fuerza adicional al acertarla y tienes ventaja en Percepción o Supervivencia para buscarla."
+    },
+    {
+      "nombre": "Marca del cazador",
+      "rasgo": "enemigo-predilecto",
+      "tipo": "adicional",
+      "nivel": 5,
+      "hastaNivel": 8,
+      "usos": "3 lanzamientos sin espacio/descanso largo (o con espacios de conjuro)",
+      "resumen": "Lanzas marca del cazador sobre una criatura a 27 m (concentración, 1 h): le causas 1d6 de daño de fuerza adicional al acertarla y tienes ventaja en Percepción o Supervivencia para buscarla."
+    },
+    {
+      "nombre": "Marca del cazador",
+      "rasgo": "enemigo-predilecto",
+      "tipo": "adicional",
+      "nivel": 9,
+      "hastaNivel": 12,
+      "usos": "4 lanzamientos sin espacio/descanso largo (o con espacios de conjuro)",
+      "resumen": "Lanzas marca del cazador sobre una criatura a 27 m (concentración, 1 h): le causas 1d6 de daño de fuerza adicional al acertarla y tienes ventaja en Percepción o Supervivencia para buscarla."
+    },
+    {
+      "nombre": "Marca del cazador",
+      "rasgo": "cazador-persistente",
+      "tipo": "adicional",
+      "nivel": 13,
+      "hastaNivel": 16,
+      "usos": "5 lanzamientos sin espacio/descanso largo (o con espacios de conjuro)",
+      "resumen": "Lanzas marca del cazador sobre una criatura a 27 m (concentración, 1 h): +1d6 de daño de fuerza al acertarla y ventaja para buscarla. Recibir daño no rompe esta concentración."
+    },
+    {
+      "nombre": "Marca del cazador",
+      "rasgo": "cazador-preciso",
+      "tipo": "adicional",
+      "nivel": 17,
+      "hastaNivel": 19,
+      "usos": "6 lanzamientos sin espacio/descanso largo (o con espacios de conjuro)",
+      "resumen": "Lanzas marca del cazador sobre una criatura a 27 m (concentración, 1 h): +1d6 de daño de fuerza al acertarla y ventaja en tus ataques contra ella. Recibir daño no rompe esta concentración."
+    },
+    {
+      "nombre": "Marca del cazador",
+      "rasgo": "azote-de-enemigos",
+      "tipo": "adicional",
+      "nivel": 20,
+      "usos": "6 lanzamientos sin espacio/descanso largo (o con espacios de conjuro)",
+      "resumen": "Lanzas marca del cazador sobre una criatura a 27 m (concentración, 1 h): +1d10 de daño de fuerza al acertarla y ventaja en tus ataques contra ella. Recibir daño no rompe esta concentración."
+    },
+    {
+      "nombre": "Trasladar la marca",
+      "rasgo": "enemigo-predilecto",
+      "tipo": "adicional",
+      "nivel": 1,
+      "condicion": "si el objetivo de tu marca del cazador cae a 0 PG",
+      "resumen": "Trasladas tu marca del cazador a otra criatura que veas a 27 m o menos, sin gastar otro uso ni espacio."
+    },
+    {
+      "nombre": "Ataque adicional",
+      "rasgo": "ataque-adicional",
+      "tipo": "ataque",
+      "nivel": 5,
+      "ataques": 2,
+      "resumen": "Cuando usas la acción de Atacar en tu turno, haces dos ataques en lugar de uno."
+    },
+    {
+      "nombre": "Errante",
+      "rasgo": "errante",
+      "tipo": "movimiento",
+      "nivel": 6,
+      "velocidad": 3,
+      "condicion": "sin armadura pesada",
+      "resumen": "Tu velocidad aumenta en 3 m."
+    },
+    {
+      "nombre": "Trepar y nadar",
+      "rasgo": "errante",
+      "tipo": "movimiento",
+      "nivel": 6,
+      "resumen": "Tienes una velocidad trepando y una velocidad nadando iguales a tu velocidad."
+    },
+    {
+      "nombre": "Infatigable",
+      "rasgo": "infatigable",
+      "tipo": "accion",
+      "nivel": 10,
+      "usos": "{mod.SAB} (mín. 1)/descanso largo",
+      "resumen": "Acción de Magia: te concedes 1d8 + {mod.SAB} (mín. 1) PG temporales."
+    },
+    {
+      "nombre": "Velo de la naturaleza",
+      "rasgo": "velo-de-la-naturaleza",
+      "tipo": "adicional",
+      "nivel": 14,
+      "usos": "{mod.SAB} (mín. 1)/descanso largo",
+      "resumen": "Los espíritus de la naturaleza te ocultan: tienes el estado de invisible hasta el final de tu siguiente turno."
+    }
+  ],
+  "subclases": {
+    "cazador": [
+      {
+        "nombre": "Azote de colosos",
+        "rasgo": "el-cazador-y-la-presa",
+        "tipo": "turno",
+        "nivel": 3,
+        "usos": "1/turno",
+        "condicion": "si elegiste Azote de colosos",
+        "resumen": "Cuando aciertas con un arma a una criatura a la que le faltan PG, le causas 1d8 de daño adicional."
+      },
+      {
+        "nombre": "Destructor de hordas",
+        "rasgo": "el-cazador-y-la-presa",
+        "tipo": "ataque",
+        "nivel": 3,
+        "usos": "1/turno",
+        "condicion": "si elegiste Destructor de hordas",
+        "resumen": "Al hacer un ataque con arma, haces otro con la misma arma contra una criatura distinta a 1,5 m del objetivo original a la que no hayas atacado este turno."
+      },
+      {
+        "nombre": "El cazador experto y la presa",
+        "rasgo": "el-cazador-experto-y-la-presa",
+        "tipo": "turno",
+        "nivel": 11,
+        "usos": "1/turno",
+        "resumen": "Cuando dañas a la criatura con tu marca del cazador, también causas el daño adicional de la marca a otra criatura que veas a 9 m de la primera."
+      },
+      {
+        "nombre": "Defensa de cazador experto",
+        "rasgo": "defensa-de-cazador-experto",
+        "tipo": "reaccion",
+        "nivel": 15,
+        "resumen": "Cuando recibes daño, obtienes resistencia a ese daño y a cualquier otro del mismo tipo hasta el final del turno."
+      }
+    ]
+  }
+}

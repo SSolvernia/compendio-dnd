@@ -38,6 +38,7 @@ export function createCharacter() {
     equipment: {
       equippedArmor: null, // { slug?, nombre, tipo, base, bonoMagico? } | null (data-shaped)
       equippedShield: null, // { slug?, nombre, bonus?, bonoMagico? } | null
+      weapons: [], // [{ id, slug, bonoMagico }] (slug references equipo.json armas)
       items: [], // [{ id, nombre, cantidad, peso, notas }]
       coins: { pc: 0, pp: 0, pe: 0, po: 0, ppt: 0 },
     },
@@ -53,6 +54,12 @@ export function createCharacter() {
     },
     notes: "",
   };
+}
+
+// Unique id for list items (equipment, weapons).
+export function newId() {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+  return `id-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 }
 
 // Immutable setter by key path. setIn(obj, ["a","b"], v) clones along the path.

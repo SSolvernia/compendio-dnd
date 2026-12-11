@@ -1,0 +1,54 @@
+{
+  "clase": "mago",
+  "acciones": [
+    {
+      "nombre": "Maestría sobre conjuros",
+      "rasgo": "maestria-sobre-conjuros",
+      "tipo": "accion",
+      "nivel": 18,
+      "usos": "a voluntad",
+      "resumen": "Lanzas a su nivel más bajo, sin gastar espacio, uno de tus dos conjuros de maestría (uno de nivel 1 y otro de nivel 2, de 1 acción). A nivel superior sí gastan espacio."
+    },
+    {
+      "nombre": "Conjuros característicos",
+      "rasgo": "conjuros-caracteristicos",
+      "tipo": "accion",
+      "nivel": 20,
+      "usos": "1 por conjuro · recuperas en descanso corto o largo",
+      "resumen": "Lanzas a nivel 3 sin gastar espacio uno de tus dos conjuros característicos de nivel 3 (siempre preparados). A nivel superior sí gastan espacio."
+    }
+  ],
+  "subclases": {
+    "evocador": [
+      {
+        "nombre": "Truco potente",
+        "rasgo": "truco-potente",
+        "tipo": "turno",
+        "nivel": 3,
+        "resumen": "Cuando fallas el ataque de un truco contra una criatura o esta supera la salvación, aun así recibe la mitad del daño del truco, pero ninguno de sus otros efectos."
+      },
+      {
+        "nombre": "Esculpir conjuros",
+        "rasgo": "esculpir-conjuros",
+        "tipo": "turno",
+        "nivel": 6,
+        "resumen": "Al lanzar un conjuro de evocación, eliges hasta 1 + su nivel criaturas que veas: superan automáticamente la salvación y no reciben daño si normalmente sufrirían la mitad."
+      },
+      {
+        "nombre": "Evocación potenciada",
+        "rasgo": "evocacion-potenciada",
+        "tipo": "turno",
+        "nivel": 10,
+        "resumen": "Al lanzar un conjuro de mago de evocación, sumas {mod.INT} a una de sus tiradas de daño."
+      },
+      {
+        "nombre": "Sobrecanalizar",
+        "rasgo": "sobrecanalizar",
+        "tipo": "turno",
+        "nivel": 14,
+        "usos": "1 sin riesgo por descanso largo; los siguientes te dañan",
+        "resumen": "Un conjuro de mago dañino lanzado con espacio de nivel 1 a 5 inflige el daño máximo ese turno. Repetirlo sin descanso largo te causa 2d12 necrótico por nivel del espacio (+1d12 por uso)."
+      }
+    ]
+  }
+}

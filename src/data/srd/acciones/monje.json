@@ -1,0 +1,273 @@
+{
+  "clase": "monje",
+  "acciones": [
+    {
+      "nombre": "Artes marciales (d6)",
+      "rasgo": "artes-marciales",
+      "tipo": "ataque",
+      "nivel": 1,
+      "hastaNivel": 4,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tus ataques sin armas y con armas de monje usan 1d6 de daño si es mayor que el normal, y puedes usar {mod.DES} en lugar de {mod.FUE} para atacar, dañar y fijar la CD de agarre o empujón."
+    },
+    {
+      "nombre": "Artes marciales (d8)",
+      "rasgo": "artes-marciales",
+      "tipo": "ataque",
+      "nivel": 5,
+      "hastaNivel": 10,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tus ataques sin armas y con armas de monje usan 1d8 de daño si es mayor que el normal, y puedes usar {mod.DES} en lugar de {mod.FUE} para atacar, dañar y fijar la CD de agarre o empujón."
+    },
+    {
+      "nombre": "Artes marciales (d10)",
+      "rasgo": "artes-marciales",
+      "tipo": "ataque",
+      "nivel": 11,
+      "hastaNivel": 16,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tus ataques sin armas y con armas de monje usan 1d10 de daño si es mayor que el normal, y puedes usar {mod.DES} en lugar de {mod.FUE} para atacar, dañar y fijar la CD de agarre o empujón."
+    },
+    {
+      "nombre": "Artes marciales (d12)",
+      "rasgo": "artes-marciales",
+      "tipo": "ataque",
+      "nivel": 17,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tus ataques sin armas y con armas de monje usan 1d12 de daño si es mayor que el normal, y puedes usar {mod.DES} en lugar de {mod.FUE} para atacar, dañar y fijar la CD de agarre o empujón."
+    },
+    {
+      "nombre": "Golpe sin armas de Artes marciales",
+      "rasgo": "artes-marciales",
+      "tipo": "adicional",
+      "nivel": 1,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Haces un ataque sin armas, usando tu dado de Artes marciales para el daño."
+    },
+    {
+      "nombre": "Ráfaga de golpes",
+      "rasgo": "concentracion-de-monje",
+      "tipo": "adicional",
+      "nivel": 2,
+      "hastaNivel": 9,
+      "usos": "{nivel} puntos de concentración · recuperas todos en descanso corto o largo",
+      "coste": "1 punto de concentración",
+      "resumen": "Haces dos ataques sin armas."
+    },
+    {
+      "nombre": "Ráfaga de golpes",
+      "rasgo": "concentracion-agudizada",
+      "tipo": "adicional",
+      "nivel": 10,
+      "usos": "{nivel} puntos de concentración · recuperas todos en descanso corto o largo",
+      "coste": "1 punto de concentración",
+      "resumen": "Haces tres ataques sin armas."
+    },
+    {
+      "nombre": "Defensa paciente",
+      "rasgo": "concentracion-de-monje",
+      "tipo": "adicional",
+      "nivel": 2,
+      "hastaNivel": 9,
+      "resumen": "Llevas a cabo la acción de Destrabarse. Si gastas 1 punto de concentración, además llevas a cabo la acción de Esquivar."
+    },
+    {
+      "nombre": "Defensa paciente",
+      "rasgo": "concentracion-agudizada",
+      "tipo": "adicional",
+      "nivel": 10,
+      "resumen": "Llevas a cabo la acción de Destrabarse. Si gastas 1 punto de concentración, además Esquivas y obtienes PG temporales iguales a dos tiradas de tu dado de Artes marciales."
+    },
+    {
+      "nombre": "Paso del viento",
+      "rasgo": "concentracion-de-monje",
+      "tipo": "adicional",
+      "nivel": 2,
+      "hastaNivel": 9,
+      "resumen": "Llevas a cabo la acción de Correr. Si gastas 1 punto de concentración, además te Destrabas y la distancia de tus saltos se duplica este turno."
+    },
+    {
+      "nombre": "Paso del viento",
+      "rasgo": "concentracion-agudizada",
+      "tipo": "adicional",
+      "nivel": 10,
+      "resumen": "Corres; con 1 punto de concentración, además te Destrabas, duplicas tus saltos y puedes llevar contigo a una criatura voluntaria Grande o menor a 1,5 m sin que provoque ataques de oportunidad."
+    },
+    {
+      "nombre": "Movimiento sin armadura",
+      "rasgo": "movimiento-sin-armadura",
+      "tipo": "movimiento",
+      "nivel": 2,
+      "hastaNivel": 5,
+      "velocidad": 3,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tu velocidad aumenta en 3 m."
+    },
+    {
+      "nombre": "Movimiento sin armadura",
+      "rasgo": "movimiento-sin-armadura",
+      "tipo": "movimiento",
+      "nivel": 6,
+      "hastaNivel": 9,
+      "velocidad": 4.5,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tu velocidad aumenta en 4,5 m."
+    },
+    {
+      "nombre": "Movimiento sin armadura",
+      "rasgo": "movimiento-sin-armadura",
+      "tipo": "movimiento",
+      "nivel": 10,
+      "hastaNivel": 13,
+      "velocidad": 6,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tu velocidad aumenta en 6 m."
+    },
+    {
+      "nombre": "Movimiento sin armadura",
+      "rasgo": "movimiento-sin-armadura",
+      "tipo": "movimiento",
+      "nivel": 14,
+      "hastaNivel": 17,
+      "velocidad": 7.5,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tu velocidad aumenta en 7,5 m."
+    },
+    {
+      "nombre": "Movimiento sin armadura",
+      "rasgo": "movimiento-sin-armadura",
+      "tipo": "movimiento",
+      "nivel": 18,
+      "velocidad": 9,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Tu velocidad aumenta en 9 m."
+    },
+    {
+      "nombre": "Metabolismo asombroso",
+      "rasgo": "metabolismo-asombroso",
+      "tipo": "turno",
+      "nivel": 2,
+      "usos": "1 · recuperas en descanso largo",
+      "resumen": "Sin gastar acción: al tirar iniciativa, recuperas todos tus puntos de concentración y {nivel} + una tirada de tu dado de Artes marciales en puntos de golpe."
+    },
+    {
+      "nombre": "Desviar ataques",
+      "rasgo": "desviar-ataques",
+      "tipo": "reaccion",
+      "nivel": 3,
+      "hastaNivel": 12,
+      "resumen": "Cuando te acierte un ataque de daño contundente, cortante o perforante, reduces el daño en 1d10 + {mod.DES} + {nivel}. Si llega a 0, con 1 punto de concentración lo rediriges (salvación de DES CD {cd.SAB})."
+    },
+    {
+      "nombre": "Desviar ataques",
+      "rasgo": "desviar-energia",
+      "tipo": "reaccion",
+      "nivel": 13,
+      "resumen": "Cuando te acierte un ataque de cualquier tipo de daño, reduces el daño en 1d10 + {mod.DES} + {nivel}. Si llega a 0, con 1 punto de concentración lo rediriges (salvación de DES CD {cd.SAB})."
+    },
+    {
+      "nombre": "Caída lenta",
+      "rasgo": "caida-lenta",
+      "tipo": "reaccion",
+      "nivel": 4,
+      "resumen": "Cuando caes, reduces el daño de la caída en una cantidad igual a cinco veces tu nivel de monje."
+    },
+    {
+      "nombre": "Ataque adicional",
+      "rasgo": "ataque-adicional",
+      "tipo": "ataque",
+      "nivel": 5,
+      "ataques": 2,
+      "resumen": "Cuando llevas a cabo la acción de Atacar en tu turno, haces dos ataques en lugar de uno."
+    },
+    {
+      "nombre": "Golpe aturdidor",
+      "rasgo": "golpe-aturdidor",
+      "tipo": "turno",
+      "nivel": 5,
+      "usos": "1 por turno",
+      "coste": "1 punto de concentración",
+      "resumen": "Al acertar con arma de monje o sin armas: salvación de Constitución CD {cd.SAB} o queda aturdido hasta el inicio de tu turno. Si la supera, su velocidad baja a la mitad y el próximo ataque que reciba tiene ventaja."
+    },
+    {
+      "nombre": "Golpes potenciados",
+      "rasgo": "golpes-potenciados",
+      "tipo": "ataque",
+      "nivel": 6,
+      "resumen": "Al infligir daño con un ataque sin armas, eliges si es daño de fuerza o de su tipo normal."
+    },
+    {
+      "nombre": "Movimiento acrobático",
+      "rasgo": "movimiento-acrobatico",
+      "tipo": "movimiento",
+      "nivel": 9,
+      "condicion": "sin armadura ni escudo",
+      "resumen": "Durante tu movimiento puedes desplazarte por superficies verticales y sobre líquidos sin caer."
+    },
+    {
+      "nombre": "Autorrestablecimiento",
+      "rasgo": "autorrestablecimiento",
+      "tipo": "turno",
+      "nivel": 10,
+      "resumen": "Al final de cada uno de tus turnos, puedes poner fin a uno de estos estados sobre ti: asustado, envenenado o hechizado."
+    },
+    {
+      "nombre": "Superviviente disciplinado",
+      "rasgo": "superviviente-disciplinado",
+      "tipo": "turno",
+      "nivel": 14,
+      "coste": "1 punto de concentración",
+      "resumen": "Sin gastar acción ni reacción: cuando falles una tirada de salvación, la repites y usas el nuevo resultado."
+    },
+    {
+      "nombre": "Concentración perfecta",
+      "rasgo": "concentracion-perfecta",
+      "tipo": "turno",
+      "nivel": 15,
+      "resumen": "Al tirar iniciativa sin usar Metabolismo asombroso, si te quedan 3 puntos de concentración o menos, recuperas hasta tener 4."
+    },
+    {
+      "nombre": "Defensa superior",
+      "rasgo": "defensa-superior",
+      "tipo": "turno",
+      "nivel": 18,
+      "coste": "3 puntos de concentración",
+      "resumen": "Al principio de tu turno, obtienes resistencia a todo el daño salvo el de fuerza durante 1 minuto o hasta que quedes incapacitado."
+    }
+  ],
+  "subclases": {
+    "guerrero-de-la-mano-abierta": [
+      {
+        "nombre": "Técnica de la mano abierta",
+        "rasgo": "tecnica-de-la-mano-abierta",
+        "tipo": "adicional",
+        "nivel": 3,
+        "condicion": "al acertar con un ataque de Ráfaga de golpes",
+        "resumen": "Impones un efecto: Derribar (salvación de Destreza CD {cd.SAB} o queda derribado), Desconcertar (no puede hacer ataques de oportunidad) o Empujar (salvación de Fuerza CD {cd.SAB} o lo empujas 4,5 m)."
+      },
+      {
+        "nombre": "Plenitud de cuerpo",
+        "rasgo": "plenitud-de-cuerpo",
+        "tipo": "adicional",
+        "nivel": 6,
+        "usos": "{mod.SAB} (mínimo 1) · recuperas todos en descanso largo",
+        "resumen": "Recuperas puntos de golpe iguales a una tirada de tu dado de Artes marciales + {mod.SAB} (mínimo 1)."
+      },
+      {
+        "nombre": "Paso veloz",
+        "rasgo": "paso-veloz",
+        "tipo": "turno",
+        "nivel": 11,
+        "resumen": "Cuando usas una acción adicional que no sea Paso del viento, puedes usar también Paso del viento justo después."
+      },
+      {
+        "nombre": "Palma estremecedora",
+        "rasgo": "palma-estremecedora",
+        "tipo": "ataque",
+        "nivel": 17,
+        "coste": "4 puntos de concentración",
+        "resumen": "Al acertar sin armas, siembras vibraciones durante {nivel} días. Para detonarlas usas una acción o renuncias a un ataque: salvación de Constitución CD {cd.SAB}, 10d12 de fuerza (mitad si la supera)."
+      }
+    ]
+  }
+}

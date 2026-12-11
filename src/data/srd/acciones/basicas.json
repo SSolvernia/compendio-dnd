@@ -1,0 +1,39 @@
+{
+  "acciones": [
+    { "nombre": "Atacar", "tipo": "accion", "resumen": "Haces un ataque con un arma o un ataque sin armas (golpe, agarre o empujón). Algunos rasgos te dan más ataques con esta acción." },
+    { "nombre": "Correr", "tipo": "accion", "resumen": "Durante el resto del turno ganas movimiento adicional igual a tu velocidad." },
+    { "nombre": "Destrabarse", "tipo": "accion", "resumen": "Tu movimiento no provoca ataques de oportunidad durante el resto del turno." },
+    { "nombre": "Esquivar", "tipo": "accion", "resumen": "Hasta el principio de tu siguiente turno, los ataques contra ti tienen desventaja y tienes ventaja en las salvaciones de Destreza (lo pierdes si quedas incapacitado o tu velocidad es 0)." },
+    { "nombre": "Ayudar", "tipo": "accion", "resumen": "Das ventaja a un aliado en su próxima prueba de característica o tirada de ataque, o estabilizas a una criatura a 0 PG con una prueba de Medicina." },
+    { "nombre": "Esconderse", "tipo": "accion", "resumen": "Haces una prueba de Destreza (Sigilo) para quedar oculto, normalmente tras cobertura o fuera de la vista." },
+    { "nombre": "Influir", "tipo": "accion", "resumen": "Prueba de Carisma (Engaño, Interpretación, Intimidación o Persuasión) o de Sabiduría (Trato con animales) para cambiar la actitud de una criatura." },
+    { "nombre": "Magia", "tipo": "accion", "resumen": "Lanzas un conjuro con tiempo de lanzamiento de una acción, usas un objeto mágico o empleas un rasgo mágico." },
+    { "nombre": "Preparar", "tipo": "accion", "resumen": "Eliges un desencadenante y una acción (o moverte); cuando ocurra, puedes usar tu reacción para hacerla." },
+    { "nombre": "Buscar", "tipo": "accion", "resumen": "Prueba de Sabiduría (Medicina, Percepción, Perspicacia o Supervivencia)." },
+    { "nombre": "Estudiar", "tipo": "accion", "resumen": "Prueba de Inteligencia (Conocimiento arcano, Historia, Investigación, Naturaleza o Religión)." },
+    { "nombre": "Utilizar", "tipo": "accion", "resumen": "Usas un objeto no mágico o interactúas con un segundo objeto en el mismo turno." },
+    { "nombre": "Ataque de oportunidad", "tipo": "reaccion", "resumen": "Cuando una criatura que puedes ver sale de tu alcance, haces un ataque cuerpo a cuerpo contra ella con un arma o sin armas." },
+    { "nombre": "Acción preparada", "tipo": "reaccion", "resumen": "Si usaste Preparar, gastas la reacción para hacer la acción o el movimiento cuando se cumple el desencadenante." },
+    { "nombre": "Interactuar con un objeto", "tipo": "turno", "resumen": "Una interacción sencilla gratis durante tu movimiento o acción: desenvainar, abrir una puerta, recoger algo. Una segunda requiere la acción de Utilizar." },
+    { "nombre": "Comunicarte", "tipo": "turno", "resumen": "Frases cortas y gestos no cuestan acción ni movimiento." },
+    { "nombre": "Dividir el movimiento", "tipo": "movimiento", "resumen": "Puedes moverte antes y después de tu acción, acción adicional o reacción, siempre que no superes tu velocidad." },
+    { "nombre": "Terreno difícil", "tipo": "movimiento", "resumen": "Cada metro en terreno difícil cuesta 1 m adicional." },
+    { "nombre": "Trepar, nadar y arrastrarte", "tipo": "movimiento", "resumen": "Sin velocidad específica, cada metro trepando, nadando o arrastrándote cuesta 1 m adicional." },
+    { "nombre": "Levantarte o tirarte al suelo", "tipo": "movimiento", "resumen": "Tirarte al suelo es gratis; levantarte estando derribado cuesta la mitad de tu velocidad." }
+  ],
+  "ligera": {
+    "nombre": "Ataque con arma ligera",
+    "tipo": "adicional",
+    "resumen": "Tras atacar con un arma ligera con la acción de Atacar, haces un ataque extra con otra arma ligera; no sumas el modificador al daño salvo que sea negativo."
+  },
+  "maestrias": {
+    "Debilitar": "Si aciertas, el objetivo tiene desventaja en su próxima tirada de ataque antes del principio de tu siguiente turno.",
+    "Derribar": "Si aciertas, el objetivo hace una salvación de Constitución (CD 8 + mod. del ataque + competencia) o queda derribado.",
+    "Empujar": "Si aciertas a una criatura Grande o menor, puedes empujarla hasta 3 m en línea recta.",
+    "Hender": "Si aciertas cuerpo a cuerpo, puedes atacar a otra criatura a 1,5 m de la primera y a tu alcance (sin mod. al daño). Una vez por turno.",
+    "Mellar": "El ataque extra de la propiedad ligera lo haces como parte de la acción de Atacar, no como acción adicional. Una vez por turno.",
+    "Molestar": "Si aciertas y causas daño, tienes ventaja en tu siguiente ataque contra ese objetivo antes del final de tu siguiente turno.",
+    "Ralentizar": "Si aciertas y causas daño, reduces la velocidad del objetivo en 3 m hasta el principio de tu siguiente turno.",
+    "Rozar": "Si fallas, causas daño igual al modificador usado en el ataque, del mismo tipo que el arma."
+  }
+}

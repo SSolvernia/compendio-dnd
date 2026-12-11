@@ -9,7 +9,9 @@ Aplicación web (PWA) que reúne un **compendio de Dungeons & Dragons (reglas 20
 - **Inicio** (`/`) — portada con acceso a las secciones.
 - **Grimorio** (`/grimorio`) — 391 conjuros filtrables por clase, nivel de conjuro, escuela, ritual, concentración y componentes, con buscador y ficha de detalle (unidades en pies/metros).
 - **Clases** (`/clases`) — guías de clase con descripción, ficha, equipo, tabla de progresión interactiva, rasgos en acordeón y subclases. Disponibles: **Monje, Pícaro, Hechicero** (las clases lanzadoras incluyen tabla de espacios de conjuro y metamagia).
-- **Ficha** (`/personaje`) — hoja de personaje interactiva con **cálculo automático**, con un diseño inspirado en la hoja oficial 2024: banda de identidad+combate arriba, columna de características con salvaciones y habilidades agrupadas por característica, y stats/rasgos/conjuros/equipo a la derecha. Modificadores, bonificador por competencia, CA, salvaciones, habilidades, PG, percepción pasiva, CD y ataque de conjuros y espacios de conjuro se calculan solos (reglas 2024), con ayudas explicativas al pasar el cursor. Incluye selector de conjuros (integrado con el Grimorio), equipo, dotes y exportar/importar la ficha en JSON. La ficha vive en memoria (la persistencia llegará en una fase futura).
+- **Ficha** (`/personaje`) — hoja de personaje interactiva con **cálculo automático**, con un diseño inspirado en la hoja oficial 2024: banda de identidad+combate arriba, columna de características con salvaciones y habilidades agrupadas por característica, y stats/rasgos/conjuros/equipo a la derecha. Modificadores, bonificador por competencia, CA, salvaciones, habilidades, PG, percepción pasiva, CD y ataque de conjuros y espacios de conjuro se calculan solos (reglas 2024), con ayudas explicativas al pasar el cursor. Incluye selector de conjuros (integrado con el Grimorio), equipo, armas, dotes y exportar/importar la ficha en JSON. La ficha vive en memoria (la persistencia llegará en una fase futura).
+
+- **En tu turno** (`/turno`, privada) — a partir de una ficha exportada en JSON muestra qué puedes hacer en tu turno: movimiento, acción (con tus ataques calculados), acción adicional, reacción y efectos sin coste, según especie, clase, subclase, nivel, dotes, armas y conjuros preparados. Ver más abajo.
 
 ## Cómo ejecutarlo
 
@@ -19,6 +21,24 @@ npm run dev      # http://localhost:3000
 ```
 
 Producción: `npm run build && npm start`.
+
+## En tu turno (sección privada)
+
+`/turno` usa, además del SRD, las **subclases del *Manual del jugador 2024***, que **no** son contenido libre.
+Por eso **no están en este repositorio**: viven en el repo privado `SSolvernia/compendio-dnd-phb`.
+
+- La página pide contraseña: define `TURN_ACCESS_PASSWORD` en `.env.local` y en Vercel. Sin esa variable la ruta
+  devuelve 404. La contraseña se comprueba en el servidor y deja una cookie `httpOnly` (cambiar la contraseña
+  invalida las sesiones abiertas).
+- `src/lib/phb` (`server-only`) los descarga del repo privado con la API de GitHub usando `PHB_GITHUB_TOKEN`
+  (token *fine-grained* de solo lectura sobre ese repo; caché de 1 h) y llegan al navegador como props
+  **después** de comprobar la cookie; nunca forman parte de los bundles públicos. La ruta no se indexa ni se
+  cachea en el service worker.
+- Sin token, en local se leen de `src/data/phb/subclases/` (ignorada por git; copia del repo privado). Sin
+  ninguna de las dos fuentes, `/turno` funciona solo con el SRD.
+- Las etiquetas de economía de acción de los rasgos del SRD viven en `src/data/srd/acciones/` (públicas) y el
+  cálculo en `src/lib/character/turn.js` (puro, sin React). Mientras no haya cuentas, la ficha se carga desde el
+  JSON exportado y se recuerda en `localStorage`.
 
 ## PWA
 
@@ -40,15 +60,21 @@ src/
     grimorio/page.js
     clases/page.js · clases/<slug>/page.js
     personaje/page.js
+    turno/page.js · turno/actions.js   (sección privada con contraseña)
   components/   SiteNav · SpellLibrary · Filters · SpellCard · SpellDetail · ClassGuide
     character/  CharacterSheet + Identity · AbilityColumn · CombatBar · StatsRow ·
-                Spells · SpellPicker · Equipment · Features · SheetToolbar · ui
+                Spells · SpellPicker · Equipment · WeaponPicker · Features · SheetToolbar · ui
+    turn/       TurnPlanner · TurnParts · UnlockForm
   lib/          dnd.js (conjuros) · clases.js (índice de clases)
-    character/  constants · calculations · derive · schema · io (motor de cálculo, puro y sin React)
+    character/  constants · calculations · derive · turn · schema · io · local-store (motor de cálculo, puro y sin React)
+    phb/        carga server-only de los datos del PHB 2024 (repo privado)
+    turn-access.js  contraseña de /turno (server-only)
   data/
     spells.json
     clases/     monje.json · picaro.json · hechicero.json   (guías editoriales)
     srd/        clases.json · especies.json · trasfondos.json · dotes.json · herramientas.json · equipo.json  (datos mecánicos del SRD)
+      acciones/ basicas · especies · dotes · <clase>.json  (economía de acción de los rasgos del SRD)
+    phb/        (ignorada por git) copia local opcional del repo privado del PHB
 scripts/        extract-srd.mjs · slice-srd.mjs · assemble-classes.mjs · validate-srd.mjs · class-tables.mjs
 reference/      material local NO versionado (PDF fuente, texto extraído); solo se versiona ATRIBUCION.txt
 public/         sw.js · icon-192.png · icon-512.png · icon-512-maskable.png
@@ -96,6 +122,7 @@ Este proyecto se apoya en trabajo de otras personas y organizaciones. Gracias a 
 | Texto de las clases (español) | [nivel20.com](https://nivel20.com/games/dnd-2024) (TwinCoders) | Marcas/IP de WotC bajo la *Fan Site Policy* |
 | Ilustraciones de clase | [D&D Beyond](https://www.dndbeyond.com/) | © Wizards of the Coast |
 | Tipografías | [Cinzel](https://fonts.google.com/specimen/Cinzel) y [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) (Google Fonts) | SIL Open Font License 1.1 |
+| Subclases del *Manual del jugador 2024* (solo `/turno`, privado) | Resúmenes propios en español; estructura de referencia de [AuroraLegacy/elements](https://github.com/AuroraLegacy/elements) | © Wizards of the Coast; uso privado, no se distribuye |
 | Icono / favicon | Proyecto propio *dark-dawn-dnd* | Del autor |
 | Framework e librerías | [Next.js](https://nextjs.org/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/) | MIT |
 

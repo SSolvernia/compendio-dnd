@@ -1,0 +1,175 @@
+{
+  "clase": "druida",
+  "acciones": [
+    {
+      "nombre": "Forma salvaje",
+      "rasgo": "forma-salvaje",
+      "tipo": "adicional",
+      "nivel": 2,
+      "hastaNivel": 3,
+      "usos": "2 usos (3 a nivel 6, 4 a nivel 17) · recuperas 1 en descanso corto y todos en largo",
+      "resumen": "Adoptas una de tus 4 formas de bestia (VD máx. 1/4, sin vuelo) durante tantas horas como la mitad de tu nivel (redondeo abajo). Ganas {nivel} PG temporales. No puedes lanzar conjuros."
+    },
+    {
+      "nombre": "Forma salvaje",
+      "rasgo": "forma-salvaje",
+      "tipo": "adicional",
+      "nivel": 4,
+      "hastaNivel": 7,
+      "usos": "2 usos (3 a nivel 6, 4 a nivel 17) · recuperas 1 en descanso corto y todos en largo",
+      "resumen": "Adoptas una de tus 6 formas de bestia (VD máx. 1/2, sin vuelo) durante tantas horas como la mitad de tu nivel (redondeo abajo). Ganas {nivel} PG temporales. No puedes lanzar conjuros."
+    },
+    {
+      "nombre": "Forma salvaje",
+      "rasgo": "forma-salvaje",
+      "tipo": "adicional",
+      "nivel": 8,
+      "hastaNivel": 17,
+      "usos": "2 usos (3 a nivel 6, 4 a nivel 17) · recuperas 1 en descanso corto y todos en largo",
+      "resumen": "Adoptas una de tus 8 formas de bestia (VD máx. 1, puede volar) durante tantas horas como la mitad de tu nivel (redondeo abajo). Ganas {nivel} PG temporales. No puedes lanzar conjuros."
+    },
+    {
+      "nombre": "Forma salvaje",
+      "rasgo": "conjurar-como-bestia",
+      "tipo": "adicional",
+      "nivel": 18,
+      "hastaNivel": 19,
+      "usos": "4 usos · recuperas 1 en descanso corto y todos en largo",
+      "resumen": "Adoptas una de tus 8 formas de bestia (VD máx. 1, con vuelo) durante la mitad de tu nivel en horas (redondeo abajo). Ganas {nivel} PG temporales y puedes lanzar conjuros (salvo con componentes con coste o consumibles)."
+    },
+    {
+      "nombre": "Forma salvaje",
+      "rasgo": "archidruida",
+      "tipo": "adicional",
+      "nivel": 20,
+      "usos": "4 usos · recuperas 1 en descanso corto y todos en largo · si tiras iniciativa sin usos, recuperas 1",
+      "resumen": "Adoptas una de tus 8 formas de bestia (VD máx. 1, con vuelo) durante la mitad de tu nivel en horas (redondeo abajo). Ganas {nivel} PG temporales y puedes lanzar conjuros (salvo con componentes con coste o consumibles)."
+    },
+    {
+      "nombre": "Abandonar la Forma salvaje",
+      "rasgo": "forma-salvaje",
+      "tipo": "adicional",
+      "nivel": 2,
+      "condicion": "en Forma salvaje",
+      "resumen": "Recuperas tu forma normal antes de que se agote la duración."
+    },
+    {
+      "nombre": "Compañero salvaje",
+      "rasgo": "companero-salvaje",
+      "tipo": "accion",
+      "nivel": 2,
+      "coste": "1 espacio de conjuro o 1 uso de Forma salvaje",
+      "resumen": "Acción de Magia: lanzas encontrar familiar sin componentes materiales. El familiar es un feérico y desaparece cuando terminas un descanso largo."
+    },
+    {
+      "nombre": "Resurgimiento salvaje: recuperar Forma salvaje",
+      "rasgo": "resurgimiento-salvaje",
+      "tipo": "turno",
+      "nivel": 5,
+      "usos": "1/turno",
+      "coste": "1 espacio de conjuro",
+      "condicion": "sin usos de Forma salvaje",
+      "resumen": "Sin gastar acción, conviertes un espacio de conjuro en un uso de Forma salvaje."
+    },
+    {
+      "nombre": "Resurgimiento salvaje: obtener espacio",
+      "rasgo": "resurgimiento-salvaje",
+      "tipo": "turno",
+      "nivel": 5,
+      "usos": "1/descanso largo",
+      "coste": "1 uso de Forma salvaje",
+      "resumen": "Sin gastar acción, conviertes un uso de Forma salvaje en un espacio de conjuro de nivel 1."
+    },
+    {
+      "nombre": "Golpe primordial",
+      "rasgo": "furia-elemental",
+      "tipo": "turno",
+      "nivel": 7,
+      "hastaNivel": 14,
+      "usos": "1/turno",
+      "condicion": "si elegiste Golpe primordial",
+      "resumen": "Cuando aciertas a una criatura con un ataque con arma o con un ataque de bestia en Forma salvaje, le causas 1d8 de daño adicional de frío, fuego, relámpago o trueno (eliges al acertar)."
+    },
+    {
+      "nombre": "Golpe primordial",
+      "rasgo": "furia-elemental-mejorada",
+      "tipo": "turno",
+      "nivel": 15,
+      "usos": "1/turno",
+      "condicion": "si elegiste Golpe primordial",
+      "resumen": "Cuando aciertas a una criatura con un ataque con arma o con un ataque de bestia en Forma salvaje, le causas 2d8 de daño adicional de frío, fuego, relámpago o trueno (eliges al acertar)."
+    },
+    {
+      "nombre": "Lanzamiento potente",
+      "rasgo": "furia-elemental",
+      "tipo": "turno",
+      "nivel": 7,
+      "hastaNivel": 14,
+      "condicion": "si elegiste Lanzamiento potente",
+      "resumen": "Tus trucos de druida suman {mod.SAB} a su daño."
+    },
+    {
+      "nombre": "Lanzamiento potente",
+      "rasgo": "furia-elemental-mejorada",
+      "tipo": "turno",
+      "nivel": 15,
+      "condicion": "si elegiste Lanzamiento potente",
+      "resumen": "Tus trucos de druida suman {mod.SAB} a su daño, y los que tienen un alcance de 3 m o más ganan 90 m de alcance."
+    },
+    {
+      "nombre": "Mago de la naturaleza",
+      "rasgo": "archidruida",
+      "tipo": "turno",
+      "nivel": 20,
+      "usos": "1/descanso largo",
+      "coste": "Usos de Forma salvaje sin gastar",
+      "resumen": "Sin gastar acción, conviertes usos de Forma salvaje en un único espacio de conjuro: cada uso aporta 2 niveles (p. ej., 2 usos dan un espacio de nivel 4)."
+    }
+  ],
+  "subclases": {
+    "circulo-de-la-tierra": [
+      {
+        "nombre": "Ayuda de la tierra",
+        "rasgo": "ayuda-de-la-tierra",
+        "tipo": "accion",
+        "nivel": 3,
+        "hastaNivel": 9,
+        "coste": "1 uso de Forma salvaje",
+        "resumen": "Acción de Magia: esfera de 3 m de radio a 18 m. Las criaturas que elijas hacen salvación de Constitución CD {cdConjuros}: 2d6 de daño necrótico (mitad si la superan). Una criatura de la zona recupera 2d6 PG."
+      },
+      {
+        "nombre": "Ayuda de la tierra",
+        "rasgo": "ayuda-de-la-tierra",
+        "tipo": "accion",
+        "nivel": 10,
+        "hastaNivel": 13,
+        "coste": "1 uso de Forma salvaje",
+        "resumen": "Acción de Magia: esfera de 3 m de radio a 18 m. Las criaturas que elijas hacen salvación de Constitución CD {cdConjuros}: 3d6 de daño necrótico (mitad si la superan). Una criatura de la zona recupera 3d6 PG."
+      },
+      {
+        "nombre": "Ayuda de la tierra",
+        "rasgo": "ayuda-de-la-tierra",
+        "tipo": "accion",
+        "nivel": 14,
+        "coste": "1 uso de Forma salvaje",
+        "resumen": "Acción de Magia: esfera de 3 m de radio a 18 m. Las criaturas que elijas hacen salvación de Constitución CD {cdConjuros}: 4d6 de daño necrótico (mitad si la superan). Una criatura de la zona recupera 4d6 PG."
+      },
+      {
+        "nombre": "Santuario de la naturaleza",
+        "rasgo": "santuario-de-la-naturaleza",
+        "tipo": "accion",
+        "nivel": 14,
+        "coste": "1 uso de Forma salvaje",
+        "resumen": "Acción de Magia: árboles espectrales llenan un cubo de 4,5 m a 36 m durante 1 minuto. Tus aliados y tú tenéis cobertura media en él, y tus aliados ganan la resistencia de tu Protección de la naturaleza."
+      },
+      {
+        "nombre": "Mover el santuario",
+        "rasgo": "santuario-de-la-naturaleza",
+        "tipo": "adicional",
+        "nivel": 14,
+        "condicion": "con Santuario de la naturaleza activo",
+        "resumen": "Desplazas el cubo de Santuario de la naturaleza hasta 18 m."
+      }
+    ]
+  }
+}

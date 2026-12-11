@@ -37,3 +37,6 @@ yarn-error.log*
 !/reference/raw/
 /reference/raw/*
 !/reference/raw/clases/
+
+# PHB 2024 data (copyrighted): lives in the private repo SSolvernia/compendio-dnd-phb
+/src/data/phb/

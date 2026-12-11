@@ -1,0 +1,147 @@
+{
+  "clase": "clerigo",
+  "acciones": [
+    {
+      "nombre": "Chispa divina",
+      "rasgo": "canalizar-divinidad",
+      "tipo": "accion",
+      "nivel": 2,
+      "hastaNivel": 6,
+      "usos": "Canalizar divinidad: 2 usos (3 a nivel 6, 4 a nivel 18) · recuperas 1 en descanso corto y todos en largo",
+      "coste": "1 uso de Canalizar divinidad",
+      "resumen": "Acción de Magia: otra criatura que veas a 9 m recupera 1d8 + {mod.SAB} PG, o hace una salvación de Constitución CD {cdConjuros} y sufre ese daño necrótico o radiante (mitad si la supera)."
+    },
+    {
+      "nombre": "Chispa divina",
+      "rasgo": "canalizar-divinidad",
+      "tipo": "accion",
+      "nivel": 7,
+      "hastaNivel": 12,
+      "usos": "Canalizar divinidad: 2 usos (3 a nivel 6, 4 a nivel 18) · recuperas 1 en descanso corto y todos en largo",
+      "coste": "1 uso de Canalizar divinidad",
+      "resumen": "Acción de Magia: otra criatura que veas a 9 m recupera 2d8 + {mod.SAB} PG, o hace una salvación de Constitución CD {cdConjuros} y sufre ese daño necrótico o radiante (mitad si la supera)."
+    },
+    {
+      "nombre": "Chispa divina",
+      "rasgo": "canalizar-divinidad",
+      "tipo": "accion",
+      "nivel": 13,
+      "hastaNivel": 17,
+      "usos": "Canalizar divinidad: 2 usos (3 a nivel 6, 4 a nivel 18) · recuperas 1 en descanso corto y todos en largo",
+      "coste": "1 uso de Canalizar divinidad",
+      "resumen": "Acción de Magia: otra criatura que veas a 9 m recupera 3d8 + {mod.SAB} PG, o hace una salvación de Constitución CD {cdConjuros} y sufre ese daño necrótico o radiante (mitad si la supera)."
+    },
+    {
+      "nombre": "Chispa divina",
+      "rasgo": "canalizar-divinidad",
+      "tipo": "accion",
+      "nivel": 18,
+      "usos": "Canalizar divinidad: 2 usos (3 a nivel 6, 4 a nivel 18) · recuperas 1 en descanso corto y todos en largo",
+      "coste": "1 uso de Canalizar divinidad",
+      "resumen": "Acción de Magia: otra criatura que veas a 9 m recupera 4d8 + {mod.SAB} PG, o hace una salvación de Constitución CD {cdConjuros} y sufre ese daño necrótico o radiante (mitad si la supera)."
+    },
+    {
+      "nombre": "Expulsar muertos vivientes",
+      "rasgo": "canalizar-divinidad",
+      "tipo": "accion",
+      "nivel": 2,
+      "hastaNivel": 4,
+      "coste": "1 uso de Canalizar divinidad",
+      "resumen": "Acción de Magia: cada muerto viviente que elijas a 9 m hace una salvación de Sabiduría CD {cdConjuros}; si falla, queda asustado e incapacitado 1 minuto y huye de ti. Termina si sufre daño."
+    },
+    {
+      "nombre": "Expulsar muertos vivientes",
+      "rasgo": "canalizar-divinidad",
+      "tipo": "accion",
+      "nivel": 5,
+      "coste": "1 uso de Canalizar divinidad",
+      "resumen": "Acción de Magia: cada muerto viviente elegido a 9 m hace salvación de SAB CD {cdConjuros}; si falla, queda asustado e incapacitado 1 min y sufre tantos d8 radiantes como tu mod. por SAB (mín. 1), sin romper el efecto."
+    },
+    {
+      "nombre": "Golpe divino",
+      "rasgo": "golpes-benditos",
+      "tipo": "turno",
+      "nivel": 7,
+      "hastaNivel": 13,
+      "usos": "1/turno",
+      "condicion": "si elegiste Golpe divino",
+      "resumen": "Cuando aciertas a una criatura con una tirada de ataque con arma, le causas 1d8 de daño necrótico o radiante adicional (a tu elección)."
+    },
+    {
+      "nombre": "Golpe divino",
+      "rasgo": "golpes-benditos-mejorados",
+      "tipo": "turno",
+      "nivel": 14,
+      "usos": "1/turno",
+      "condicion": "si elegiste Golpe divino",
+      "resumen": "Cuando aciertas a una criatura con una tirada de ataque con arma, le causas 2d8 de daño necrótico o radiante adicional (a tu elección)."
+    },
+    {
+      "nombre": "Lanzamiento potente",
+      "rasgo": "golpes-benditos",
+      "tipo": "turno",
+      "nivel": 7,
+      "hastaNivel": 13,
+      "condicion": "si elegiste Lanzamiento potente",
+      "resumen": "Tus trucos de clérigo suman {mod.SAB} a su daño."
+    },
+    {
+      "nombre": "Lanzamiento potente",
+      "rasgo": "golpes-benditos-mejorados",
+      "tipo": "turno",
+      "nivel": 14,
+      "condicion": "si elegiste Lanzamiento potente",
+      "resumen": "Tus trucos de clérigo suman {mod.SAB} a su daño. Al dañar a una criatura con uno, tú u otra criatura a 18 m ganáis PG temporales iguales al doble de tu mod. por SAB."
+    },
+    {
+      "nombre": "Intercesión divina",
+      "rasgo": "intercesion-divina",
+      "tipo": "accion",
+      "nivel": 10,
+      "hastaNivel": 19,
+      "usos": "1/descanso largo",
+      "resumen": "Acción de Magia: lanzas cualquier conjuro de clérigo de nivel 5 o inferior que no requiera reacción, sin gastar espacio de conjuro ni componentes materiales."
+    },
+    {
+      "nombre": "Intercesión divina",
+      "rasgo": "intercesion-divina-mayor",
+      "tipo": "accion",
+      "nivel": 20,
+      "usos": "1/descanso largo (si eliges deseo, no podrás repetir hasta 2d4 descansos largos)",
+      "resumen": "Acción de Magia: lanzas cualquier conjuro de clérigo de nivel 5 o inferior que no requiera reacción, o deseo, sin gastar espacio de conjuro ni componentes materiales."
+    }
+  ],
+  "subclases": {
+    "dominio-de-la-vida": [
+      {
+        "nombre": "Preservar vida",
+        "rasgo": "preservar-vida",
+        "tipo": "accion",
+        "nivel": 3,
+        "coste": "1 uso de Canalizar divinidad",
+        "resumen": "Acción de Magia: repartes 5 × {nivel} PG entre criaturas maltrechas a 9 m (puedes incluirte). Ninguna puede superar la mitad de sus PG máximos con esta curación."
+      },
+      {
+        "nombre": "Discípulo de la vida",
+        "rasgo": "discipulo-de-la-vida",
+        "tipo": "turno",
+        "nivel": 3,
+        "resumen": "Cuando lanzas con un espacio de conjuro un conjuro que cura, cada criatura curada recupera además 2 + el nivel del espacio en PG ese turno."
+      },
+      {
+        "nombre": "Sanador bendito",
+        "rasgo": "sanador-bendito",
+        "tipo": "turno",
+        "nivel": 6,
+        "resumen": "Justo después de lanzar con un espacio de conjuro un conjuro que cura a otra criatura que no seas tú, recuperas 2 + el nivel del espacio en PG."
+      },
+      {
+        "nombre": "Sanación suprema",
+        "rasgo": "sanacion-suprema",
+        "tipo": "turno",
+        "nivel": 17,
+        "resumen": "Cuando curas con un conjuro o con Canalizar divinidad, no tiras los dados de curación: cada dado da su valor máximo."
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "clase": "barbaro",
+  "acciones": [
+    {
+      "nombre": "Furia",
+      "rasgo": "furia",
+      "tipo": "adicional",
+      "nivel": 1,
+      "hastaNivel": 8,
+      "usos": "N.º de furias (tabla) · recuperas 1 en descanso corto y todas en largo",
+      "condicion": "sin armadura pesada",
+      "resumen": "Entras en furia: resistencia a daño contundente, cortante y perforante, +2 al daño con ataques de FUE y ventaja en pruebas y salvaciones de FUE. No puedes lanzar conjuros ni concentrarte."
+    },
+    {
+      "nombre": "Furia",
+      "rasgo": "furia",
+      "tipo": "adicional",
+      "nivel": 9,
+      "hastaNivel": 15,
+      "usos": "N.º de furias (tabla) · recuperas 1 en descanso corto y todas en largo",
+      "condicion": "sin armadura pesada",
+      "resumen": "Entras en furia: resistencia a daño contundente, cortante y perforante, +3 al daño con ataques de FUE y ventaja en pruebas y salvaciones de FUE. No puedes lanzar conjuros ni concentrarte."
+    },
+    {
+      "nombre": "Furia",
+      "rasgo": "furia",
+      "tipo": "adicional",
+      "nivel": 16,
+      "usos": "N.º de furias (tabla) · recuperas 1 en descanso corto y todas en largo",
+      "condicion": "sin armadura pesada",
+      "resumen": "Entras en furia: resistencia a daño contundente, cortante y perforante, +4 al daño con ataques de FUE y ventaja en pruebas y salvaciones de FUE. No puedes lanzar conjuros ni concentrarte."
+    },
+    {
+      "nombre": "Prolongar la furia",
+      "rasgo": "furia",
+      "tipo": "adicional",
+      "nivel": 1,
+      "hastaNivel": 14,
+      "condicion": "en furia",
+      "resumen": "Mantienes la furia otro turno (atacar o forzar una salvación también lo hace), hasta 10 min. Desde nivel 3, en furia usas FUE en Acrobacias, Intimidación, Percepción, Sigilo y Supervivencia."
+    },
+    {
+      "nombre": "Ataque temerario",
+      "rasgo": "ataque-temerario",
+      "tipo": "ataque",
+      "nivel": 2,
+      "resumen": "Al hacer tu primer ataque del turno decides atacar temerariamente: ventaja en tus ataques de FUE hasta el inicio de tu siguiente turno, pero los ataques contra ti también tienen ventaja."
+    },
+    {
+      "nombre": "Ataque adicional",
+      "rasgo": "ataque-adicional",
+      "tipo": "ataque",
+      "nivel": 5,
+      "ataques": 2,
+      "resumen": "Cuando llevas a cabo la acción de Atacar en tu turno, haces dos ataques en lugar de uno."
+    },
+    {
+      "nombre": "Movimiento rápido",
+      "rasgo": "movimiento-rapido",
+      "tipo": "movimiento",
+      "nivel": 5,
+      "velocidad": 3,
+      "condicion": "sin armadura pesada",
+      "resumen": "Tu velocidad aumenta en 3 m."
+    },
+    {
+      "nombre": "Salto instintivo",
+      "rasgo": "salto-instintivo",
+      "tipo": "movimiento",
+      "nivel": 7,
+      "resumen": "Como parte de la acción adicional con la que entras en furia, te mueves hasta la mitad de tu velocidad."
+    },
+    {
+      "nombre": "Golpe brutal",
+      "rasgo": "golpe-brutal",
+      "tipo": "ataque",
+      "nivel": 9,
+      "hastaNivel": 12,
+      "condicion": "usando Ataque temerario",
+      "resumen": "Renuncias a la ventaja en un ataque de FUE; si aciertas, +1d10 de daño y eliges: Golpe enérgico (lo empujas 4,5 m y puedes seguirlo media velocidad) o Golpe ralentizador (−4,5 m de velocidad)."
+    },
+    {
+      "nombre": "Golpe brutal",
+      "rasgo": "golpe-brutal-mejorado",
+      "tipo": "ataque",
+      "nivel": 13,
+      "hastaNivel": 16,
+      "condicion": "usando Ataque temerario",
+      "resumen": "Renuncias a la ventaja en un ataque de FUE; si aciertas, +1d10 de daño y un efecto: enérgico, ralentizador, abrumador (desventaja en su próxima salvación, sin ataques de oportunidad) o desgarrador (+5 al próximo ataque)."
+    },
+    {
+      "nombre": "Golpe brutal",
+      "rasgo": "golpe-brutal-mejorado-17",
+      "tipo": "ataque",
+      "nivel": 17,
+      "condicion": "usando Ataque temerario",
+      "resumen": "Renuncias a la ventaja en un ataque de FUE; si aciertas, +2d10 de daño y aplicas dos efectos distintos: enérgico, ralentizador, abrumador o desgarrador."
+    },
+    {
+      "nombre": "Furia implacable",
+      "rasgo": "furia-implacable",
+      "tipo": "turno",
+      "nivel": 11,
+      "condicion": "en furia",
+      "usos": "CD 10, +5 por cada uso · vuelve a 10 tras descanso corto o largo",
+      "resumen": "Cuando caes a 0 PG sin morir, haces una salvación de CON; si la superas, tus PG pasan a ser {nivel} × 2."
+    },
+    {
+      "nombre": "Furia persistente",
+      "rasgo": "furia-persistente",
+      "tipo": "turno",
+      "nivel": 15,
+      "usos": "1 vez · descanso largo",
+      "resumen": "Cuando tiras iniciativa, recuperas todos los usos de Furia gastados. Además, tu furia dura 10 minutos sin prolongarla y solo termina antes si quedas inconsciente o te pones armadura pesada."
+    }
+  ],
+  "subclases": {
+    "senda-del-berserker": [
+      {
+        "nombre": "Frenesí",
+        "rasgo": "frenesi",
+        "tipo": "turno",
+        "nivel": 3,
+        "condicion": "en furia y usando Ataque temerario",
+        "resumen": "El primer objetivo al que aciertas con un ataque de FUE en tu turno recibe daño extra: tantos d6 como tu daño por furia (2d6; 3d6 desde nivel 9; 4d6 desde 16)."
+      },
+      {
+        "nombre": "Represalia",
+        "rasgo": "represalia",
+        "tipo": "reaccion",
+        "nivel": 10,
+        "resumen": "Cuando una criatura a 1,5 m o menos te causa daño, le haces un ataque cuerpo a cuerpo con un arma o un ataque sin armas."
+      },
+      {
+        "nombre": "Presencia intimidante",
+        "rasgo": "presencia-intimidante",
+        "tipo": "adicional",
+        "nivel": 14,
+        "usos": "1 vez · descanso largo, o gasta un uso de Furia para restablecerla",
+        "resumen": "Las criaturas que elijas en una emanación de 9 m hacen una salvación de SAB (CD {cd.FUE}) o quedan asustadas 1 minuto; repiten la salvación al final de cada uno de sus turnos."
+      }
+    ]
+  }
+}

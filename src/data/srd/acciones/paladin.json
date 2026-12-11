@@ -1,0 +1,106 @@
+{
+  "clase": "paladin",
+  "acciones": [
+    {
+      "nombre": "Imponer las manos",
+      "rasgo": "imponer-las-manos",
+      "tipo": "adicional",
+      "nivel": 1,
+      "hastaNivel": 13,
+      "usos": "Reserva de 5 × {nivel} PG · se recarga en descanso largo",
+      "resumen": "Tocas a una criatura (tú incluido) y le devuelves los PG que elijas de tu reserva. Gastando 5 puntos de la reserva puedes, en su lugar, eliminar el estado envenenado."
+    },
+    {
+      "nombre": "Imponer las manos",
+      "rasgo": "toque-reparador",
+      "tipo": "adicional",
+      "nivel": 14,
+      "usos": "Reserva de 5 × {nivel} PG · se recarga en descanso largo",
+      "resumen": "Tocas a una criatura y le devuelves PG de tu reserva. Por cada 5 puntos gastados también eliminas un estado: envenenado, asustado, aturdido, cegado, ensordecido, hechizado o paralizado."
+    },
+    {
+      "nombre": "Maestría con armas",
+      "rasgo": "maestria-con-armas",
+      "tipo": "ataque",
+      "nivel": 1,
+      "resumen": "Al atacar con uno de los dos tipos de arma que hayas elegido, aplicas su propiedad de maestría. Puedes cambiar la elección tras un descanso largo."
+    },
+    {
+      "nombre": "Castigo de paladín",
+      "rasgo": "castigo-de-paladin",
+      "tipo": "adicional",
+      "nivel": 2,
+      "usos": "1 lanzamiento sin espacio · recuperas en descanso largo",
+      "resumen": "Siempre tienes preparado castigo divino: tras acertar con un arma cuerpo a cuerpo o un ataque sin armas, +2d8 radiante (+1d8 por nivel de espacio por encima de 1; +1d8 contra infernales y muertos vivientes)."
+    },
+    {
+      "nombre": "Sentidos divinos",
+      "rasgo": "canalizar-divinidad",
+      "tipo": "adicional",
+      "nivel": 3,
+      "usos": "Canalizar divinidad: 2 usos (3 en nivel 11) · recuperas 1 en descanso corto y todos en largo",
+      "coste": "1 uso de Canalizar divinidad",
+      "resumen": "Durante 10 minutos percibes celestiales, infernales y muertos vivientes a 18 m o menos, y lugares u objetos consagrados o profanados."
+    },
+    {
+      "nombre": "Ataque adicional",
+      "rasgo": "ataque-adicional",
+      "tipo": "ataque",
+      "nivel": 5,
+      "ataques": 2,
+      "resumen": "Cuando llevas a cabo la acción de Atacar en tu turno, haces dos ataques en lugar de uno."
+    },
+    {
+      "nombre": "Corcel fiel",
+      "rasgo": "corcel-fiel",
+      "tipo": "accion",
+      "nivel": 5,
+      "usos": "1 lanzamiento sin espacio · recuperas en descanso largo",
+      "resumen": "Siempre tienes preparado hallar corcel y puedes lanzarlo para invocar una montura sobrenatural que lucha a tu lado."
+    },
+    {
+      "nombre": "Abjurar de los enemigos",
+      "rasgo": "abjurar-de-los-enemigos",
+      "tipo": "accion",
+      "nivel": 9,
+      "coste": "1 uso de Canalizar divinidad",
+      "resumen": "Acción de Magia: hasta {mod.CAR} criaturas (mín. 1) a 18 m o menos hacen una salvación de Sabiduría CD {cdConjuros} o quedan asustadas 1 minuto o hasta recibir daño, limitadas a moverse, una acción o una adicional."
+    },
+    {
+      "nombre": "Golpes radiantes",
+      "rasgo": "golpes-radiantes",
+      "tipo": "ataque",
+      "nivel": 11,
+      "resumen": "Cuando aciertas con un arma cuerpo a cuerpo o un ataque sin armas, el objetivo sufre 1d8 de daño radiante adicional."
+    }
+  ],
+  "subclases": {
+    "juramento-de-entrega": [
+      {
+        "nombre": "Arma sagrada",
+        "rasgo": "arma-sagrada",
+        "tipo": "ataque",
+        "nivel": 3,
+        "coste": "1 uso de Canalizar divinidad",
+        "condicion": "al llevar a cabo la acción de Atacar",
+        "resumen": "Durante 10 minutos, un arma cuerpo a cuerpo suma {mod.CAR} (mín. +1) a sus tiradas de ataque, puede hacer daño radiante y emite luz brillante en 6 m y luz tenue 6 m más allá."
+      },
+      {
+        "nombre": "Castigo protector",
+        "rasgo": "castigo-protector",
+        "tipo": "adicional",
+        "nivel": 15,
+        "condicion": "al lanzar castigo divino",
+        "resumen": "Tus aliados y tú tenéis cobertura media mientras estéis en tu Aura de protección, hasta el principio de tu siguiente turno."
+      },
+      {
+        "nombre": "Halo sagrado",
+        "rasgo": "halo-sagrado",
+        "tipo": "adicional",
+        "nivel": 20,
+        "usos": "1 · recuperas en descanso largo o gastando un espacio de conjuro de nivel 5",
+        "resumen": "10 min: los enemigos que empiecen su turno en tu aura sufren {mod.CAR} + {competencia} de daño radiante, el aura emite luz solar y tienes ventaja en salvaciones contra infernales y muertos vivientes."
+      }
+    ]
+  }
+}
