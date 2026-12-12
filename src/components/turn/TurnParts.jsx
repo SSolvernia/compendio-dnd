@@ -11,21 +11,34 @@ function Badge({ children, tone = "gold" }) {
     warn: "border-red-400/40 bg-red-400/10 text-red-300",
   };
   return (
-    <span className={`inline-block rounded-md border px-1.5 py-0.5 text-[0.68rem] leading-none ${tones[tone]}`}>
+    <span className={`inline-block rounded-md border px-1.5 py-0.5 text-[0.68rem] leading-tight ${tones[tone]}`}>
       {children}
     </span>
   );
 }
 
+// Row badges stay short enough for one line on a phone; the sheet shows the full text.
+const USES_MAX = 42;
+const COST_MAX = 36;
+const CONDITION_MAX = 30;
+
 // The part of a "uses" text worth showing at a glance: "2 · recuperas…" → "2 usos",
-// "1/descanso largo (si eliges…)" → "1/descanso largo". The sheet shows it whole.
+// "1/descanso largo (si eliges…)" → "1/descanso largo". A count that grows with level
+// ("2 usos (3 a nivel 6…)") is not reduced to its base number, which would be wrong.
 function shortUses(usos) {
-  const head = usos.split(" · ")[0].replace(/\s*\(.*$/, "").trim();
+  const first = usos.split(" · ")[0];
+  const cut = first.indexOf("(");
+  const head = (cut < 0 ? first : first.slice(0, cut)).trim();
+  if (cut >= 0 && /nivel/i.test(first.slice(cut))) return "Usos según tu nivel";
   if (/^\d+$/.test(head)) return `${head} ${head === "1" ? "uso" : "usos"}`;
-  return head;
+  return head.length <= USES_MAX ? head : "Usos limitados";
 }
 
-const shortCost = (coste) => coste.replace(/\s*\(.*$/, "").trim();
+function shortCost(coste) {
+  const head = coste.replace(/\s*\(.*$/, "").trim();
+  return head.length <= COST_MAX ? `Coste: ${head}` : "Con coste";
+}
+
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 // Class, subclass, species and feat entries from the overlay data (already filtered and
@@ -69,11 +82,11 @@ export function ActionList({ items, slotLabel }) {
                   {e.usos || e.coste || e.condicion || e.velocidad ? (
                     <span className="mt-1 flex flex-wrap gap-1.5">
                       {e.usos ? <Badge>{shortUses(e.usos)}</Badge> : null}
-                      {e.coste ? <Badge tone="dim">Coste: {shortCost(e.coste)}</Badge> : null}
+                      {e.coste ? <Badge tone="dim">{shortCost(e.coste)}</Badge> : null}
                       {e.velocidad ? <Badge>+{e.velocidad} m</Badge> : null}
                       {e.condicion ? (
                         <Badge tone={blocked ? "warn" : "dim"}>
-                          {blocked ? "No ahora" : e.condicion.length <= 28 ? e.condicion : "con condición"}
+                          {blocked ? "No ahora" : e.condicion.length <= CONDITION_MAX ? e.condicion : "Con condición"}
                         </Badge>
                       ) : null}
                     </span>
