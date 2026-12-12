@@ -42,7 +42,8 @@ rules (SRD only in Git; PHB 2024 data only in the private repo).
   (`ALLOWED_AUTH_ENDPOINTS`).
 - **Copyright.** Only SRD 5.2.1 content is versioned. PHB 2024 data is read on
   the server from the private repo (`src/lib/phb`) and only reaches signed-in
-  users (`/turno` props and `/api/phb/subclases/<class>` for the sheet). Never import `src/data/phb/` from code that a build
+  users (`/turno` props, and `/api/phb/subclases/<class>` plus `/api/phb/origenes`
+  for the sheet). Never import `src/data/phb/` from code that a build
   bundles; the deploy guard scans the output for it.
 - **React.** Do not add `useEffect` without the owner's approval. Prefer
   derived state, event handlers and `useSyncExternalStore`.

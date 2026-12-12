@@ -28,7 +28,78 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [90, 90] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        90,
+        90
+      ]
+    },
+    "linajes": {
+      "etiqueta": "Linaje dracónico",
+      "lista": [
+        {
+          "slug": "azul",
+          "nombre": "Dragón azul",
+          "tipoDano": "relámpago",
+          "beneficio": "Tu Ataque de aliento causa daño de relámpago y tienes resistencia al daño de relámpago."
+        },
+        {
+          "slug": "blanco",
+          "nombre": "Dragón blanco",
+          "tipoDano": "frío",
+          "beneficio": "Tu Ataque de aliento causa daño de frío y tienes resistencia al daño de frío."
+        },
+        {
+          "slug": "bronce",
+          "nombre": "Dragón bronce",
+          "tipoDano": "relámpago",
+          "beneficio": "Tu Ataque de aliento causa daño de relámpago y tienes resistencia al daño de relámpago."
+        },
+        {
+          "slug": "cobre",
+          "nombre": "Dragón cobre",
+          "tipoDano": "ácido",
+          "beneficio": "Tu Ataque de aliento causa daño de ácido y tienes resistencia al daño de ácido."
+        },
+        {
+          "slug": "negro",
+          "nombre": "Dragón negro",
+          "tipoDano": "ácido",
+          "beneficio": "Tu Ataque de aliento causa daño de ácido y tienes resistencia al daño de ácido."
+        },
+        {
+          "slug": "oro",
+          "nombre": "Dragón oro",
+          "tipoDano": "fuego",
+          "beneficio": "Tu Ataque de aliento causa daño de fuego y tienes resistencia al daño de fuego."
+        },
+        {
+          "slug": "oropel",
+          "nombre": "Dragón oropel",
+          "tipoDano": "fuego",
+          "beneficio": "Tu Ataque de aliento causa daño de fuego y tienes resistencia al daño de fuego."
+        },
+        {
+          "slug": "plata",
+          "nombre": "Dragón plata",
+          "tipoDano": "frío",
+          "beneficio": "Tu Ataque de aliento causa daño de frío y tienes resistencia al daño de frío."
+        },
+        {
+          "slug": "rojo",
+          "nombre": "Dragón rojo",
+          "tipoDano": "fuego",
+          "beneficio": "Tu Ataque de aliento causa daño de fuego y tienes resistencia al daño de fuego."
+        },
+        {
+          "slug": "verde",
+          "nombre": "Dragón verde",
+          "tipoDano": "veneno",
+          "beneficio": "Tu Ataque de aliento causa daño de veneno y tienes resistencia al daño de veneno."
+        }
+      ]
+    }
   },
   {
     "slug": "elfo",
@@ -59,7 +130,78 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [90, 91] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        90,
+        91
+      ]
+    },
+    "linajes": {
+      "etiqueta": "Linaje élfico",
+      "lista": [
+        {
+          "slug": "alto-elfo",
+          "nombre": "Alto elfo",
+          "beneficio": "Conoces el truco prestidigitación; tras un descanso largo puedes cambiarlo por otro truco de la lista de mago.",
+          "conjuros": [
+            {
+              "nivel": 1,
+              "id": "prestidigitacion"
+            },
+            {
+              "nivel": 3,
+              "id": "detectar-magia"
+            },
+            {
+              "nivel": 5,
+              "id": "paso-brumoso"
+            }
+          ]
+        },
+        {
+          "slug": "drow",
+          "nombre": "Drow",
+          "visionOscuridad": 36,
+          "beneficio": "Tu visión en la oscuridad aumenta a 36 m y conoces el truco luces danzantes.",
+          "conjuros": [
+            {
+              "nivel": 1,
+              "id": "luces-danzantes"
+            },
+            {
+              "nivel": 3,
+              "id": "fuego-feerico"
+            },
+            {
+              "nivel": 5,
+              "id": "oscuridad"
+            }
+          ]
+        },
+        {
+          "slug": "elfo-de-los-bosques",
+          "nombre": "Elfo de los bosques",
+          "velocidad": 10.5,
+          "beneficio": "Tu velocidad aumenta a 10,5 m y conoces el truco saber druídico.",
+          "conjuros": [
+            {
+              "nivel": 1,
+              "id": "saber-druidico"
+            },
+            {
+              "nivel": 3,
+              "id": "zancada-prodigiosa"
+            },
+            {
+              "nivel": 5,
+              "id": "pasar-sin-rastro"
+            }
+          ]
+        }
+      ],
+      "nota": "Los conjuros de nivel 3 y 5 siempre están preparados; puedes lanzar cada uno una vez sin espacio (se recupera tras un descanso largo) o con un espacio. Aptitud mágica: INT, SAB o CAR (la eliges al escoger el linaje)."
+    }
   },
   {
     "slug": "enano",
@@ -86,7 +228,13 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [91, 91] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        91,
+        91
+      ]
+    }
   },
   {
     "slug": "gnomo",
@@ -109,7 +257,49 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [91, 91] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        91,
+        91
+      ]
+    },
+    "linajes": {
+      "etiqueta": "Linaje gnomo",
+      "lista": [
+        {
+          "slug": "gnomo-de-las-rocas",
+          "nombre": "Gnomo de las rocas",
+          "beneficio": "Conoces prestidigitación y reparar. En 10 minutos creas un dispositivo mecánico Diminuto (CA 5, 1 PG) con un efecto de prestidigitación, que se activa con una acción adicional y un toque. Hasta tres a la vez; se desarman a las 8 horas.",
+          "conjuros": [
+            {
+              "nivel": 1,
+              "id": "prestidigitacion"
+            },
+            {
+              "nivel": 1,
+              "id": "reparar"
+            }
+          ]
+        },
+        {
+          "slug": "gnomo-de-los-bosques",
+          "nombre": "Gnomo de los bosques",
+          "beneficio": "Conoces ilusión menor y siempre tienes preparado hablar con los animales: lo lanzas sin espacio tantas veces como tu bonificador por competencia (se recuperan tras un descanso largo) o con un espacio.",
+          "conjuros": [
+            {
+              "nivel": 1,
+              "id": "ilusion-menor"
+            },
+            {
+              "nivel": 1,
+              "id": "hablar-con-los-animales"
+            }
+          ]
+        }
+      ],
+      "nota": "Aptitud mágica: INT, SAB o CAR (la eliges al escoger el linaje)."
+    }
   },
   {
     "slug": "goliat",
@@ -132,7 +322,49 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [92, 92] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        92,
+        92
+      ]
+    },
+    "linajes": {
+      "etiqueta": "Linaje gigante",
+      "lista": [
+        {
+          "slug": "gigante-de-fuego",
+          "nombre": "Abrasión del fuego (gigante de fuego)",
+          "beneficio": "Al acertar con una tirada de ataque y causar daño, añades 1d10 de daño de fuego."
+        },
+        {
+          "slug": "gigante-de-las-colinas",
+          "nombre": "Caída de las colinas (gigante de las colinas)",
+          "beneficio": "Al acertar a una criatura Grande o menor con una tirada de ataque y causarle daño, puedes derribarla."
+        },
+        {
+          "slug": "gigante-de-las-nubes",
+          "nombre": "Excursión de las nubes (gigante de las nubes)",
+          "beneficio": "Como acción adicional, te teletransportas hasta 9 m a un espacio sin ocupar que veas."
+        },
+        {
+          "slug": "gigante-de-escarcha",
+          "nombre": "Frío de la escarcha (gigante de escarcha)",
+          "beneficio": "Al acertar con una tirada de ataque y causar daño, añades 1d6 de daño de frío y reduces su velocidad en 3 m hasta el inicio de tu siguiente turno."
+        },
+        {
+          "slug": "gigante-de-piedra",
+          "nombre": "Resistencia de la piedra (gigante de piedra)",
+          "beneficio": "Al recibir daño, con tu reacción tiras 1d12 + tu modificador por CON y reduces el daño en ese total."
+        },
+        {
+          "slug": "gigante-de-las-tormentas",
+          "nombre": "Trueno de la tormenta (gigante de las tormentas)",
+          "beneficio": "Cuando una criatura a 18 m o menos te causa daño, con tu reacción le infliges 1d8 de daño de trueno."
+        }
+      ],
+      "nota": "Usos: tu bonificador por competencia; se recuperan tras un descanso largo."
+    }
   },
   {
     "slug": "humano",
@@ -155,7 +387,13 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [92, 92] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        92,
+        92
+      ]
+    }
   },
   {
     "slug": "mediano",
@@ -182,7 +420,13 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [92, 92] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        92,
+        92
+      ]
+    }
   },
   {
     "slug": "orco",
@@ -205,7 +449,13 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [92, 92] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        92,
+        92
+      ]
+    }
   },
   {
     "slug": "tiefling",
@@ -228,6 +478,78 @@
       }
     ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
-    "fuente": { "documento": "SRD 5.2.1", "paginas": [93, 93] }
+    "fuente": {
+      "documento": "SRD 5.2.1",
+      "paginas": [
+        93,
+        93
+      ]
+    },
+    "linajes": {
+      "etiqueta": "Legado infernal",
+      "lista": [
+        {
+          "slug": "abisal",
+          "nombre": "Abisal",
+          "resistencia": "veneno",
+          "beneficio": "Tienes resistencia al daño de veneno y conoces el truco rociada venenosa.",
+          "conjuros": [
+            {
+              "nivel": 1,
+              "id": "rociada-venenosa"
+            },
+            {
+              "nivel": 3,
+              "id": "rayo-nauseabundo"
+            },
+            {
+              "nivel": 5,
+              "id": "inmovilizar-persona"
+            }
+          ]
+        },
+        {
+          "slug": "ctonico",
+          "nombre": "Ctónico",
+          "resistencia": "necrótico",
+          "beneficio": "Tienes resistencia al daño necrótico y conoces el truco toque helado.",
+          "conjuros": [
+            {
+              "nivel": 1,
+              "id": "toque-helado"
+            },
+            {
+              "nivel": 3,
+              "id": "falsa-vida"
+            },
+            {
+              "nivel": 5,
+              "id": "rayo-debilitador"
+            }
+          ]
+        },
+        {
+          "slug": "infernal",
+          "nombre": "Infernal",
+          "resistencia": "fuego",
+          "beneficio": "Tienes resistencia al daño de fuego y conoces el truco descarga de fuego.",
+          "conjuros": [
+            {
+              "nivel": 1,
+              "id": "descarga-de-fuego"
+            },
+            {
+              "nivel": 3,
+              "id": "represion-infernal"
+            },
+            {
+              "nivel": 5,
+              "id": "oscuridad"
+            }
+          ]
+        }
+      ],
+      "nota": "Los conjuros de nivel 3 y 5 siempre están preparados; puedes lanzar cada uno una vez sin espacio (se recupera tras un descanso largo) o con un espacio. Aptitud mágica: INT, SAB o CAR (la eliges al escoger el legado); taumaturgia usa la misma."
+    }
   }
 ]

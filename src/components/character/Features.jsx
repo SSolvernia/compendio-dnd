@@ -1,8 +1,48 @@
 "use client";
 
+import spells from "@/data/spells.json";
 import { SKILLS, SUBCLASS_LEVEL } from "@/lib/character/constants";
-import { useSubclassOptions } from "@/lib/character/extra-subclasses";
+import { useSubclassOptions } from "@/lib/character/phb-extras";
 import { Section, Label, SelectField, HelpTip, ToolHelp } from "./ui";
+
+const SPELL_NAME = Object.fromEntries(spells.map((s) => [s.id, s.nombre]));
+
+// Chosen lineage (fiendish legacy, elven lineage…): its benefit and the spells it grants,
+// with the ones of higher character levels dimmed until reached.
+function LineageDetails({ species, lineage, level }) {
+  if (!species.linajes) return null;
+  if (!lineage) {
+    return (
+      <p className="mt-2 rounded-lg border border-dashed border-line bg-ink-2/50 py-2.5 text-center text-sm text-parch-dim">
+        Elige tu {species.linajes.etiqueta.toLowerCase()} en el apartado «Identidad».
+      </p>
+    );
+  }
+  return (
+    <div className="mt-2 rounded-lg border border-gold/30 bg-ink-2 p-3 text-sm">
+      <p className="font-display text-parch">
+        {species.linajes.etiqueta} · {lineage.nombre}
+      </p>
+      <p className="mt-1 leading-relaxed text-parch-dim">{lineage.beneficio}</p>
+      {lineage.conjuros?.length ? (
+        <ul className="mt-2 flex flex-wrap gap-1.5">
+          {lineage.conjuros.map((c) => (
+            <li
+              key={`${c.nivel}-${c.id}`}
+              className={`rounded border px-2 py-0.5 text-xs ${
+                c.nivel <= level ? "border-gold/40 text-gold-soft" : "border-line text-parch-dim/50"
+              }`}
+              title={c.nivel <= level ? undefined : `Se obtiene a nivel ${c.nivel}`}
+            >
+              Nv {c.nivel} · {SPELL_NAME[c.id] ?? c.id}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {species.linajes.nota ? <p className="mt-2 text-xs text-parch-dim/70">{species.linajes.nota}</p> : null}
+    </div>
+  );
+}
 
 function FeatureList({ features }) {
   if (!features?.length) return null;
@@ -107,6 +147,7 @@ export default function Features({ character, derived, srd, update }) {
           <div className="mt-1.5">
             <FeatureList features={species.rasgos} />
           </div>
+          <LineageDetails species={species} lineage={derived.lineage} level={derived.level} />
         </div>
       ) : null}
 
@@ -177,7 +218,7 @@ export default function Features({ character, derived, srd, update }) {
             onChange={addFeat}
             options={featList
               .filter((f) => !chosenFeats.includes(f.slug))
-              .map((f) => ({ value: f.slug, label: f.nombre }))}
+              .map((f) => ({ value: f.slug, label: f.phb ? `${f.nombre} · PHB 2024` : f.nombre }))}
             placeholder="Añadir dote…"
           />
         </div>

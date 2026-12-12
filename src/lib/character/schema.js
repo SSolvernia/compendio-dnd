@@ -15,6 +15,7 @@ export function createCharacter() {
       subclassSlug: "",
       level: 1,
       speciesSlug: "",
+      lineageSlug: "", // species choice: elven lineage, fiendish legacy, draconic ancestry…
       backgroundSlug: "",
       alignment: "",
     },
@@ -96,6 +97,7 @@ function migrateV1(d) {
       subclassSlug: d.identidad?.subclaseSlug,
       level: d.identidad?.nivel,
       speciesSlug: d.identidad?.especieSlug,
+      lineageSlug: d.identidad?.linajeSlug,
       backgroundSlug: d.identidad?.trasfondoSlug,
       alignment: d.identidad?.alineamiento,
     },

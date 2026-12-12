@@ -166,7 +166,7 @@ function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }
         <p className="text-sm text-parch-dim">
           {charClass ? `${charClass.nombre} ${derived.level}` : "Sin clase"}
           {turn.subclass ? ` · ${turn.subclass.nombre}` : ""}
-          {species ? ` · ${species.nombre}` : ""}
+          {species ? ` · ${species.nombre}${derived.lineage ? ` (${derived.lineage.nombre})` : ""}` : ""}
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)]">
           <NumberField

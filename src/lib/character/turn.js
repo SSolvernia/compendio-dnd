@@ -159,7 +159,25 @@ export function deriveTurnActions(character, derived, data) {
   for (const b of actions.basics?.acciones || []) entries.push({ ...b, origin: "Regla básica", basic: true, conditionMet: true });
   if (charClass) push(classActions?.acciones, charClass.nombre, level);
   if (subclass) push(subclass.acciones, subclass.nombre, level);
-  if (species) push(actions.species?.[species.slug], species.nombre, level);
+  if (species) {
+    // Lineage-specific entries: only the chosen lineage's, or all of them as options while
+    // none is chosen. The draconic ancestry fills in the breath weapon's damage type.
+    const lineage = species.linajes?.lista.find((l) => l.slug === id.lineageSlug) || null;
+    const speciesActions = (actions.species?.[species.slug] || [])
+      .filter((e) => !e.linaje || !lineage || e.linaje === lineage.slug)
+      .map((e) => {
+        let out = e;
+        if (e.linaje && !lineage) {
+          const option = species.linajes?.lista.find((l) => l.slug === e.linaje);
+          out = { ...out, condicion: `solo ${option?.nombre ?? e.linaje}` };
+        }
+        if (lineage?.tipoDano && out.resumen) {
+          out = { ...out, resumen: out.resumen.replace("del daño de tu linaje", `de daño de ${lineage.tipoDano}`) };
+        }
+        return out;
+      });
+    push(speciesActions, species.nombre, level);
+  }
   for (const slug of character.traits?.featSlugs || []) {
     const feat = srd.feats?.[slug];
     if (feat) push(actions.feats?.[slug], `Dote: ${feat.nombre}`, level);

@@ -12,6 +12,7 @@ export function deriveCharacter(character, srd = {}) {
 
   const charClass = srd.classes?.[character.identity.classSlug] || null;
   const species = srd.species?.[character.identity.speciesSlug] || null;
+  const lineage = species?.linajes?.lista.find((l) => l.slug === character.identity.lineageSlug) || null;
   const hitDie = charClass?.dadoGolpe ?? "d8";
   const castingAbility = charClass?.caracteristicaLanzamiento ?? null;
   const casterType =
@@ -71,7 +72,8 @@ export function deriveCharacter(character, srd = {}) {
     initiative: C.initiative(abilities, character.combat?.initiativeBonus || 0),
     passivePerception: C.passivePerception(abilities, proficiencies, level),
     carryingCapacity: C.carryingCapacity(abilities),
-    speed: species?.velocidad ?? BASE_SPEED,
+    speed: lineage?.velocidad ?? species?.velocidad ?? BASE_SPEED,
+    lineage,
     size: species?.tamaño ?? null,
     hitDie,
     caster,

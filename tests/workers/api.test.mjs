@@ -112,6 +112,7 @@ describe("public pages and headers", () => {
     assert.equal((await anon.request("/api/favorites", { method: "POST", body: { spellId: "amistad", favorite: true } })).status, 401);
     assert.equal((await anon.request("/api/admin/invites", { method: "POST", body: {} })).status, 401);
     assert.equal((await anon.request("/api/phb/subclases/bardo")).status, 401);
+    assert.equal((await anon.request("/api/phb/origenes")).status, 401);
   });
 });
 
@@ -330,6 +331,10 @@ describe("character sheets", () => {
     assert.match(res.headers.get("cache-control"), /private, no-store/);
     assert.equal((await alice.request("/api/phb/subclases/nigromante")).status, 404);
     assert.equal((await alice.request("/api/phb/subclases/..%2Fsecretos")).status, 404);
+    const origins = await alice.request("/api/phb/origenes");
+    assert.equal(origins.status, 200);
+    assert.ok(Array.isArray(origins.data.backgrounds) && Array.isArray(origins.data.feats));
+    assert.match(origins.headers.get("cache-control"), /private, no-store/);
   });
 });
 

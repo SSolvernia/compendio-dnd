@@ -2,7 +2,7 @@
 
 import { setIn } from "@/lib/character/schema";
 import { ABILITIES, SUBCLASS_LEVEL } from "@/lib/character/constants";
-import { useSubclassOptions } from "@/lib/character/extra-subclasses";
+import { useSubclassOptions } from "@/lib/character/phb-extras";
 import { Section, Label, TextField, NumberField, SelectField } from "./ui";
 
 const ALIGNMENTS = [
@@ -15,6 +15,7 @@ export default function Identity({ character, derived, srd, update, setCharacter
   const id = character.identity;
   const charClass = srd.classes?.[id.classSlug] || null;
   const subclassUnlocked = derived.level >= SUBCLASS_LEVEL;
+  const species = srd.species?.[id.speciesSlug] || null;
   // SRD subclasses plus, when signed in, the PHB 2024 ones of this class.
   const subclasses = useSubclassOptions(charClass);
   const subclassOptions = subclasses.map((s) => ({
@@ -40,6 +41,21 @@ export default function Identity({ character, derived, srd, update, setCharacter
       return next;
     });
   };
+
+  // SRD backgrounds plus, when signed in, the PHB 2024 ones (see CharacterSheet).
+  const backgroundOptions = (srd.lists?.backgrounds || []).map((b) => ({
+    value: b.slug,
+    label: b.phb ? `${b.nombre} · PHB 2024` : b.nombre,
+  }));
+  if (id.backgroundSlug && !backgroundOptions.some((o) => o.value === id.backgroundSlug)) {
+    backgroundOptions.push({ value: id.backgroundSlug, label: "Trasfondo del PHB 2024 (inicia sesión)" });
+  }
+
+  // Each species has its own lineages, so changing species clears the choice.
+  const pickSpecies = (slug) =>
+    setCharacter((prev) =>
+      setIn(setIn(prev, ["identity", "speciesSlug"], slug), ["identity", "lineageSlug"], "")
+    );
 
   return (
     <Section title="Identidad" className={className}>
@@ -84,15 +100,24 @@ export default function Identity({ character, derived, srd, update, setCharacter
         <SelectField
           label="Especie"
           value={id.speciesSlug}
-          onChange={(v) => update(["identity", "speciesSlug"], v)}
+          onChange={pickSpecies}
           options={opts(srd.lists?.species)}
           placeholder="Elige especie"
         />
+        {species?.linajes ? (
+          <SelectField
+            label={species.linajes.etiqueta}
+            value={id.lineageSlug}
+            onChange={(v) => update(["identity", "lineageSlug"], v)}
+            options={opts(species.linajes.lista)}
+            placeholder="Elige…"
+          />
+        ) : null}
         <SelectField
           label="Trasfondo"
           value={id.backgroundSlug}
           onChange={(v) => update(["identity", "backgroundSlug"], v)}
-          options={opts(srd.lists?.backgrounds)}
+          options={backgroundOptions}
           placeholder="Elige trasfondo"
         />
         <SelectField

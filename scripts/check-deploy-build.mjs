@@ -43,18 +43,28 @@ if (JSON.stringify(domains) !== JSON.stringify(expected)) {
 // The PHB 2024 data (copyrighted, private repo) must never be bundled. When the
 // gitignored local copy exists, make sure none of its distinctive text made it
 // into the output.
-const phbDir = new URL("../src/data/phb/subclases/", import.meta.url);
-if (existsSync(phbDir)) {
-  const srd = readFileSync(new URL("../src/data/srd/clases.json", import.meta.url), "utf8");
+const phbRoot = new URL("../src/data/phb/", import.meta.url);
+if (existsSync(phbRoot)) {
+  // SRD text that PHB entries may legitimately share (e.g. a feat name or a rule).
+  const srd = ["clases", "trasfondos", "dotes", "especies"]
+    .map((f) => readFileSync(new URL(`../src/data/srd/${f}.json`, import.meta.url), "utf8"))
+    .join("\n");
+  // Every PHB record: subclasses (one file per class), backgrounds and origin feats.
+  const files = [
+    ...(existsSync(new URL("subclases/", phbRoot))
+      ? readdirSync(new URL("subclases/", phbRoot)).map((f) => new URL(`subclases/${f}`, phbRoot))
+      : []),
+    ...readdirSync(phbRoot).filter((f) => f.endsWith(".json")).map((f) => new URL(f, phbRoot)),
+  ];
   const needles = [];
-  for (const file of readdirSync(phbDir)) {
-    for (const sub of JSON.parse(readFileSync(new URL(file, phbDir), "utf8"))) {
-      // 40 characters from the middle of the subclass's longest text value: string
+  for (const file of files) {
+    for (const record of JSON.parse(readFileSync(file, "utf8"))) {
+      // 40 characters from the middle of the record's longest text value: string
       // contents survive bundling verbatim, unlike JSON keys and punctuation.
       const strings = [];
       const collect = (v) =>
         typeof v === "string" ? strings.push(v) : v && typeof v === "object" ? Object.values(v).forEach(collect) : null;
-      collect(sub);
+      collect(record);
       const longest = strings.sort((a, b) => b.length - a.length)[0] || "";
       const start = Math.floor(longest.length / 2) - 20;
       const sample = longest.slice(start, start + 40);

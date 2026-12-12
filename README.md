@@ -9,7 +9,7 @@ Aplicación web (PWA) que reúne un **compendio de Dungeons & Dragons (reglas 20
 - **Inicio** (`/`) — portada con acceso a las secciones.
 - **Grimorio** (`/grimorio`) — 391 conjuros filtrables por clase, nivel de conjuro, escuela, ritual, concentración y componentes, con buscador y ficha de detalle (unidades en pies/metros).
 - **Clases** (`/clases`) — guías de clase con descripción, ficha, equipo, tabla de progresión interactiva, rasgos en acordeón y subclases. Disponibles: **Bárbaro, Bardo, Clérigo, Hechicero, Monje, Pícaro** (las clases lanzadoras incluyen tabla de espacios de conjuro).
-- **Ficha** (`/personaje`) — hoja de personaje interactiva con **cálculo automático**, con un diseño inspirado en la hoja oficial 2024: banda de identidad+combate arriba, columna de características con salvaciones y habilidades agrupadas por característica, y stats/rasgos/conjuros/equipo a la derecha. Modificadores, bonificador por competencia, CA, salvaciones, habilidades, PG, percepción pasiva, CD y ataque de conjuros y espacios de conjuro se calculan solos (reglas 2024), con ayudas explicativas al pasar el cursor. Incluye selector de conjuros (integrado con el Grimorio), equipo, armas y dotes. Sin sesión la ficha vive en memoria; con cuenta se guarda en ella (`/personaje/<id>`) y el selector de subclase añade las del *Manual del jugador 2024* (ver abajo).
+- **Ficha** (`/personaje`) — hoja de personaje interactiva con **cálculo automático**, con un diseño inspirado en la hoja oficial 2024: banda de identidad+combate arriba, columna de características con salvaciones y habilidades agrupadas por característica, y stats/rasgos/conjuros/equipo a la derecha. Modificadores, bonificador por competencia, CA, salvaciones, habilidades, PG, percepción pasiva, CD y ataque de conjuros y espacios de conjuro se calculan solos (reglas 2024), con ayudas explicativas al pasar el cursor. Incluye selector de conjuros (integrado con el Grimorio), equipo, armas y dotes, y el linaje de cada especie (legado infernal del tiefling, linaje élfico y gnomo, ascendencia dracónida y de gigante) con sus conjuros por nivel. Sin sesión la ficha vive en memoria; con cuenta se guarda en ella (`/personaje/<id>`) y los selectores de subclase, trasfondo y dote añaden los del *Manual del jugador 2024* (ver abajo).
 
 - **Cuentas** (`/entrar`, `/registro`, `/cuenta`, `/admin`) — acceso solo por invitación: un admin genera códigos de un solo uso y cada persona crea su cuenta con usuario y contraseña. En la cuenta: fichas guardadas, conjuros favoritos (★ en el Grimorio) y cambio de contraseña. El panel de admin gestiona invitaciones y miembros.
 - **En tu turno** (`/turno`, requiere cuenta) — a partir de una de tus fichas guardadas muestra qué puedes hacer en tu turno: movimiento, acción (con tus ataques calculados), acción adicional, reacción y efectos sin coste, según especie, clase, subclase, nivel, dotes, armas y conjuros preparados. Ver más abajo.
@@ -29,7 +29,7 @@ Despliegue, recursos de Cloudflare y recuperación: ver [`docs/cloudflare.md`](d
 
 ## En tu turno (sección privada)
 
-`/turno` y el selector de subclase de la ficha usan, además del SRD, las **subclases del *Manual del jugador 2024***, que **no** son contenido libre.
+`/turno` y los selectores de la ficha usan, además del SRD, las **subclases, los trasfondos y las dotes de origen del *Manual del jugador 2024***, que **no** son contenido libre.
 Por eso **no están en este repositorio**: viven en el repo privado `SSolvernia/compendio-dnd-phb`.
 
 - La página exige **sesión** (cualquier cuenta; las cuentas solo existen por invitación). Sin sesión
@@ -37,10 +37,11 @@ Por eso **no están en este repositorio**: viven en el repo privado `SSolvernia/
 - `src/lib/phb` (`server-only`) las descarga del repo privado con la API de GitHub usando el secreto del
   Worker `PHB_GITHUB_TOKEN` (token *fine-grained* de solo lectura sobre ese repo; caché de 1 h por
   isolate) y llegan al navegador **después** de comprobar la sesión: como props en `/turno` y, en la
-  ficha, por clase desde `GET /api/phb/subclases/<clase>` (privado, `no-store`); nunca forman parte de los
+  ficha, desde `GET /api/phb/subclases/<clase>` y `GET /api/phb/origenes` (trasfondos y dotes; privados,
+  `no-store`); nunca forman parte de los
   bundles. El guard de despliegue (`scripts/check-deploy-build.mjs`) comprueba que el build no contiene
   texto del PHB. La ruta no se indexa ni se cachea (ni en el CDN ni en el service worker).
-- En `npm run dev`, sin token, se leen de `src/data/phb/subclases/` (ignorada por git; copia del repo
+- En `npm run dev`, sin token, se leen de `src/data/phb/` (`subclases/`, `trasfondos.json`, `dotes.json`; ignorada por git; copia del repo
   privado). Los builds nunca la incluyen. Sin ninguna de las dos fuentes, `/turno` funciona solo con el SRD.
 - Las etiquetas de economía de acción de los rasgos del SRD viven en `src/data/srd/acciones/` (públicas) y el
   cálculo en `src/lib/character/turn.js` (puro, sin React). La ficha se elige entre las guardadas en tu cuenta.

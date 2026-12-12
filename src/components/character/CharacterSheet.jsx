@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { SRD } from "@/data/srd";
 import { createCharacter, setIn } from "@/lib/character/schema";
 import { deriveCharacter } from "@/lib/character/derive";
+import { usePhbOrigins, withPhbOrigins } from "@/lib/character/phb-extras";
 import SheetToolbar from "./SheetToolbar";
 import Identity from "./Identity";
 import CombatBar from "./CombatBar";
@@ -20,7 +21,9 @@ import Equipment from "./Equipment";
 // saved in the account); without them the sheet starts empty and lives only in memory
 // until it is saved.
 export default function CharacterSheet({ sheetId = null, initialUpdatedAt = null, initialCharacter = null }) {
-  const srd = SRD;
+  // SRD data plus, when signed in, the PHB 2024 backgrounds and origin feats.
+  const origins = usePhbOrigins();
+  const srd = useMemo(() => withPhbOrigins(SRD, origins), [origins]);
   const [character, setCharacter] = useState(() => initialCharacter ?? createCharacter());
 
   // Immutable update by key path: update(["abilities","FUE"], 16).
