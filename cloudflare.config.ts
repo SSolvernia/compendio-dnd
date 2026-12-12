@@ -11,8 +11,7 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 const WORKER_NAME = "grimorio";
 const ACCOUNT_ID = "1548d6c36d5e1680201354decc80f017";
 const PRODUCTION_HOST = "grimorio.solvernia.dev";
-// Filled in once the production D1 database exists (see docs/cloudflare.md).
-const PRODUCTION_D1_ID = "00000000-0000-0000-0000-000000000000";
+const PRODUCTION_D1_ID = "5ff53259-eeef-4d81-9351-0fe4c59aaf4d";
 // Local-only simulation ID (never a real database). `cf d1 ... --local` needs an ID.
 const LOCAL_D1_ID = "00000000-0000-4000-8000-00000000d00d";
 // Native version/preview URLs: <prefix>-grimorio.<subdomain>.workers.dev
@@ -20,7 +19,7 @@ const PREVIEW_HOST_SUFFIX = `-${WORKER_NAME}.esepineda.workers.dev`;
 
 // Production switch. While true, production deploys attach the custom domain.
 // Setting it to false (and deploying) detaches it without touching the data.
-const CUTOVER = false;
+const CUTOVER = true;
 
 export default defineConfig(({ mode }) => {
   const production = mode === "production";

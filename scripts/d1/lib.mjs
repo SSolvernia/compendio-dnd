@@ -103,7 +103,7 @@ function openRemoteD1(databaseId) {
   return {
     kind: "production",
     async query(sql) {
-      const out = JSON.parse(cf(["d1", "query", databaseId, "--quiet", "--json", "--sql", sql]));
+      const out = JSON.parse(cf(["d1", "query", databaseId, "--quiet", "--sql", sql]));
       const first = Array.isArray(out) ? out[0] : out;
       return first?.results ?? first?.result?.[0]?.results ?? [];
     },
