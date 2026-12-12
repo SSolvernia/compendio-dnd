@@ -6,6 +6,7 @@ import { normaliza, nivelLabel } from "@/lib/dnd";
 import Filters from "./Filters";
 import SpellCard from "./SpellCard";
 import SpellDetail from "./SpellDetail";
+import { useAccount } from "@/lib/auth/hooks";
 
 export default function SpellLibrary() {
   const [clase, setClase] = useState("");
@@ -17,6 +18,11 @@ export default function SpellLibrary() {
   const [comps, setComps] = useState([]);
   const [unidad, setUnidad] = useState("imperial");
   const [seleccion, setSeleccion] = useState(null);
+  const [soloFavs, setSoloFavs] = useState(false);
+  const account = useAccount();
+  const favoritos = account.favorites;
+  const conCuenta = account.status === "authed";
+  const filtrarFavs = conCuenta && soloFavs;
 
   const q = normaliza(busqueda);
 
@@ -30,9 +36,10 @@ export default function SpellLibrary() {
       if (comps.length && !comps.every((c) => s.componentes.includes(c)))
         return false;
       if (q && !normaliza(s.nombre).includes(q)) return false;
+      if (filtrarFavs && !favoritos.has(s.id)) return false;
       return true;
     });
-  }, [clase, maxNivel, escuelas, soloRitual, soloConc, comps, q]);
+  }, [clase, maxNivel, escuelas, soloRitual, soloConc, comps, q, filtrarFavs, favoritos]);
 
   const porNivel = useMemo(() => {
     const grupos = new Map();
@@ -51,6 +58,7 @@ export default function SpellLibrary() {
     setSoloRitual(false);
     setSoloConc(false);
     setComps([]);
+    setSoloFavs(false);
   };
 
   return (
@@ -98,6 +106,22 @@ export default function SpellLibrary() {
         </div>
 
         <main className="min-w-0">
+          {conCuenta ? (
+            <div className="mb-4 flex justify-end">
+              <button
+                onClick={() => setSoloFavs((v) => !v)}
+                aria-pressed={soloFavs}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition ${
+                  soloFavs
+                    ? "border-gold/60 bg-gold/15 text-gold-soft"
+                    : "border-line bg-ink-2 text-parch-dim hover:border-gold/50 hover:text-gold-soft"
+                }`}
+              >
+                {soloFavs ? "★" : "☆"} Solo favoritos
+                <span className="text-xs opacity-70">({favoritos.size})</span>
+              </button>
+            </div>
+          ) : null}
           {filtrados.length === 0 ? (
             <div className="rounded-xl border border-dashed border-line bg-panel/40 py-20 text-center">
               <p className="font-display text-xl text-parch">Ningún conjuro coincide</p>
@@ -129,6 +153,7 @@ export default function SpellLibrary() {
                       <SpellCard
                         key={s.id}
                         spell={s}
+                        favorite={favoritos.has(s.id)}
                         onClick={() => setSeleccion(s)}
                         style={{ animationDelay: `${Math.min(i, 12) * 28}ms` }}
                       />

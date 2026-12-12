@@ -1,6 +1,6 @@
 # Compendio · D&D 2024 (en español)
 
-Aplicación web (PWA) que reúne un **compendio de Dungeons & Dragons (reglas 2024 / 5.5e) en español**: una biblioteca de conjuros filtrable y guías de clases fáciles de leer. Construida con Next.js y sin base de datos (todo son datos estáticos).
+Aplicación web (PWA) que reúne un **compendio de Dungeons & Dragons (reglas 2024 / 5.5e) en español**: una biblioteca de conjuros filtrable y guías de clases fáciles de leer. Construida con Next.js (App Router) sobre **Cloudflare Workers** (Vinext + D1): el compendio es estático y las cuentas guardan fichas y conjuros favoritos.
 
 > Proyecto de fans, sin ánimo de lucro y de código abierto.
 
@@ -9,47 +9,52 @@ Aplicación web (PWA) que reúne un **compendio de Dungeons & Dragons (reglas 20
 - **Inicio** (`/`) — portada con acceso a las secciones.
 - **Grimorio** (`/grimorio`) — 391 conjuros filtrables por clase, nivel de conjuro, escuela, ritual, concentración y componentes, con buscador y ficha de detalle (unidades en pies/metros).
 - **Clases** (`/clases`) — guías de clase con descripción, ficha, equipo, tabla de progresión interactiva, rasgos en acordeón y subclases. Disponibles: **Monje, Pícaro, Hechicero** (las clases lanzadoras incluyen tabla de espacios de conjuro y metamagia).
-- **Ficha** (`/personaje`) — hoja de personaje interactiva con **cálculo automático**, con un diseño inspirado en la hoja oficial 2024: banda de identidad+combate arriba, columna de características con salvaciones y habilidades agrupadas por característica, y stats/rasgos/conjuros/equipo a la derecha. Modificadores, bonificador por competencia, CA, salvaciones, habilidades, PG, percepción pasiva, CD y ataque de conjuros y espacios de conjuro se calculan solos (reglas 2024), con ayudas explicativas al pasar el cursor. Incluye selector de conjuros (integrado con el Grimorio), equipo, armas, dotes y exportar/importar la ficha en JSON. La ficha vive en memoria (la persistencia llegará en una fase futura).
+- **Ficha** (`/personaje`) — hoja de personaje interactiva con **cálculo automático**, con un diseño inspirado en la hoja oficial 2024: banda de identidad+combate arriba, columna de características con salvaciones y habilidades agrupadas por característica, y stats/rasgos/conjuros/equipo a la derecha. Modificadores, bonificador por competencia, CA, salvaciones, habilidades, PG, percepción pasiva, CD y ataque de conjuros y espacios de conjuro se calculan solos (reglas 2024), con ayudas explicativas al pasar el cursor. Incluye selector de conjuros (integrado con el Grimorio), equipo, armas y dotes. Sin sesión la ficha vive en memoria; con cuenta se guarda en ella (`/personaje/<id>`).
 
-- **En tu turno** (`/turno`, privada) — a partir de una ficha exportada en JSON muestra qué puedes hacer en tu turno: movimiento, acción (con tus ataques calculados), acción adicional, reacción y efectos sin coste, según especie, clase, subclase, nivel, dotes, armas y conjuros preparados. Ver más abajo.
+- **Cuentas** (`/entrar`, `/registro`, `/cuenta`, `/admin`) — acceso solo por invitación: un admin genera códigos de un solo uso y cada persona crea su cuenta con usuario y contraseña. En la cuenta: fichas guardadas, conjuros favoritos (★ en el Grimorio) y cambio de contraseña. El panel de admin gestiona invitaciones y miembros.
+- **En tu turno** (`/turno`, requiere cuenta) — a partir de una de tus fichas guardadas muestra qué puedes hacer en tu turno: movimiento, acción (con tus ataques calculados), acción adicional, reacción y efectos sin coste, según especie, clase, subclase, nivel, dotes, armas y conjuros preparados. Ver más abajo.
 
 ## Cómo ejecutarlo
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
+npm ci
+cp .dev.vars.example .dev.vars        # y pon un BETTER_AUTH_SECRET aleatorio
+npm run db:migrate:local             # D1 local (.cloudflare/state)
+npm run admin:create -- --target local   # admin "Shiru"; contraseña en ~/.grimorio/
+npm run dev                          # http://localhost:3000 (workerd local)
 ```
 
-Producción: `npm run build && npm start`.
+Tests end-to-end en workerd con D1 local desechable: `npm run test:workers`.
+Despliegue, recursos de Cloudflare y recuperación: ver [`docs/cloudflare.md`](docs/cloudflare.md).
 
 ## En tu turno (sección privada)
 
 `/turno` usa, además del SRD, las **subclases del *Manual del jugador 2024***, que **no** son contenido libre.
 Por eso **no están en este repositorio**: viven en el repo privado `SSolvernia/compendio-dnd-phb`.
 
-- La página pide contraseña: define `TURN_ACCESS_PASSWORD` en `.env.local` y en Vercel. Sin esa variable la ruta
-  devuelve 404. La contraseña se comprueba en el servidor y deja una cookie `httpOnly` (cambiar la contraseña
-  invalida las sesiones abiertas).
-- `src/lib/phb` (`server-only`) los descarga del repo privado con la API de GitHub usando `PHB_GITHUB_TOKEN`
-  (token *fine-grained* de solo lectura sobre ese repo; caché de 1 h) y llegan al navegador como props
-  **después** de comprobar la cookie; nunca forman parte de los bundles públicos. La ruta no se indexa ni se
-  cachea en el service worker.
-- Sin token, en local se leen de `src/data/phb/subclases/` (ignorada por git; copia del repo privado). Sin
-  ninguna de las dos fuentes, `/turno` funciona solo con el SRD.
+- La página exige **sesión** (cualquier cuenta; las cuentas solo existen por invitación). Sin sesión
+  redirige a `/entrar`.
+- `src/lib/phb` (`server-only`) las descarga del repo privado con la API de GitHub usando el secreto del
+  Worker `PHB_GITHUB_TOKEN` (token *fine-grained* de solo lectura sobre ese repo; caché de 1 h por
+  isolate) y llegan al navegador como props **después** de comprobar la sesión; nunca forman parte de los
+  bundles. El guard de despliegue (`scripts/check-deploy-build.mjs`) comprueba que el build no contiene
+  texto del PHB. La ruta no se indexa ni se cachea (ni en el CDN ni en el service worker).
+- En `npm run dev`, sin token, se leen de `src/data/phb/subclases/` (ignorada por git; copia del repo
+  privado). Los builds nunca la incluyen. Sin ninguna de las dos fuentes, `/turno` funciona solo con el SRD.
 - Las etiquetas de economía de acción de los rasgos del SRD viven en `src/data/srd/acciones/` (públicas) y el
-  cálculo en `src/lib/character/turn.js` (puro, sin React). Mientras no haya cuentas, la ficha se carga desde el
-  JSON exportado y se recuerda en `localStorage`.
+  cálculo en `src/lib/character/turn.js` (puro, sin React). La ficha se elige entre las guardadas en tu cuenta.
 
 ## PWA
 
 - `src/app/manifest.js` genera el `manifest.webmanifest` (instalable, tema oscuro, iconos en `public/`).
-- `public/sw.js` es un service worker con estrategia *stale-while-revalidate* para GET del mismo origen: tras la primera visita, las páginas y recursos ya vistos funcionan sin conexión. Se registra desde `src/app/layout.js` (sin `useEffect`).
+- `public/sw.js` es un service worker con estrategia *stale-while-revalidate* para GET del mismo origen: tras la primera visita, las páginas y recursos ya vistos funcionan sin conexión. Las rutas de cuenta, `/turno` y `/api/*` van siempre a la red. Se registra desde `src/app/layout.js` (sin `useEffect`).
 
 ## Stack
 
-- **Next.js 16.5** (App Router) + **React 19.3**
+- **Next.js 16.5** (App Router) + **React 19.3**, compilado con **Vinext** (Vite) para **Cloudflare Workers**
+- **Cloudflare D1** (cuentas, fichas, favoritos) + **Better Auth** (usuario y contraseña, sesiones en D1)
 - **Tailwind CSS v4**
-- Datos estáticos en `src/data/` · filtrado y acordeones con `useState`/`useMemo` (sin `useEffect`)
+- Datos estáticos en `src/data/` · filtrado y acordeones con `useState`/`useMemo`; estado de sesión con `useSyncExternalStore` (sin `useEffect`)
 
 ## Estructura
 
@@ -60,15 +65,21 @@ src/
     grimorio/page.js
     clases/page.js · clases/<slug>/page.js
     personaje/page.js
-    turno/page.js · turno/actions.js   (sección privada con contraseña)
-  components/   SiteNav · SpellLibrary · Filters · SpellCard · SpellDetail · ClassGuide
+    turno/page.js                    (sección privada: requiere cuenta)
+    entrar · registro · cuenta · admin  (cuentas por invitación)
+    personaje/[id]/page.js           (ficha guardada)
+    api/  auth/[...all] (Better Auth) · session · favorites · sheets · register · admin/*
+  proxy.js      política de hosts, CSRF y cabeceras de caché
+  components/   SiteNav · SpellLibrary · Filters · SpellCard · SpellDetail · ClassGuide · FavoriteButton
+    account/    LoginForm · RegisterForm · AccountActions · AdminControls · PageHeader
     character/  CharacterSheet + Identity · AbilityColumn · CombatBar · StatsRow ·
                 Spells · SpellPicker · Equipment · WeaponPicker · Features · SheetToolbar · ui
-    turn/       TurnPlanner · TurnParts · UnlockForm
+    turn/       TurnPlanner · TurnParts
   lib/          dnd.js (conjuros) · clases.js (índice de clases)
-    character/  constants · calculations · derive · turn · schema · io · local-store (motor de cálculo, puro y sin React)
+    character/  constants · calculations · derive · turn · schema (motor de cálculo, puro y sin React)
     phb/        carga server-only de los datos del PHB 2024 (repo privado)
-    turn-access.js  contraseña de /turno (server-only)
+    auth/       store de sesión y favoritos del cliente (useSyncExternalStore)
+    server/     auth (Better Auth) · hosts · http · env · data/ (consultas D1, siempre por usuario)
   data/
     spells.json
     clases/     monje.json · picaro.json · hechicero.json   (guías editoriales)
@@ -76,6 +87,10 @@ src/
       acciones/ basicas · especies · dotes · <clase>.json  (economía de acción de los rasgos del SRD)
     phb/        (ignorada por git) copia local opcional del repo privado del PHB
 scripts/        extract-srd.mjs · slice-srd.mjs · assemble-classes.mjs · validate-srd.mjs · class-tables.mjs
+                create-admin.mjs · check-deploy-build.mjs · d1/backup.mjs
+migrations/     migraciones D1 numeradas (se aplican a mano, nunca en el deploy)
+worker/         entrada del Worker (delegada en Vinext)
+tests/workers/  tests end-to-end en workerd con D1 local
 reference/      material local NO versionado (PDF fuente, texto extraído); solo se versiona ATRIBUCION.txt
 public/         sw.js · icon-192.png · icon-512.png · icon-512-maskable.png
 ```
@@ -124,7 +139,7 @@ Este proyecto se apoya en trabajo de otras personas y organizaciones. Gracias a 
 | Tipografías | [Cinzel](https://fonts.google.com/specimen/Cinzel) y [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) (Google Fonts) | SIL Open Font License 1.1 |
 | Subclases del *Manual del jugador 2024* (solo `/turno`, privado) | Resúmenes propios en español; estructura de referencia de [AuroraLegacy/elements](https://github.com/AuroraLegacy/elements) | © Wizards of the Coast; uso privado, no se distribuye |
 | Icono / favicon | Proyecto propio *dark-dawn-dnd* | Del autor |
-| Framework e librerías | [Next.js](https://nextjs.org/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/) | MIT |
+| Framework e librerías | [Next.js](https://nextjs.org/), [Vinext](https://github.com/cloudflare/vinext), [React](https://react.dev/), [Better Auth](https://www.better-auth.com/), [Tailwind CSS](https://tailwindcss.com/) | MIT |
 
 ### Atribución de los datos de conjuros (CC BY 4.0)
 

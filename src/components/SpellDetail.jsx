@@ -11,6 +11,7 @@ import {
   nivelLabel,
 } from "@/lib/dnd";
 import SpellAreaDiagram from "@/components/SpellAreaDiagram";
+import FavoriteButton from "@/components/FavoriteButton";
 
 function Dato({ etiqueta, children }) {
   return (
@@ -84,6 +85,7 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
               <span className="text-parch-dim"> · {spell.escuela}</span>
             </p>
           </div>
+          <FavoriteButton spellId={spell.id} />
           <button
             autoFocus
             onClick={onClose}

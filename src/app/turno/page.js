@@ -1,20 +1,32 @@
-import { notFound } from "next/navigation";
-import { connection } from "next/server";
-import { getTurnAccess } from "@/lib/turn-access";
+import { requireUser } from "@/lib/server/auth";
+import { getDB } from "@/lib/server/env";
+import { getSheet, listSheets } from "@/lib/server/data/sheets";
 import { getPhbSubclasses } from "@/lib/phb";
-import UnlockForm from "@/components/turn/UnlockForm";
 import TurnPlanner from "@/components/turn/TurnPlanner";
 
+export const dynamic = "force-dynamic";
 export const metadata = {
   title: "En tu turno",
   robots: { index: false, follow: false },
 };
 
-// Private section: the PHB data only leaves the server, as props, after the cookie check.
-export default async function TurnPage() {
-  await connection(); // always per-request: access is decided at runtime, never at build
-  const access = await getTurnAccess();
-  if (access === "closed") notFound();
-  if (access === "locked") return <UnlockForm />;
-  return <TurnPlanner extraSubclasses={await getPhbSubclasses()} />;
+// Private section (any signed-in account): the PHB data only leaves the server,
+// as props, after the session check.
+export default async function TurnPage({ searchParams }) {
+  const { ficha } = await searchParams;
+  const user = await requireUser(ficha ? `/turno?ficha=${ficha}` : "/turno");
+  const db = getDB();
+  const [sheets, extraSubclasses] = await Promise.all([listSheets(db, user.id), getPhbSubclasses()]);
+  // Explicit choice, or the most recently updated sheet.
+  const sheetId = typeof ficha === "string" ? ficha : sheets[0]?.id;
+  const sheet = sheetId ? await getSheet(db, user.id, sheetId) : null;
+
+  return (
+    <TurnPlanner
+      key={sheet ? `${sheet.id}:${sheet.updatedAt}` : "none"}
+      sheets={sheets}
+      sheet={sheet}
+      extraSubclasses={extraSubclasses}
+    />
+  );
 }

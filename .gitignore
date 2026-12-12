@@ -40,3 +40,18 @@ yarn-error.log*
 
 # PHB 2024 data (copyrighted): lives in the private repo SSolvernia/compendio-dnd-phb
 /src/data/phb/
+
+# Vinext / Cloudflare build output and local state
+/dist/
+.vinext/
+.cloudflare/
+.wrangler/
+
+# Cloudflare local secrets (never commit)
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.secrets*
+
+# generated
+next-env.d.ts

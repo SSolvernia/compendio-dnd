@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import spells from "@/data/spells.json";
 import { SRD } from "@/data/srd";
 import { SRD_ACTIONS } from "@/data/srd/acciones";
@@ -9,34 +10,28 @@ import { deriveCharacter } from "@/lib/character/derive";
 import { deriveTurnActions, TURN_SLOTS } from "@/lib/character/turn";
 import { SUBCLASS_LEVEL } from "@/lib/character/constants";
 import { setIn } from "@/lib/character/schema";
-import { exportCharacter, importCharacter } from "@/lib/character/io";
 import { withSign } from "@/lib/character/calculations";
-import {
-  getServerStoredCharacter,
-  getStoredCharacter,
-  setStoredCharacter,
-  subscribeStoredCharacter,
-} from "@/lib/character/local-store";
-import { lockTurn } from "@/app/turno/actions";
+import { saveSheetRequest } from "@/lib/api-client";
 import { Section, Label, NumberField, StatBox } from "@/components/character/ui";
 import WeaponPicker from "@/components/character/WeaponPicker";
 import SpellDetail from "@/components/SpellDetail";
 import { ActionList, AttackTable, SpellList } from "./TurnParts";
 
 const BTN =
-  "inline-flex items-center gap-1.5 rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft";
+  "inline-flex items-center gap-1.5 rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft disabled:cursor-wait disabled:opacity-60";
 
-// extraSubclasses: non-SRD subclasses, received as props from the gated server page.
-export default function TurnPlanner({ extraSubclasses = [] }) {
-  const character = useSyncExternalStore(
-    subscribeStoredCharacter,
-    getStoredCharacter,
-    getServerStoredCharacter
-  );
+// sheets: the user's saved sheets (summary). sheet: the selected one, or null.
+// extraSubclasses: non-SRD subclasses, received as props from the signed-in server page.
+export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses = [] }) {
+  const router = useRouter();
+  const [character, setCharacter] = useState(() => sheet?.character ?? null);
+  const [saved, setSaved] = useState({ character: sheet?.character ?? null, updatedAt: sheet?.updatedAt ?? null });
+  const [pending, setPending] = useState(false);
   const [selectedSpell, setSelectedSpell] = useState(null);
   const [units, setUnits] = useState("metrico");
 
-  const update = (path, value) => setStoredCharacter(setIn(character, path, value));
+  const update = (path, value) => setCharacter((c) => setIn(c, path, value));
+  const dirty = character !== saved.character;
 
   const derived = useMemo(() => (character ? deriveCharacter(character, SRD) : null), [character]);
   const turn = useMemo(
@@ -52,15 +47,20 @@ export default function TurnPlanner({ extraSubclasses = [] }) {
     [character, derived, extraSubclasses]
   );
 
-  const onImport = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      setStoredCharacter(await importCharacter(file));
-    } catch {
-      alert("El archivo no es una ficha válida.");
+  const onSelect = (e) => {
+    if (dirty && !confirm("Hay cambios sin guardar en esta ficha. ¿Cambiar de ficha igualmente?")) return;
+    router.push(e.target.value ? `/turno?ficha=${e.target.value}` : "/turno");
+  };
+
+  const onSave = async () => {
+    setPending(true);
+    const result = await saveSheetRequest({ id: sheet.id, baseUpdatedAt: saved.updatedAt, character });
+    setPending(false);
+    if (!result.ok) {
+      alert(result.data?.error || "No se pudo guardar la ficha.");
+      return;
     }
-    e.target.value = "";
+    setSaved({ character, updatedAt: result.data.updatedAt });
   };
 
   return (
@@ -78,39 +78,50 @@ export default function TurnPlanner({ extraSubclasses = [] }) {
       </header>
 
       <div className="flex flex-wrap items-center gap-2">
-        <label className={`${BTN} cursor-pointer`}>
-          ⬆ Cargar ficha (JSON)
-          <input type="file" accept="application/json" onChange={onImport} className="hidden" />
-        </label>
-        {character ? (
-          <>
-            <button onClick={() => exportCharacter(character)} className={BTN}>
-              ⬇ Exportar JSON
-            </button>
-            <button
-              onClick={() => confirm("¿Quitar la ficha de este navegador?") && setStoredCharacter(null)}
-              className={BTN}
+        {sheets.length ? (
+          <label className="inline-flex items-center gap-2 text-sm text-parch-dim">
+            Ficha
+            <select
+              value={sheet?.id ?? ""}
+              onChange={onSelect}
+              className="rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch outline-none focus:border-gold/60"
             >
-              ✕ Quitar ficha
+              {sheet ? null : <option value="">Elige una ficha…</option>}
+              {sheets.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {sheet ? (
+          <>
+            <button onClick={onSave} disabled={pending || !dirty} className={`${BTN} border-gold/40 text-gold-soft`}>
+              {pending ? "Guardando…" : "☁ Guardar cambios"}
             </button>
+            {dirty && !pending ? <span className="text-xs text-gold-dim">Cambios sin guardar</span> : null}
+            <Link href={`/personaje/${sheet.id}`} className={`${BTN} ml-auto`}>
+              Abrir ficha completa
+            </Link>
           </>
         ) : null}
-        <form action={lockTurn} className="ml-auto">
-          <button type="submit" className={BTN}>
-            🔒 Bloquear
-          </button>
-        </form>
       </div>
 
       {!character ? (
         <Section className="mt-5">
           <p className="text-sm leading-relaxed text-parch-dim">
-            Crea tu personaje en la{" "}
-            <Link href="/personaje" className="text-gold-soft underline decoration-dotted underline-offset-2">
-              ficha
-            </Link>
-            , pulsa <span className="text-parch">⬇ Exportar JSON</span> y carga aquí el archivo. La ficha se
-            recuerda en este navegador. Cuando haya cuentas, esta vista se enlazará con tus fichas guardadas.
+            {sheets.length ? (
+              "Elige una de tus fichas guardadas para ver qué puedes hacer en tu turno."
+            ) : (
+              <>
+                Aún no tienes fichas guardadas. Crea tu personaje en la{" "}
+                <Link href="/personaje" className="text-gold-soft underline decoration-dotted underline-offset-2">
+                  ficha
+                </Link>{" "}
+                y pulsa <span className="text-parch">☁ Guardar en mi cuenta</span>.
+              </>
+            )}
           </p>
         </Section>
       ) : (

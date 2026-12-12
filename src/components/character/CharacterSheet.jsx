@@ -16,9 +16,12 @@ import Equipment from "./Equipment";
 // Layout modeled after the official 2024 player sheet: identity + combat band on top,
 // ability column (saves + skills inside each ability) on the left, quick stats and the
 // rest of the content on the right.
-export default function CharacterSheet() {
+// `sheetId`, `initialUpdatedAt` and `initialCharacter` come from /personaje/[id] (a sheet
+// saved in the account); without them the sheet starts empty and lives only in memory
+// until it is saved.
+export default function CharacterSheet({ sheetId = null, initialUpdatedAt = null, initialCharacter = null }) {
   const srd = SRD;
-  const [character, setCharacter] = useState(() => createCharacter());
+  const [character, setCharacter] = useState(() => initialCharacter ?? createCharacter());
 
   // Immutable update by key path: update(["abilities","FUE"], 16).
   const update = (path, value) => setCharacter((c) => setIn(c, path, value));
@@ -43,7 +46,13 @@ export default function CharacterSheet() {
         </p>
       </header>
 
-      <SheetToolbar character={character} setCharacter={setCharacter} />
+      <SheetToolbar
+        character={character}
+        setCharacter={setCharacter}
+        sheetId={sheetId}
+        initialUpdatedAt={initialUpdatedAt}
+        initialCharacter={initialCharacter}
+      />
 
       <div className="mt-5 space-y-5">
         {/* Banda superior: identidad + combate (como la cabecera de la hoja oficial) */}
