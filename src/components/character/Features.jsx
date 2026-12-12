@@ -1,6 +1,7 @@
 "use client";
 
 import { SKILLS, SUBCLASS_LEVEL } from "@/lib/character/constants";
+import { useSubclassOptions } from "@/lib/character/extra-subclasses";
 import { Section, Label, SelectField, HelpTip, ToolHelp } from "./ui";
 
 function FeatureList({ features }) {
@@ -41,9 +42,8 @@ export default function Features({ character, derived, srd, update }) {
   // Subclass: only visible once the unlock level is reached; its features, only those
   // of levels you already have.
   const subclassUnlocked = derived.level >= SUBCLASS_LEVEL;
-  const subclass = subclassUnlocked
-    ? (charClass?.subclases || []).find((s) => s.slug === id.subclassSlug) || null
-    : null;
+  const subclasses = useSubclassOptions(charClass);
+  const subclass = subclassUnlocked ? subclasses.find((s) => s.slug === id.subclassSlug) || null : null;
   const subclassFeatures = (subclass?.rasgos || []).filter((f) => f.nivel <= derived.level);
   const nextSubclassFeature = (subclass?.rasgos || []).find((f) => f.nivel > derived.level);
 
@@ -73,7 +73,7 @@ export default function Features({ character, derived, srd, update }) {
       {/* Subclase (solo desde el nivel de desbloqueo) */}
       {charClass && subclassUnlocked ? (
         <div className="mt-4">
-          <Label>Subclase{subclass ? ` · ${subclass.nombre}` : ""}</Label>
+          <Label>Subclase{subclass ? ` · ${subclass.nombre}${subclass.phb ? " (PHB 2024)" : ""}` : ""}</Label>
           {subclass ? (
             <>
               {subclass.descripcion ? (

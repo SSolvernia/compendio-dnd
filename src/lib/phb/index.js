@@ -12,7 +12,7 @@
 import "server-only";
 import { env } from "cloudflare:workers";
 
-const CLASS_SLUGS = [
+export const CLASS_SLUGS = [
   "barbaro", "bardo", "brujo", "clerigo", "druida", "explorador",
   "guerrero", "hechicero", "mago", "monje", "paladin", "picaro",
 ];

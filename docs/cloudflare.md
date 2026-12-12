@@ -1,24 +1,23 @@
 # Cloudflare: architecture, operations and recovery
 
-The Compendio moved from **Vercel (static Next.js, no database)** to
-**Cloudflare Workers (Vinext) + D1 + Better Auth** in December 2026, and gained
-invite-only accounts at the same time. This file is the source of truth for how
-the app runs, how to deploy it and how to recover it.
+The Compendio runs on **Cloudflare Workers (Vinext) + D1 + Better Auth**, with
+invite-only accounts. This file is the source of truth for how the app runs,
+how to deploy it and how to recover it.
 
-> **Status:** see §9 (migration record) for what is live.
+> **Status:** see §8 (migration record) for what is live.
 
 ## 1. Architecture
 
-| Concern | Before (Vercel) | Now (Cloudflare) | Why |
-| --- | --- | --- | --- |
-| Runtime | Next.js 16.5 on Vercel | Same App Router code built by **Vinext** (Vite) and served by one Worker (`grimorio`) | Vinext is the default for Next.js on Workers. `npx vinext check` reported 100% compatibility, so OpenNext was not needed. |
-| Data | None (sheets lived in memory, exported/imported as JSON, `/turno` remembered one in `localStorage`) | **D1** `grimorio`: users, invite codes, character sheets, favorite spells | The owner asked for per-account storage and to drop the JSON system. The planned Supabase branch (`feature/supabase-accounts`) never had a project, so nothing was transferred. |
-| Auth | `/turno` only: shared password (`TURN_ACCESS_PASSWORD`) and an HMAC cookie | **Better Auth** with the `username` plugin; sessions in D1 (`auth_session`), scrypt password hashes | Invite-only accounts. `/turno` now needs any signed-in account (owner's decision). |
-| PHB 2024 data | GitHub API with `PHB_GITHUB_TOKEN`, Next fetch cache | Same private repo and token, now a Worker secret; cached in the isolate for 1 h | The data still never enters Git or a bundle (deploy guard, §4). |
-| Static assets | Vercel CDN | Workers Static Assets: `/_next/static/*` is served without invoking the Worker | |
-| Caching | Static pages | Public compendium pages are cached by Vinext; account pages, `/turno` and `/api/*` send `Cache-Control: private, no-store` and the service worker never caches them | |
-| Domain | `compendio-dnd.vercel.app`, `compendio-dnd.losjuan.com` | `grimorio.solvernia.dev`, a **Worker Custom Domain** | `losjuan.com` is not a zone in this Cloudflare account. |
-| CI/CD | Vercel Git integration on `main` | **Workers Builds** on `main` only | |
+| Concern | How | Why |
+| --- | --- | --- |
+| Runtime | Next.js App Router code built by **Vinext** (Vite) and served by one Worker (`grimorio`) | Vinext is the default for Next.js on Workers. `npx vinext check` reported 100% compatibility, so OpenNext was not needed. |
+| Data | **D1** `grimorio`: users, invite codes, character sheets, favorite spells | Per-account storage; there is no JSON export/import. |
+| Auth | **Better Auth** with the `username` plugin; sessions in D1 (`auth_session`), scrypt password hashes | Invite-only accounts. `/turno` needs any signed-in account. |
+| PHB 2024 data | Private repo `SSolvernia/compendio-dnd-phb` read with the `PHB_GITHUB_TOKEN` Worker secret; cached in the isolate for 1 h. Served only to signed-in accounts: `/turno` (props) and `GET /api/phb/subclases/<class>` (the sheet's subclass picker) | The data never enters Git or a bundle (deploy guard, §4). |
+| Static assets | Workers Static Assets: `/_next/static/*` is served without invoking the Worker | |
+| Caching | Public compendium pages are cached by Vinext; account pages, `/turno`, `/personaje/<id>` and `/api/*` send `Cache-Control: private, no-store` and the service worker never caches them | |
+| Domain | `grimorio.solvernia.dev`, a **Worker Custom Domain** | |
+| CI/CD | **Workers Builds** on `main` only | |
 
 Request flow: Worker (`worker/index.js`) → Vinext → `src/proxy.js` (host
 policy, same-origin check for every non-GET request, `no-store` on private
@@ -204,37 +203,24 @@ every row, value and storage type. It refuses non-empty targets.
 | Bad Worker release | Roll back to the previous version in the dashboard. |
 | Bad data change in the last 30 days | `npx cf d1 time-travel restore <PRODUCTION_D1_ID> --timestamp <ISO time>` (restores the whole database; back up first). |
 | Leave Cloudflare | Set `CUTOVER = false` and deploy (no more writes), run the backup, load the JSON elsewhere. Passwords are Better Auth scrypt hashes. |
-| Return to the Vercel version | See §8. |
 
-## 8. Legacy Vercel deployment (rollback only)
+## 8. Migration record
 
-The Vercel project `compendio-dnd` (team `juan-ortegas-projects`) still serves
-the last pre-migration build (commit `4d5a7f8`) on `compendio-dnd.vercel.app`
-and `compendio-dnd.losjuan.com`. It has no database and no accounts, so
-returning to it loses access to saved sheets (they stay in D1). Its Git
-integration must not build `main` after the migration (see §9). Do not delete
-it without the owner's approval.
-
-## 9. Migration record
-
-Dates in UTC. There was no source database: the Vercel app kept sheets in the
-browser (localStorage/JSON) and had no accounts, so nothing was exported or
-transferred. Users re-enter their sheets after signing in.
+Dates in UTC. The previous hosting had no database or accounts (sheets lived
+in the browser as JSON), so nothing was transferred; it was decommissioned
+after the cutover.
 
 | When | Step | Evidence |
 | --- | --- | --- |
-| before | Vercel baseline | production `dpl_4ohUP1eCsQdWstUbf6yrJSwHxZqs` = commit `4d5a7f8`; page snapshots kept for comparison |
 | 2026-12-12, before 00:20 | D1 `grimorio` created (ENAM), migrations 0001–0002 applied by hand | `cf d1 migrations apply` ✅ ✅ |
 | 2026-12-12 00:20 | First deploy with `CUTOVER = false`, secrets via `--secrets-file` | version `4da0545e`, no routes; checks on its version URL: public pages 200, private pages redirect, preview host read-only (writes 403), cross-origin 403, admin sign-in, PHB subclasses (36) loaded through the secret |
 | 2026-12-12 00:21 | Admin `Shiru` created on production | `admin:create --target production` |
 | 2026-12-12 00:22 | Production backup + restore rehearsal into a fresh local D1 | every row, value and type identical |
 | 2026-12-12 00:23 | Cutover: `CUTOVER = true`, deploy | version `9e2ff7e8`, custom domain `grimorio.solvernia.dev` (new hostname, Let's Encrypt cert) |
 | 2026-12-12 | Production smoke tests | pages 200/307/404 as expected; sign-in, invite create/revoke, sheet create/update/409/delete, favorites, sign-out; invite → register → sign-in → tenant isolation → admin deletes the member (cascade). D1 left with only the admin plus one used invite record |
-| 2026-12-12 | Vercel rollback still intact | `compendio-dnd.vercel.app` and `compendio-dnd.losjuan.com` serve pages byte-identical to the baseline |
 | pending | Workers Builds connected to `main` | needs the branch merged and pushed |
-| pending | Vercel Git auto-deploys paused | needs the owner's approval before the push |
 
-## 10. Testing
+## 9. Testing
 
 - `npm run test:workers`: builds the Worker in `workers-test` mode, serves it
   in local workerd with a fresh D1 and runs the end-to-end checks: public
@@ -244,7 +230,7 @@ transferred. Users re-enter their sheets after signing in.
   isolation, favorites, CSRF, preview/unknown hosts, password change, member
   deletion cascade, rate limiting and the backup/restore round trip.
 
-## 11. Costs
+## 10. Costs
 
 Within the Workers Paid allowance the account already pays for ($5/month):
 Worker requests and CPU, D1 reads/writes and storage (well under 1 MB). No

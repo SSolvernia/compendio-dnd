@@ -80,7 +80,7 @@ after(async () => {
 describe("public pages and headers", () => {
   test("compendium pages render for anonymous visitors with security headers", async () => {
     const anon = new Client(h.origin);
-    for (const path of ["/", "/grimorio", "/clases", "/clases/monje", "/personaje", "/manifest.webmanifest", "/sw.js"]) {
+    for (const path of ["/", "/grimorio", "/clases", "/clases/monje", "/clases/bardo", "/personaje", "/manifest.webmanifest", "/sw.js"]) {
       const res = await anon.request(path);
       assert.equal(res.status, 200, path);
     }
@@ -111,6 +111,7 @@ describe("public pages and headers", () => {
     assert.equal((await anon.request("/api/sheets")).status, 401);
     assert.equal((await anon.request("/api/favorites", { method: "POST", body: { spellId: "amistad", favorite: true } })).status, 401);
     assert.equal((await anon.request("/api/admin/invites", { method: "POST", body: {} })).status, 401);
+    assert.equal((await anon.request("/api/phb/subclases/bardo")).status, 401);
   });
 });
 
@@ -318,6 +319,17 @@ describe("character sheets", () => {
     assert.match(account.data, /Turnera/);
     assert.match(account.data, /Alice/);
     assert.match(account.headers.get("cache-control"), /private, no-store/);
+  });
+
+  test("PHB subclasses are served per class to signed-in accounts only, never cached", async () => {
+    const alice = await signedIn(ALICE);
+    const res = await alice.request("/api/phb/subclases/bardo");
+    assert.equal(res.status, 200);
+    assert.ok(Array.isArray(res.data.subclasses));
+    assert.ok(res.data.subclasses.every((s) => s.claseSlug === "bardo"));
+    assert.match(res.headers.get("cache-control"), /private, no-store/);
+    assert.equal((await alice.request("/api/phb/subclases/nigromante")).status, 404);
+    assert.equal((await alice.request("/api/phb/subclases/..%2Fsecretos")).status, 404);
   });
 });
 

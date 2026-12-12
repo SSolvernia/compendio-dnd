@@ -282,6 +282,7 @@ export default function ClassGuide({ data }) {
                   </td>
                   <td className="px-3 py-2.5">
                     <div className="flex flex-wrap gap-1.5">
+                      {fila.rasgos.length === 0 ? <span className="text-xs text-parch-dim/50">—</span> : null}
                       {fila.rasgos.map((r, j) => {
                         const rasgo = rasgoPorSlug[r.slug];
                         if (!rasgo) return null;
