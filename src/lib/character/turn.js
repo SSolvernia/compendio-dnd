@@ -281,10 +281,13 @@ export function deriveTurnActions(character, derived, data) {
   const speed = baseSpeed + speedBonuses.reduce((s, e) => s + Number(e.velocidad || 0), 0);
 
   // --- Spells: cantrips + prepared, grouped by casting time ---
+  // Species cantrips join them; the species' leveled spells are already listed as
+  // once-per-long-rest actions (src/data/srd/acciones/especies.json).
   const byId = new Map(spells.map((s) => [s.id, s]));
   const prepared = new Set(character.spells?.prepared || []);
   const usable = [
     ...(character.spells?.known || []).filter((sid) => byId.get(sid)?.nivel === 0),
+    ...(derived.speciesSpells || []).map((c) => c.id).filter((sid) => byId.get(sid)?.nivel === 0),
     ...prepared,
   ];
   const spellGroups = { accion: [], adicional: [], reaccion: [], otros: [] };

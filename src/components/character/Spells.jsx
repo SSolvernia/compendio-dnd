@@ -15,19 +15,29 @@ export default function Spells({ character, derived, srd, setCharacter, update }
   const [selected, setSelected] = useState(null); // spell open in the detail modal
   const [units, setUnits] = useState("metrico");
   const caster = derived.caster;
+  const speciesSpells = derived.speciesSpells || [];
+  const speciesKey = speciesSpells.map((c) => c.id).join(",");
 
-  // Known spells resolved and grouped by level.
+  // Known spells resolved and grouped by level (the species' own are listed apart).
   const byLevel = useMemo(() => {
+    const fromSpecies = new Set(speciesKey.split(","));
     const groups = new Map();
     for (const id of character.spells.known) {
       const s = byId.get(id);
-      if (!s) continue;
+      if (!s || fromSpecies.has(id)) continue;
       if (!groups.has(s.nivel)) groups.set(s.nivel, []);
       groups.get(s.nivel).push(s);
     }
     for (const list of groups.values()) list.sort((a, b) => a.nombre.localeCompare(b.nombre));
     return [...groups.entries()].sort((a, b) => a[0] - b[0]);
-  }, [character.spells.known]);
+  }, [character.spells.known, speciesKey]);
+
+  const speciesBlock = speciesSpells.length ? (
+    <SpeciesSpells spells={speciesSpells} onSelect={setSelected} />
+  ) : null;
+  const detail = selected ? (
+    <SpellDetail spell={selected} onClose={() => setSelected(null)} unidad={units} setUnidad={setUnits} />
+  ) : null;
 
   if (!caster) {
     return (
@@ -35,12 +45,17 @@ export default function Spells({ character, derived, srd, setCharacter, update }
         <p className="text-sm text-parch-dim">
           Esta clase no lanza conjuros de forma innata. (Algunas subclases sí pueden hacerlo.)
         </p>
+        {speciesBlock}
+        {detail}
       </Section>
     );
   }
 
   const prepared = new Set(character.spells.prepared);
-  const chosenCantrips = character.spells.known.filter((id) => byId.get(id)?.nivel === 0).length;
+  const fromSpecies = new Set(speciesSpells.map((c) => c.id));
+  const chosenCantrips = character.spells.known.filter(
+    (id) => byId.get(id)?.nivel === 0 && !fromSpecies.has(id)
+  ).length;
 
   const removeSpell = (id) =>
     setCharacter((prev) => ({
@@ -163,9 +178,11 @@ export default function Spells({ character, derived, srd, setCharacter, update }
         )}
       </div>
 
+      {speciesBlock}
+
       {/* Lista de conjuros conocidos */}
       <div className="mt-4">
-        <Label>Conocidos ({character.spells.known.length})</Label>
+        <Label>Conocidos ({byLevel.reduce((n, [, list]) => n + list.length, 0)})</Label>
         {byLevel.length === 0 ? (
           <p className="mt-1.5 rounded-lg border border-dashed border-line bg-ink-2/50 py-4 text-center text-sm text-parch-dim">
             Aún no has añadido conjuros. Pulsa «+ Añadir».
@@ -231,15 +248,52 @@ export default function Spells({ character, derived, srd, setCharacter, update }
         />
       ) : null}
 
-      {selected ? (
-        <SpellDetail
-          spell={selected}
-          onClose={() => setSelected(null)}
-          unidad={units}
-          setUnidad={setUnits}
-        />
-      ) : null}
+      {detail}
     </Section>
+  );
+}
+
+// Spells granted by the species and its lineage: always prepared, outside the class
+// cantrip and prepared counts. Leveled ones are cast once per long rest without a slot,
+// or with a slot of the right level.
+function SpeciesSpells({ spells: granted, onSelect }) {
+  return (
+    <div className="mt-4">
+      <Label>De tu especie ({granted.length})</Label>
+      <ul className="mt-1.5 space-y-1">
+        {granted.map((c) => {
+          const s = byId.get(c.id);
+          if (!s) return null;
+          return (
+            <li
+              key={c.id}
+              className="flex items-center gap-2 rounded-lg border border-gold/30 bg-ink-2 px-2.5 py-1.5 text-sm"
+            >
+              <span
+                className="text-base text-gold-soft"
+                title={s.nivel === 0 ? "Truco (siempre disponible)" : "Siempre preparado"}
+              >
+                {s.nivel === 0 ? "✦" : "★"}
+              </span>
+              <button
+                onClick={() => onSelect(s)}
+                title="Ver detalle del conjuro"
+                className="min-w-0 flex-1 truncate text-left text-parch underline decoration-dotted decoration-gold-dim/40 underline-offset-2 transition hover:text-gold-soft hover:decoration-gold/70"
+              >
+                {s.nombre}
+              </button>
+              <span className="shrink-0 text-xs text-parch-dim">
+                {s.nivel === 0 ? "Truco" : `${nivelLabel(s.nivel)} · 1/descanso largo`} · {c.origin}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-1 text-xs text-parch-dim/70">
+        No cuentan para los trucos ni los conjuros preparados de tu clase. Usan la aptitud mágica que elegiste
+        para tu especie.
+      </p>
+    </div>
   );
 }
 

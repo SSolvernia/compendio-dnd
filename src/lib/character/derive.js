@@ -47,6 +47,13 @@ export function deriveCharacter(character, srd = {}) {
     manualMax: character.hp.maxOverride,
   });
 
+  // Spells the species and its lineage grant (Thaumaturgy, the fiendish legacy's cantrip…),
+  // reached at the character's level: always prepared, outside the class limits.
+  const speciesSpells = [
+    ...(species?.conjuros || []).map((c) => ({ ...c, origin: c.rasgo ?? species.nombre })),
+    ...(lineage?.conjuros || []).map((c) => ({ ...c, origin: lineage.nombre })),
+  ].filter((c, i, all) => c.nivel <= level && all.findIndex((o) => o.id === c.id) === i);
+
   const caster = castingAbility
     ? {
         ability: castingAbility,
@@ -74,6 +81,7 @@ export function deriveCharacter(character, srd = {}) {
     carryingCapacity: C.carryingCapacity(abilities),
     speed: lineage?.velocidad ?? species?.velocidad ?? BASE_SPEED,
     lineage,
+    speciesSpells,
     size: species?.tamaño ?? null,
     hitDie,
     caster,

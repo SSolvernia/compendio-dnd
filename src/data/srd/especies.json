@@ -477,6 +477,13 @@
         "descripcion": "Tienes visión en la oscuridad hasta 18 m."
       }
     ],
+    "conjuros": [
+      {
+        "nivel": 1,
+        "id": "taumaturgia",
+        "rasgo": "Presencia sobrenatural"
+      }
+    ],
     "notaBonosCaracteristica": "En 2024 los aumentos de característica proceden del trasfondo, no de la especie.",
     "fuente": {
       "documento": "SRD 5.2.1",
