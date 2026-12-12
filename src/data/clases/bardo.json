@@ -3,6 +3,11 @@
   "nombre": "Bardo",
   "color": "#e0913a",
   "lema": "Cada palabra, una nota de poder.",
+  "imagen": {
+    "url": "https://www.dndbeyond.com/avatars/thumbnails/43940/759/420/618/638607457242601819.png",
+    "alt": "Ilustración de un Bardo",
+    "credito": "Arte: D&D Beyond · Wizards of the Coast"
+  },
   "descripcion": "Artistas y eruditos que conocen las palabras de la creación, los ecos de la magia que dio forma al multiverso. El bardo inspira a sus aliados, desconcierta a sus enemigos con palabras y canciones, y domina una magia versátil que cura, encanta y engaña. Sabe un poco de todo y eso lo convierte en el comodín de cualquier grupo.",
   "ficha": {
     "dadoGolpe": "d8",
