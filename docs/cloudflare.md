@@ -218,7 +218,8 @@ after the cutover.
 | 2026-12-12 00:22 | Production backup + restore rehearsal into a fresh local D1 | every row, value and type identical |
 | 2026-12-12 00:23 | Cutover: `CUTOVER = true`, deploy | version `9e2ff7e8`, custom domain `grimorio.solvernia.dev` (new hostname, Let's Encrypt cert) |
 | 2026-12-12 | Production smoke tests | pages 200/307/404 as expected; sign-in, invite create/revoke, sheet create/update/409/delete, favorites, sign-out; invite → register → sign-in → tenant isolation → admin deletes the member (cascade). D1 left with only the admin plus one used invite record |
-| pending | Workers Builds connected to `main` | needs the branch merged and pushed |
+| 2026-12-12 00:56 | Previous hosting project deleted (owner's decision) | old URLs return 404 |
+| 2026-12-12 00:58 | PR #1 merged; Workers Builds connected (`main` only, previews off) | first build `84ddbaf` → version `f7f0d0c3` |
 
 ## 9. Testing
 
