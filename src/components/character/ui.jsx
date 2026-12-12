@@ -1,9 +1,9 @@
 // Shared visual primitives for the character sheet. They reuse the compendium tokens
 // (gold/parch/panel/line) and the Grimorio input styling. Visible text stays in Spanish.
 
-export function Section({ title, action, children, className = "" }) {
+export function Section({ title, action, children, className = "", id }) {
   return (
-    <section className={`rounded-xl border border-line bg-panel/60 p-4 sm:p-5 ${className}`}>
+    <section id={id} className={`rounded-xl border border-line bg-panel/60 p-4 sm:p-5 ${className}`}>
       {title ? (
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-gold-soft">

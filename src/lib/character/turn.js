@@ -7,12 +7,13 @@ import { withSign } from "./calculations.js";
 import { SUBCLASS_LEVEL } from "./constants.js";
 
 // Display order of the turn slots. Keys match the `tipo` values in the action data.
+// `short` is the label for tight spaces (the jump buttons on phones).
 export const TURN_SLOTS = [
-  { key: "movimiento", label: "Movimiento" },
-  { key: "accion", label: "Acción" },
-  { key: "adicional", label: "Acción adicional" },
-  { key: "reaccion", label: "Reacción" },
-  { key: "turno", label: "Sin coste en tu turno" },
+  { key: "movimiento", label: "Movimiento", short: "Movimiento" },
+  { key: "accion", label: "Acción", short: "Acción" },
+  { key: "adicional", label: "Acción adicional", short: "Adicional" },
+  { key: "reaccion", label: "Reacción", short: "Reacción" },
+  { key: "turno", label: "Sin coste en tu turno", short: "Gratis" },
 ];
 
 const MARTIAL_ARTS_DIE = [

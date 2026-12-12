@@ -16,9 +16,14 @@ import { Section, Label, NumberField, StatBox } from "@/components/character/ui"
 import WeaponPicker from "@/components/character/WeaponPicker";
 import SpellDetail from "@/components/SpellDetail";
 import { ActionList, AttackTable, SpellList } from "./TurnParts";
+import { BasicRuleGrid } from "./BasicRules";
 
 const BTN =
-  "inline-flex items-center gap-1.5 rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft disabled:cursor-wait disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft disabled:cursor-wait disabled:opacity-60 sm:min-h-0";
+
+// `text-base` on phones: iOS zooms the page when a focused control is under 16px.
+const SELECT =
+  "rounded-lg border border-line bg-ink-2 px-3 py-2 text-base text-parch outline-none focus:border-gold/60 sm:text-sm";
 
 // sheets: the user's saved sheets (summary). sheet: the selected one, or null.
 // extraSubclasses: non-SRD subclasses, received as props from the signed-in server page.
@@ -65,27 +70,23 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
 
   return (
     <div className="relative z-10 mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 sm:py-8">
-      <header className="mb-6 text-center">
+      <header className="mb-4 text-center sm:mb-6">
         <p className="font-display text-[0.7rem] uppercase tracking-[0.35em] text-gold-dim">
           Sección privada
         </p>
-        <h1 className="mt-2 bg-gradient-to-b from-gold-soft to-gold-dim bg-clip-text font-display text-4xl font-bold tracking-wide text-transparent sm:text-5xl">
+        <h1 className="mt-1 bg-gradient-to-b from-gold-soft to-gold-dim bg-clip-text font-display text-3xl font-bold tracking-wide text-transparent sm:mt-2 sm:text-5xl">
           En tu turno
         </h1>
-        <p className="mx-auto mt-2 max-w-xl text-sm text-parch-dim">
+        <p className="mx-auto mt-2 hidden max-w-xl text-sm text-parch-dim sm:block">
           Qué puedes hacer en tu turno según tu especie, clase, subclase, nivel, armas y conjuros preparados.
         </p>
       </header>
 
       <div className="flex flex-wrap items-center gap-2">
         {sheets.length ? (
-          <label className="inline-flex items-center gap-2 text-sm text-parch-dim">
+          <label className="flex w-full items-center gap-2 text-sm text-parch-dim sm:w-auto">
             Ficha
-            <select
-              value={sheet?.id ?? ""}
-              onChange={onSelect}
-              className="rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch outline-none focus:border-gold/60"
-            >
+            <select value={sheet?.id ?? ""} onChange={onSelect} className={`${SELECT} min-w-0 flex-1`}>
               {sheet ? null : <option value="">Elige una ficha…</option>}
               {sheets.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -97,11 +98,19 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
         ) : null}
         {sheet ? (
           <>
-            <button onClick={onSave} disabled={pending || !dirty} className={`${BTN} border-gold/40 text-gold-soft`}>
+            <button
+              onClick={onSave}
+              disabled={pending || !dirty}
+              className={`${BTN} flex-1 border-gold/40 text-gold-soft sm:flex-none`}
+            >
               {pending ? "Guardando…" : "☁ Guardar cambios"}
             </button>
-            {dirty && !pending ? <span className="text-xs text-gold-dim">Cambios sin guardar</span> : null}
-            <Link href={`/personaje/${sheet.id}`} className={`${BTN} ml-auto`}>
+            {dirty && !pending ? (
+              <span className="order-last w-full text-center text-xs text-gold-dim sm:order-none sm:w-auto">
+                Cambios sin guardar
+              </span>
+            ) : null}
+            <Link href={`/personaje/${sheet.id}`} className={`${BTN} flex-1 sm:ml-auto sm:flex-none`}>
               Abrir ficha completa
             </Link>
           </>
@@ -148,6 +157,8 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
 }
 
 function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }) {
+  // Phones: the level, subclass and weapon editors stay folded so the turn comes first.
+  const [editing, setEditing] = useState(false);
   const id = character.identity;
   const charClass = SRD.classes[id.classSlug] || null;
   const species = SRD.species[id.speciesSlug] || null;
@@ -162,13 +173,31 @@ function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }
   return (
     <div className="mt-5 space-y-5">
       {/* Who */}
-      <Section title={id.name || "Personaje sin nombre"}>
+      <Section
+        title={id.name || "Personaje sin nombre"}
+        action={
+          <button
+            type="button"
+            onClick={() => setEditing((v) => !v)}
+            aria-expanded={editing}
+            aria-controls="turno-ajustes"
+            className="-my-2 inline-flex min-h-11 shrink-0 items-center gap-1 px-1 text-xs text-parch-dim underline decoration-dotted underline-offset-2 md:hidden"
+          >
+            {editing ? "Ocultar ajustes" : "Nivel, subclase y armas"}
+          </button>
+        }
+      >
         <p className="text-sm text-parch-dim">
           {charClass ? `${charClass.nombre} ${derived.level}` : "Sin clase"}
           {turn.subclass ? ` · ${turn.subclass.nombre}` : ""}
           {species ? ` · ${species.nombre}${derived.lineage ? ` (${derived.lineage.nombre})` : ""}` : ""}
         </p>
-        <div className="mt-4 grid gap-4 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div
+          id="turno-ajustes"
+          className={`mt-4 grid-cols-[5.5rem_minmax(0,1fr)] gap-4 md:grid md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)] ${
+            editing ? "grid" : "hidden"
+          }`}
+        >
           <NumberField
             label="Nivel"
             value={id.level}
@@ -182,7 +211,7 @@ function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }
               <select
                 value={knownSubclass ? id.subclassSlug : ""}
                 onChange={(e) => update(["identity", "subclassSlug"], e.target.value)}
-                className="w-full rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch outline-none focus:border-gold/60"
+                className={`${SELECT} w-full`}
               >
                 <option value="">Elige subclase</option>
                 {["SRD", "Manual del jugador 2024"].map((group) => (
@@ -203,7 +232,7 @@ function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }
               </div>
             )}
           </label>
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <Label className="mb-1 block">Armas</Label>
             <WeaponPicker
               weapons={character.equipment.weapons}
@@ -214,8 +243,30 @@ function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }
         </div>
       </Section>
 
-      {/* Quick numbers */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Quick numbers: one tight strip on phones, boxes from `sm` up */}
+      <dl className="grid grid-cols-4 divide-x divide-line rounded-xl border border-line bg-ink-2 py-2.5 text-center sm:hidden">
+        {[
+          ["Velocidad", `${turn.speed.total} m`, `Corriendo ${turn.speed.dash} m`],
+          ["Ataques", turn.attacksPerAction, "por acción"],
+          ["CA", derived.ac, null],
+          [
+            "Conjuros",
+            turn.caster ? `CD ${turn.caster.dc}` : "—",
+            turn.caster ? `Ataque ${withSign(turn.caster.attack)}` : null,
+          ],
+        ].map(([label, value, sub]) => (
+          <div key={label} className="min-w-0 px-1">
+            <dt className="font-display text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-gold-dim">
+              {label}
+            </dt>
+            <dd>
+              <span className="block font-display text-lg leading-tight font-bold text-parch">{value}</span>
+              {sub ? <span className="block truncate text-[0.68rem] leading-tight text-parch-dim">{sub}</span> : null}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="hidden gap-3 sm:grid sm:grid-cols-4">
         <StatBox
           label="Velocidad"
           value={`${turn.speed.total} m`}
@@ -230,54 +281,95 @@ function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }
         />
       </div>
 
+      {/* Jump buttons, pinned while scrolling the one-column layout */}
+      <nav
+        aria-label="Partes del turno"
+        className="sticky top-0 z-30 -mx-4 border-y border-line/70 bg-ink/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 xl:hidden"
+      >
+        <ul className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
+          {TURN_SLOTS.map((slot) => (
+            <li key={slot.key} className="shrink-0 grow">
+              {/* A button, not a #hash link: no history entry per tap, no router navigation. */}
+              <button
+                type="button"
+                onClick={() => document.getElementById(`turno-${slot.key}`)?.scrollIntoView()}
+                className="flex min-h-9 w-full items-center justify-center rounded-full border border-line bg-ink-2 px-1.5 text-[0.82rem] whitespace-nowrap text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
+              >
+                {slot.short}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {/* Turn slots */}
       <div className="grid items-start gap-5 xl:grid-cols-2">
-        {TURN_SLOTS.map((slot) => (
-          <Section key={slot.key} title={slot.label} className={slot.key === "accion" ? "xl:row-span-2" : ""}>
-            {slot.key === "movimiento" ? (
-              <p className="mb-3 text-sm text-parch">
-                Hasta <span className="font-semibold text-gold-soft">{turn.speed.total} m</span> este turno
-                {turn.speed.total !== turn.speed.base ? (
-                  <span className="text-parch-dim"> (base {turn.speed.base} m)</span>
-                ) : null}
-                .
-              </p>
-            ) : null}
+        {TURN_SLOTS.map((slot) => {
+          const own = turn.groups[slot.key].filter((e) => !e.basic);
+          const basics = turn.groups[slot.key].filter((e) => e.basic);
+          const slotSpells = turn.spells[slot.key] || [];
+          const empty = !own.length && !basics.length && !slotSpells.length && slot.key !== "accion";
+          // Something sits above the basic rules, so they get a divider.
+          const divided = own.length || slotSpells.length || slot.key === "accion" || slot.key === "movimiento";
+          return (
+            <Section
+              key={slot.key}
+              id={`turno-${slot.key}`}
+              title={slot.label}
+              className={`scroll-mt-16 ${slot.key === "accion" ? "xl:row-span-2" : ""}`}
+            >
+              {slot.key === "movimiento" ? (
+                <p className="mb-3 text-sm text-parch">
+                  Hasta <span className="font-semibold text-gold-soft">{turn.speed.total} m</span> este turno
+                  {turn.speed.total !== turn.speed.base ? (
+                    <span className="text-parch-dim"> (base {turn.speed.base} m)</span>
+                  ) : null}
+                  .
+                </p>
+              ) : null}
 
-            {slot.key === "accion" ? (
-              <div className="mb-4">
-                <Label>
-                  Atacar · {turn.attacksPerAction} {turn.attacksPerAction === 1 ? "ataque" : "ataques"}
-                </Label>
-                <AttackTable attacks={turn.attacks} />
-                {turn.attackOptions.length ? (
-                  <div className="mt-3">
-                    <Label>En lugar de un ataque o al atacar</Label>
-                    <ActionList items={turn.attackOptions} />
+              {slot.key === "accion" ? (
+                <div className="mb-4">
+                  <Label>
+                    Atacar · {turn.attacksPerAction} {turn.attacksPerAction === 1 ? "ataque" : "ataques"}
+                  </Label>
+                  <AttackTable attacks={turn.attacks} />
+                  {turn.attackOptions.length ? (
+                    <div className="mt-3">
+                      <Label>En lugar de un ataque o al atacar</Label>
+                      <ActionList items={turn.attackOptions} slotLabel="Al atacar" />
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <ActionList items={own} slotLabel={slot.label} />
+              {empty ? <p className="text-sm text-parch-dim/70">Nada especial.</p> : null}
+
+              {slotSpells.length ? (
+                <div className="mt-3">
+                  <Label>Conjuros</Label>
+                  <SpellList spells={slotSpells} onSpell={onSpell} />
+                </div>
+              ) : null}
+
+              {basics.length ? (
+                <div className={divided ? "mt-4 border-t border-line/70 pt-3" : ""}>
+                  <div className="mb-2 flex items-baseline justify-between gap-2">
+                    <Label>Reglas básicas</Label>
+                    <span className="text-xs text-parch-dim/70">Toca un icono para ver qué hace</span>
                   </div>
-                ) : null}
-              </div>
-            ) : null}
-
-            <ActionList items={turn.groups[slot.key].filter((e) => !e.basic)} />
-
-            {turn.spells[slot.key]?.length ? (
-              <div className="mt-3">
-                <Label>Conjuros</Label>
-                <SpellList spells={turn.spells[slot.key]} onSpell={onSpell} />
-              </div>
-            ) : null}
-
-            {turn.groups[slot.key].some((e) => e.basic) ? (
-              <details className="mt-3 group">
-                <summary className="cursor-pointer text-xs uppercase tracking-[0.14em] text-gold-dim hover:text-gold-soft">
-                  Reglas básicas ({turn.groups[slot.key].filter((e) => e.basic).length})
-                </summary>
-                <ActionList items={turn.groups[slot.key].filter((e) => e.basic)} compact />
-              </details>
-            ) : null}
-          </Section>
-        ))}
+                  <BasicRuleGrid
+                    items={basics}
+                    slotLabel={slot.label}
+                    turn={turn}
+                    derived={derived}
+                  />
+                </div>
+              ) : null}
+            </Section>
+          );
+        })}
 
         {turn.spells.otros.length ? (
           <Section title="Fuera del turno">

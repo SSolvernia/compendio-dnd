@@ -1,25 +1,458 @@
 {
   "acciones": [
-    { "nombre": "Atacar", "tipo": "accion", "resumen": "Haces un ataque con un arma o un ataque sin armas (golpe, agarre o empujón). Algunos rasgos te dan más ataques con esta acción." },
-    { "nombre": "Correr", "tipo": "accion", "resumen": "Durante el resto del turno ganas movimiento adicional igual a tu velocidad." },
-    { "nombre": "Destrabarse", "tipo": "accion", "resumen": "Tu movimiento no provoca ataques de oportunidad durante el resto del turno." },
-    { "nombre": "Esquivar", "tipo": "accion", "resumen": "Hasta el principio de tu siguiente turno, los ataques contra ti tienen desventaja y tienes ventaja en las salvaciones de Destreza (lo pierdes si quedas incapacitado o tu velocidad es 0)." },
-    { "nombre": "Ayudar", "tipo": "accion", "resumen": "Das ventaja a un aliado en su próxima prueba de característica o tirada de ataque, o estabilizas a una criatura a 0 PG con una prueba de Medicina." },
-    { "nombre": "Esconderse", "tipo": "accion", "resumen": "Haces una prueba de Destreza (Sigilo) para quedar oculto, normalmente tras cobertura o fuera de la vista." },
-    { "nombre": "Influir", "tipo": "accion", "resumen": "Prueba de Carisma (Engaño, Interpretación, Intimidación o Persuasión) o de Sabiduría (Trato con animales) para cambiar la actitud de una criatura." },
-    { "nombre": "Magia", "tipo": "accion", "resumen": "Lanzas un conjuro con tiempo de lanzamiento de una acción, usas un objeto mágico o empleas un rasgo mágico." },
-    { "nombre": "Preparar", "tipo": "accion", "resumen": "Eliges un desencadenante y una acción (o moverte); cuando ocurra, puedes usar tu reacción para hacerla." },
-    { "nombre": "Buscar", "tipo": "accion", "resumen": "Prueba de Sabiduría (Medicina, Percepción, Perspicacia o Supervivencia)." },
-    { "nombre": "Estudiar", "tipo": "accion", "resumen": "Prueba de Inteligencia (Conocimiento arcano, Historia, Investigación, Naturaleza o Religión)." },
-    { "nombre": "Utilizar", "tipo": "accion", "resumen": "Usas un objeto no mágico o interactúas con un segundo objeto en el mismo turno." },
-    { "nombre": "Ataque de oportunidad", "tipo": "reaccion", "resumen": "Cuando una criatura que puedes ver sale de tu alcance, haces un ataque cuerpo a cuerpo contra ella con un arma o sin armas." },
-    { "nombre": "Acción preparada", "tipo": "reaccion", "resumen": "Si usaste Preparar, gastas la reacción para hacer la acción o el movimiento cuando se cumple el desencadenante." },
-    { "nombre": "Interactuar con un objeto", "tipo": "turno", "resumen": "Una interacción sencilla gratis durante tu movimiento o acción: desenvainar, abrir una puerta, recoger algo. Una segunda requiere la acción de Utilizar." },
-    { "nombre": "Comunicarte", "tipo": "turno", "resumen": "Frases cortas y gestos no cuestan acción ni movimiento." },
-    { "nombre": "Dividir el movimiento", "tipo": "movimiento", "resumen": "Puedes moverte antes y después de tu acción, acción adicional o reacción, siempre que no superes tu velocidad." },
-    { "nombre": "Terreno difícil", "tipo": "movimiento", "resumen": "Cada metro en terreno difícil cuesta 1 m adicional." },
-    { "nombre": "Trepar, nadar y arrastrarte", "tipo": "movimiento", "resumen": "Sin velocidad específica, cada metro trepando, nadando o arrastrándote cuesta 1 m adicional." },
-    { "nombre": "Levantarte o tirarte al suelo", "tipo": "movimiento", "resumen": "Tirarte al suelo es gratis; levantarte estando derribado cuesta la mitad de tu velocidad." }
+    {
+      "slug": "atacar",
+      "nombre": "Atacar",
+      "corto": "Atacar",
+      "tipo": "accion",
+      "pagina": 196,
+      "resumen": "Haces un ataque con un arma o un ataque sin armas.",
+      "detalle": [
+        {
+          "titulo": "Ataque sin armas",
+          "texto": "Un golpe a 1,5 m o menos. Eliges el efecto: daño (1 + tu modificador por Fuerza, contundente), agarre, o empujón (1,5 m o derribado)."
+        },
+        {
+          "titulo": "Agarre y empujón",
+          "texto": "El objetivo hace una salvación de Fuerza o Destreza (elige él) contra CD 8 + tu modificador por Fuerza + tu competencia. Como mucho puede ser una categoría de tamaño mayor que tú, y para agarrar necesitas una mano libre."
+        },
+        {
+          "titulo": "Sacar o guardar un arma",
+          "texto": "Como parte de la acción puedes equiparte con un arma o desequiparte de ella (desenvainar, recoger, envainar, soltar), antes o después del ataque."
+        },
+        {
+          "titulo": "Moverte entre ataques",
+          "texto": "Si un rasgo como Ataque adicional te da más de un ataque, puedes repartir tu movimiento entre ellos."
+        }
+      ]
+    },
+    {
+      "slug": "correr",
+      "nombre": "Correr",
+      "corto": "Correr",
+      "tipo": "accion",
+      "pagina": 198,
+      "resumen": "Ganas movimiento adicional igual a tu velocidad este turno.",
+      "detalle": [
+        {
+          "titulo": "Cuánto",
+          "texto": "El aumento es igual a tu velocidad tras aplicar sus modificadores: con 9 m te mueves hasta 18 m; si algo la reduce a 4,5 m, hasta 9 m."
+        },
+        {
+          "titulo": "Velocidades especiales",
+          "texto": "Si tienes una velocidad nadando o volando, puedes usarla en lugar de la normal. Eliges cuál cada vez que corres."
+        }
+      ]
+    },
+    {
+      "slug": "destrabarse",
+      "nombre": "Destrabarse",
+      "corto": "Destrabarse",
+      "tipo": "accion",
+      "pagina": 200,
+      "resumen": "Tu movimiento no provoca ataques de oportunidad este turno.",
+      "detalle": [
+        {
+          "titulo": "Para qué",
+          "texto": "Para alejarte de un enemigo que te tiene a su alcance sin que pueda golpearte cuando sales."
+        },
+        {
+          "titulo": "Dura",
+          "texto": "El resto del turno actual."
+        },
+        {
+          "titulo": "Sin gastar la acción",
+          "texto": "Tampoco provocas ataques de oportunidad si te teletransportas o si algo te mueve sin que gastes movimiento, acción, acción adicional ni reacción."
+        }
+      ]
+    },
+    {
+      "slug": "esquivar",
+      "nombre": "Esquivar",
+      "corto": "Esquivar",
+      "tipo": "accion",
+      "pagina": 201,
+      "resumen": "Te centras en defenderte hasta el principio de tu siguiente turno.",
+      "detalle": [
+        {
+          "titulo": "Ataques contra ti",
+          "texto": "Tienen desventaja si puedes ver al atacante."
+        },
+        {
+          "titulo": "Salvaciones de Destreza",
+          "texto": "Las haces con ventaja."
+        },
+        {
+          "titulo": "Lo pierdes",
+          "texto": "Si quedas incapacitado o si tu velocidad es 0."
+        }
+      ]
+    },
+    {
+      "slug": "ayudar",
+      "nombre": "Ayudar",
+      "corto": "Ayudar",
+      "tipo": "accion",
+      "pagina": 196,
+      "resumen": "Das ventaja a un aliado en una prueba o en un ataque.",
+      "detalle": [
+        {
+          "titulo": "En una prueba de característica",
+          "texto": "Eliges una habilidad o herramienta con la que tengas competencia y un aliado al que puedas ayudar de palabra o físicamente. Tiene ventaja en su siguiente prueba con ella, si la hace antes del principio de tu siguiente turno. El GM decide si la ayuda es posible."
+        },
+        {
+          "titulo": "En un ataque",
+          "texto": "Distraes a un enemigo a 1,5 m o menos de ti: el siguiente ataque de un aliado contra él tiene ventaja. Se pierde al principio de tu siguiente turno."
+        },
+        {
+          "titulo": "Estabilizar",
+          "texto": "También sirve para estabilizar a una criatura con 0 puntos de golpe: prueba de Sabiduría (Medicina) con CD 10."
+        }
+      ]
+    },
+    {
+      "slug": "esconderse",
+      "nombre": "Esconderse",
+      "corto": "Esconderse",
+      "tipo": "accion",
+      "pagina": 201,
+      "resumen": "Prueba de Destreza (Sigilo) con CD 15 para quedar oculto.",
+      "detalle": [
+        {
+          "titulo": "Requisitos",
+          "texto": "Estar en una zona muy oscura o tras cobertura de tres cuartos o completa, y fuera de la línea de visión de cualquier enemigo."
+        },
+        {
+          "titulo": "Si la superas",
+          "texto": "Tienes el estado de invisible mientras sigas oculto. Tu resultado es la CD para que te detecten con Sabiduría (Percepción)."
+        },
+        {
+          "titulo": "Dejas de estar oculto",
+          "texto": "Si haces un ruido más alto que un susurro, un enemigo te detecta, haces una tirada de ataque o lanzas un conjuro con componente verbal."
+        }
+      ]
+    },
+    {
+      "slug": "influir",
+      "nombre": "Influir",
+      "corto": "Influir",
+      "tipo": "accion",
+      "pagina": 202,
+      "resumen": "Instas a una criatura a que haga algo.",
+      "detalle": [
+        {
+          "titulo": "Sin prueba",
+          "texto": "Si lo que pides coincide con sus deseos, lo hace. Si le repugna o va contra su alineamiento, se niega."
+        },
+        {
+          "titulo": "Si está indecisa",
+          "texto": "Haces una prueba con CD 15 o su puntuación de Inteligencia, la más alta. Su actitud (amistosa, indiferente u hostil) influye en la prueba."
+        },
+        {
+          "titulo": "Qué prueba",
+          "texto": "Carisma (Engaño, Interpretación, Intimidación o Persuasión) según cómo lo intentes, o Sabiduría (Trato con animales) con una bestia o monstruosidad."
+        },
+        {
+          "titulo": "Si fallas",
+          "texto": "Esperas 24 horas, o lo que diga el GM, antes de volver a insistir."
+        }
+      ]
+    },
+    {
+      "slug": "magia",
+      "nombre": "Magia",
+      "corto": "Magia",
+      "tipo": "accion",
+      "pagina": 203,
+      "resumen": "Lanzas un conjuro de una acción o activas un rasgo u objeto mágico.",
+      "detalle": [
+        {
+          "titulo": "Conjuros",
+          "texto": "Los que tienen un tiempo de lanzamiento de una acción."
+        },
+        {
+          "titulo": "Rasgos y objetos mágicos",
+          "texto": "Los que piden una acción de Magia para activarse."
+        },
+        {
+          "titulo": "Lanzamientos largos",
+          "texto": "Un conjuro de 1 minuto o más exige esta acción en cada turno y mantener la concentración. Si la pierdes, el conjuro falla, pero no gastas el espacio de conjuro."
+        }
+      ]
+    },
+    {
+      "slug": "preparar",
+      "nombre": "Preparar",
+      "corto": "Preparar",
+      "tipo": "accion",
+      "pagina": 206,
+      "resumen": "Guardas una acción para hacerla como reacción cuando ocurra algo.",
+      "detalle": [
+        {
+          "titulo": "Cómo",
+          "texto": "Decides qué circunstancia que puedas percibir la activa y qué acción harás en respuesta. En vez de una acción puedes elegir moverte hasta tu velocidad."
+        },
+        {
+          "titulo": "Cuando ocurre",
+          "texto": "Usas tu reacción justo después de que la circunstancia termine, o la ignoras. Vale hasta el principio de tu siguiente turno."
+        },
+        {
+          "titulo": "Con un conjuro",
+          "texto": "Solo los de una acción. Lo lanzas ya, gastando sus recursos, y retienes su energía con concentración; si la pierdes, se disipa sin efecto."
+        }
+      ]
+    },
+    {
+      "slug": "buscar",
+      "nombre": "Buscar",
+      "corto": "Buscar",
+      "tipo": "accion",
+      "pagina": 197,
+      "resumen": "Prueba de Sabiduría para distinguir algo que no es evidente.",
+      "detalle": [
+        {
+          "titulo": "Percepción",
+          "texto": "Una criatura u objeto ocultos.",
+          "habilidad": "percepcion"
+        },
+        {
+          "titulo": "Perspicacia",
+          "texto": "El estado mental de una criatura.",
+          "habilidad": "perspicacia"
+        },
+        {
+          "titulo": "Medicina",
+          "texto": "La dolencia o la causa de la muerte de una criatura.",
+          "habilidad": "medicina"
+        },
+        {
+          "titulo": "Supervivencia",
+          "texto": "Huellas o alimentos.",
+          "habilidad": "supervivencia"
+        }
+      ]
+    },
+    {
+      "slug": "estudiar",
+      "nombre": "Estudiar",
+      "corto": "Estudiar",
+      "tipo": "accion",
+      "pagina": 201,
+      "resumen": "Prueba de Inteligencia para recordar o deducir un dato importante.",
+      "detalle": [
+        {
+          "titulo": "Conocimiento arcano",
+          "texto": "Conjuros, objetos mágicos, símbolos sobrenaturales, tradiciones mágicas y planos de existencia.",
+          "habilidad": "conocimiento-arcano"
+        },
+        {
+          "titulo": "Historia",
+          "texto": "Acontecimientos y personajes históricos, civilizaciones antiguas y guerras.",
+          "habilidad": "historia"
+        },
+        {
+          "titulo": "Investigación",
+          "texto": "Trampas, códigos, enigmas y artilugios.",
+          "habilidad": "investigacion"
+        },
+        {
+          "titulo": "Naturaleza",
+          "texto": "Terreno, flora y clima.",
+          "habilidad": "naturaleza"
+        },
+        {
+          "titulo": "Religión",
+          "texto": "Deidades, jerarquías religiosas y ritos, símbolos sagrados y sectas.",
+          "habilidad": "religion"
+        }
+      ]
+    },
+    {
+      "slug": "utilizar",
+      "nombre": "Utilizar",
+      "corto": "Utilizar",
+      "tipo": "accion",
+      "pagina": 209,
+      "resumen": "Usas un objeto que requiere una acción.",
+      "detalle": [
+        {
+          "titulo": "Lo normal",
+          "texto": "Interactuar con un objeto va incluido en otra cosa, como desenvainar una espada al atacar."
+        },
+        {
+          "titulo": "Cuándo hace falta",
+          "texto": "Para un objeto que pida una acción, o para interactuar con un segundo objeto en el mismo turno."
+        },
+        {
+          "titulo": "A criterio del GM",
+          "texto": "Puede pedírtela si la tarea exige un cuidado especial: abrir una puerta atascada o girar la manivela de un puente levadizo."
+        }
+      ]
+    },
+    {
+      "slug": "ataque-de-oportunidad",
+      "nombre": "Ataque de oportunidad",
+      "corto": "Oportunidad",
+      "tipo": "reaccion",
+      "pagina": 17,
+      "resumen": "Golpeas a una criatura que sale de tu alcance.",
+      "detalle": [
+        {
+          "titulo": "Qué lo provoca",
+          "texto": "Una criatura que puedes ver sale de tu alcance usando su acción, acción adicional, reacción o una de sus velocidades."
+        },
+        {
+          "titulo": "Qué haces",
+          "texto": "Gastas tu reacción en un ataque cuerpo a cuerpo con un arma o un ataque sin armas, justo antes de que salga de tu alcance."
+        },
+        {
+          "titulo": "No lo provoca",
+          "texto": "Destrabarse, teletransportarse o ser movido sin gastar movimiento ni acciones, como con un empujón o una caída."
+        }
+      ]
+    },
+    {
+      "slug": "accion-preparada",
+      "nombre": "Acción preparada",
+      "corto": "Preparada",
+      "tipo": "reaccion",
+      "pagina": 206,
+      "resumen": "Haces lo que dejaste listo con la acción de Preparar.",
+      "detalle": [
+        {
+          "titulo": "Cuándo",
+          "texto": "Cuando se cumple la circunstancia que elegiste, justo después de que termine."
+        },
+        {
+          "titulo": "Puedes ignorarla",
+          "texto": "No estás obligado a reaccionar."
+        },
+        {
+          "titulo": "Caduca",
+          "texto": "Al principio de tu siguiente turno."
+        }
+      ]
+    },
+    {
+      "slug": "interactuar",
+      "nombre": "Interactuar con un objeto",
+      "corto": "Objeto",
+      "tipo": "turno",
+      "pagina": 15,
+      "resumen": "Una interacción sencilla, gratis, durante tu movimiento o tu acción.",
+      "detalle": [
+        {
+          "titulo": "Gratis",
+          "texto": "Interactúas con un objeto o un elemento del entorno como parte de tu movimiento o acción: abrir una puerta mientras avanzas hacia un enemigo."
+        },
+        {
+          "titulo": "La segunda",
+          "texto": "Interactuar con un segundo objeto requiere la acción de Utilizar."
+        },
+        {
+          "titulo": "Excepciones",
+          "texto": "Algunos objetos mágicos y especiales siempre piden una acción, y el GM puede pedirla si hace falta un cuidado especial."
+        }
+      ]
+    },
+    {
+      "slug": "comunicarte",
+      "nombre": "Comunicarte",
+      "corto": "Hablar",
+      "tipo": "turno",
+      "pagina": 15,
+      "resumen": "Frases cortas y gestos no cuestan acción ni movimiento.",
+      "detalle": [
+        {
+          "titulo": "Lo que sí cuesta",
+          "texto": "Una explicación detallada o intentar persuadir a un enemigo requiere una acción. Para convencer a una criatura, usa la acción de Influir."
+        }
+      ]
+    },
+    {
+      "slug": "dividir-movimiento",
+      "nombre": "Dividir el movimiento",
+      "corto": "Dividir",
+      "tipo": "movimiento",
+      "pagina": 15,
+      "resumen": "Puedes moverte antes y después de actuar.",
+      "detalle": [
+        {
+          "titulo": "Cómo",
+          "texto": "Repartes tu movimiento antes y después de cualquier acción, acción adicional o reacción del mismo turno. Con 9 m: te mueves 3 m, haces tu acción y te mueves 6 m."
+        },
+        {
+          "titulo": "Entre ataques",
+          "texto": "Si tienes más de un ataque con la acción de Atacar, también puedes moverte entre ellos."
+        }
+      ]
+    },
+    {
+      "slug": "terreno-dificil",
+      "nombre": "Terreno difícil",
+      "corto": "Terreno",
+      "tipo": "movimiento",
+      "pagina": 15,
+      "resumen": "Cada metro cuesta 1 m adicional.",
+      "detalle": [
+        {
+          "titulo": "Ejemplos",
+          "texto": "Muebles bajos, escombros, sotobosque, escaleras empinadas, nieve y lodazales poco profundos."
+        },
+        {
+          "titulo": "No se acumula",
+          "texto": "Cuesta lo mismo aunque en un espacio haya varios obstáculos."
+        },
+        {
+          "titulo": "Otras criaturas",
+          "texto": "El espacio de otra criatura es terreno difícil para ti, salvo que sea Diminuta o tu aliada. No puedes terminar tu movimiento en él por voluntad propia."
+        }
+      ]
+    },
+    {
+      "slug": "trepar-nadar-arrastrarte",
+      "nombre": "Trepar, nadar y arrastrarte",
+      "corto": "Trepar",
+      "tipo": "movimiento",
+      "pagina": 209,
+      "resumen": "Cada metro cuesta 1 m adicional.",
+      "detalle": [
+        {
+          "titulo": "Coste",
+          "texto": "1 m adicional por cada metro; 2 m adicionales si además es terreno difícil."
+        },
+        {
+          "titulo": "Con velocidad especial",
+          "texto": "Si tienes una velocidad trepando o nadando y la usas, ignoras el coste adicional."
+        },
+        {
+          "titulo": "Pruebas",
+          "texto": "El GM puede pedir Fuerza (Atletismo) con CD 15 para trepar por una superficie resbaladiza o con pocos agarres, o para nadar en aguas revueltas."
+        }
+      ]
+    },
+    {
+      "slug": "derribado",
+      "nombre": "Levantarte o tirarte al suelo",
+      "corto": "Suelo",
+      "tipo": "movimiento",
+      "pagina": 15,
+      "resumen": "Tirarte al suelo es gratis; levantarte cuesta la mitad de tu velocidad.",
+      "detalle": [
+        {
+          "titulo": "Tirarte al suelo",
+          "texto": "Sin acción ni movimiento, salvo que tu velocidad restante sea 0. Quedas derribado."
+        },
+        {
+          "titulo": "Levantarte",
+          "texto": "Gastas movimiento igual a la mitad de tu velocidad, redondeando hacia abajo. Con velocidad 0 no puedes."
+        },
+        {
+          "titulo": "Mientras estás derribado",
+          "texto": "Solo puedes arrastrarte. Atacas con desventaja; los ataques contra ti tienen ventaja desde 1,5 m o menos y desventaja desde más lejos."
+        }
+      ]
+    }
   ],
   "ligera": {
     "nombre": "Ataque con arma ligera",

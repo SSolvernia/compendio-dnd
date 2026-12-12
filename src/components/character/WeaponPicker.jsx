@@ -28,7 +28,7 @@ export default function WeaponPicker({ weapons = [], catalog = [], onChange, cla
         value=""
         onChange={(e) => add(e.target.value)}
         aria-label="Añadir arma"
-        className="w-full rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch outline-none focus:border-gold/60"
+        className="w-full rounded-lg border border-line bg-ink-2 px-3 py-2 text-base text-parch outline-none focus:border-gold/60 sm:text-sm"
       >
         <option value="">Añadir arma…</option>
         {GROUPS.map(([cat, type, label]) => (
@@ -71,14 +71,14 @@ export default function WeaponPicker({ weapons = [], catalog = [], onChange, cla
                     onChange={(e) =>
                       edit(owned.id, "bonoMagico", Math.max(0, Math.min(3, Number(e.target.value) || 0)))
                     }
-                    className="w-10 rounded border border-line bg-panel px-1 py-0.5 text-center text-parch outline-none focus:border-gold/60"
+                    className="w-11 rounded border border-line bg-panel px-1 py-1 text-center text-base text-parch outline-none focus:border-gold/60 sm:w-10 sm:py-0.5 sm:text-sm"
                     aria-label="Bonificador mágico"
                   />
                 </label>
                 <button
                   onClick={() => remove(owned.id)}
                   aria-label="Quitar arma"
-                  className="text-parch-dim/60 transition hover:text-red-400"
+                  className="-mr-1.5 grid h-9 w-9 shrink-0 place-items-center text-parch-dim/60 transition hover:text-red-400 sm:mr-0 sm:h-auto sm:w-auto"
                 >
                   ✕
                 </button>
