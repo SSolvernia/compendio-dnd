@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAccount } from "@/lib/auth/hooks";
 
 const LINKS = [
   { href: "/", label: "Inicio", match: (p) => p === "/" },
@@ -9,6 +10,35 @@ const LINKS = [
   { href: "/clases", label: "Clases", match: (p) => p.startsWith("/clases") },
   { href: "/personaje", label: "Ficha", match: (p) => p.startsWith("/personaje") },
 ];
+
+// Account entry: hidden while the session loads.
+function AccountLink({ pathname }) {
+  const account = useAccount();
+  if (account.status === "loading") return null;
+
+  const authed = account.status === "authed";
+  const href = authed ? "/cuenta" : "/entrar";
+  const active = ["/cuenta", "/admin", "/entrar", "/registro"].some((p) => pathname.startsWith(p));
+  return (
+    <li>
+      <Link
+        href={href}
+        title={authed ? "Mi cuenta" : "Entrar"}
+        aria-label={authed ? "Mi cuenta" : "Entrar"}
+        className={`ml-0.5 grid h-8 w-8 place-items-center rounded-full border transition sm:ml-1 ${
+          active
+            ? "border-gold/60 bg-gold/15 text-gold-soft"
+            : "border-line text-parch-dim hover:border-gold/50 hover:text-gold-soft"
+        }`}
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </Link>
+    </li>
+  );
+}
 
 export default function SiteNav() {
   const pathname = usePathname() || "/";
@@ -44,6 +74,7 @@ export default function SiteNav() {
               </li>
             );
           })}
+          <AccountLink pathname={pathname} />
         </ul>
       </nav>
     </header>

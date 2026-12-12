@@ -2,10 +2,19 @@
 // Estrategia: "stale-while-revalidate" para GET del mismo origen.
 // Permite navegar páginas y assets ya visitados sin conexión.
 
-const CACHE = "compendio-dnd-v2";
+const CACHE = "compendio-dnd-v3";
 
-// Private or per-user routes: always network, never cache.
-const NETWORK_ONLY = [/^\/turno(\/|$)/];
+// Private or per-user routes: always network, never cache (avoids serving someone
+// else's account, or a stale redirect after signing out).
+const NETWORK_ONLY = [
+  /^\/api\//,
+  /^\/turno(\/|$)/,
+  /^\/cuenta(\/|$)/,
+  /^\/admin(\/|$)/,
+  /^\/entrar$/,
+  /^\/registro$/,
+  /^\/personaje\/./,
+];
 
 self.addEventListener("install", () => {
   self.skipWaiting();

@@ -1,0 +1,7 @@
+# Local-only Worker secrets for `npm run dev` / `npm run preview`.
+# Copy to .dev.vars (gitignored). Production values are Worker secrets, set with
+# `npx cf workers secrets update <NAME> --worker grimorio --type secret_text`.
+BETTER_AUTH_SECRET=generate-with-openssl-rand-base64-48
+# Optional: read-only token for the private PHB repo. Without it, `npm run dev`
+# reads the gitignored copy in src/data/phb/ and builds use SRD data only.
+PHB_GITHUB_TOKEN=

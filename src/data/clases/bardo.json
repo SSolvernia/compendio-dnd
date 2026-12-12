@@ -1,0 +1,662 @@
+{
+  "slug": "bardo",
+  "nombre": "Bardo",
+  "color": "#e0913a",
+  "lema": "Cada palabra, una nota de poder.",
+  "descripcion": "Artistas y eruditos que conocen las palabras de la creación, los ecos de la magia que dio forma al multiverso. El bardo inspira a sus aliados, desconcierta a sus enemigos con palabras y canciones, y domina una magia versátil que cura, encanta y engaña. Sabe un poco de todo y eso lo convierte en el comodín de cualquier grupo.",
+  "ficha": {
+    "dadoGolpe": "d8",
+    "caracteristicas": "Carisma",
+    "origen": "Reglas básicas",
+    "multiclase": "Carisma 13"
+  },
+  "magia": {
+    "resumen": [
+      {
+        "label": "Tipo de lanzador",
+        "valor": "Lanzador puro"
+      },
+      {
+        "label": "Preparación",
+        "valor": "Conjuros preparados"
+      },
+      {
+        "label": "Aptitud mágica",
+        "valor": "Carisma"
+      },
+      {
+        "label": "Lanza trucos",
+        "valor": "Sí"
+      },
+      {
+        "label": "Nivel máx. de conjuro",
+        "valor": "9"
+      },
+      {
+        "label": "Lista",
+        "valor": "Conjuros de bardo"
+      }
+    ],
+    "puntosNota": "Puedes usar un instrumento musical como canalizador mágico. Desde el nivel 10, Secretos mágicos te deja preparar conjuros de las listas de clérigo, druida y mago.",
+    "tabla": [
+      {
+        "nivel": 1,
+        "trucos": 2,
+        "preparados": 4,
+        "espacios": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 2,
+        "trucos": 2,
+        "preparados": 5,
+        "espacios": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 3,
+        "trucos": 2,
+        "preparados": 6,
+        "espacios": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 4,
+        "trucos": 3,
+        "preparados": 7,
+        "espacios": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 5,
+        "trucos": 3,
+        "preparados": 9,
+        "espacios": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 6,
+        "trucos": 3,
+        "preparados": 10,
+        "espacios": [
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 7,
+        "trucos": 3,
+        "preparados": 11,
+        "espacios": [
+          4,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 8,
+        "trucos": 3,
+        "preparados": 12,
+        "espacios": [
+          4,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 9,
+        "trucos": 3,
+        "preparados": 14,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 10,
+        "trucos": 4,
+        "preparados": 15,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 11,
+        "trucos": 4,
+        "preparados": 16,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 12,
+        "trucos": 4,
+        "preparados": 16,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 13,
+        "trucos": 4,
+        "preparados": 17,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 14,
+        "trucos": 4,
+        "preparados": 17,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "nivel": 15,
+        "trucos": 4,
+        "preparados": 18,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "nivel": 16,
+        "trucos": 4,
+        "preparados": 18,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "nivel": 17,
+        "trucos": 4,
+        "preparados": 19,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "nivel": 18,
+        "trucos": 4,
+        "preparados": 20,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "nivel": 19,
+        "trucos": 4,
+        "preparados": 21,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "nivel": 20,
+        "trucos": 4,
+        "preparados": 22,
+        "espacios": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "equipo": {
+    "intro": "Además del equipo que obtengas por tu trasfondo, empiezas con una de estas opciones:",
+    "opciones": [
+      "(A) Armadura de cuero, 2 dagas, un instrumento musical de tu elección, un paquete de artista y 19 po.",
+      "(B) 90 po."
+    ]
+  },
+  "tabla": [
+    {
+      "nivel": 1,
+      "rasgos": [
+        {
+          "slug": "competencias"
+        },
+        {
+          "slug": "inspiracion-bardica"
+        },
+        {
+          "slug": "lanzamiento-de-conjuros"
+        }
+      ]
+    },
+    {
+      "nivel": 2,
+      "rasgos": [
+        {
+          "slug": "aprendiz-de-mucho"
+        },
+        {
+          "slug": "pericia"
+        }
+      ]
+    },
+    {
+      "nivel": 3,
+      "rasgos": [
+        {
+          "slug": "subclase-de-bardo"
+        }
+      ]
+    },
+    {
+      "nivel": 4,
+      "rasgos": [
+        {
+          "slug": "mejora-de-caracteristica"
+        }
+      ]
+    },
+    {
+      "nivel": 5,
+      "rasgos": [
+        {
+          "slug": "fuente-de-inspiracion"
+        },
+        {
+          "slug": "inspiracion-bardica",
+          "mejora": true
+        }
+      ]
+    },
+    {
+      "nivel": 6,
+      "rasgos": [
+        {
+          "slug": "rasgo-de-subclase"
+        }
+      ]
+    },
+    {
+      "nivel": 7,
+      "rasgos": [
+        {
+          "slug": "contraencantamiento"
+        }
+      ]
+    },
+    {
+      "nivel": 8,
+      "rasgos": [
+        {
+          "slug": "mejora-de-caracteristica"
+        }
+      ]
+    },
+    {
+      "nivel": 9,
+      "rasgos": [
+        {
+          "slug": "pericia",
+          "mejora": true
+        }
+      ]
+    },
+    {
+      "nivel": 10,
+      "rasgos": [
+        {
+          "slug": "secretos-magicos"
+        },
+        {
+          "slug": "inspiracion-bardica",
+          "mejora": true
+        }
+      ]
+    },
+    {
+      "nivel": 11,
+      "rasgos": []
+    },
+    {
+      "nivel": 12,
+      "rasgos": [
+        {
+          "slug": "mejora-de-caracteristica"
+        }
+      ]
+    },
+    {
+      "nivel": 13,
+      "rasgos": []
+    },
+    {
+      "nivel": 14,
+      "rasgos": [
+        {
+          "slug": "rasgo-de-subclase"
+        }
+      ]
+    },
+    {
+      "nivel": 15,
+      "rasgos": [
+        {
+          "slug": "inspiracion-bardica",
+          "mejora": true
+        }
+      ]
+    },
+    {
+      "nivel": 16,
+      "rasgos": [
+        {
+          "slug": "mejora-de-caracteristica"
+        }
+      ]
+    },
+    {
+      "nivel": 17,
+      "rasgos": []
+    },
+    {
+      "nivel": 18,
+      "rasgos": [
+        {
+          "slug": "inspiracion-superior"
+        }
+      ]
+    },
+    {
+      "nivel": 19,
+      "rasgos": [
+        {
+          "slug": "don-epico"
+        }
+      ]
+    },
+    {
+      "nivel": 20,
+      "rasgos": [
+        {
+          "slug": "palabras-de-creacion"
+        }
+      ]
+    }
+  ],
+  "tablaNota": "Cada nivel también aumenta tus espacios de conjuro y conjuros preparados (consulta la tabla de Magia). Tu subclase añade rasgos en los niveles 3, 6 y 14.",
+  "rasgos": [
+    {
+      "slug": "competencias",
+      "nombre": "Competencias",
+      "nivel": 1,
+      "descripcion": "Eres competente en las tiradas de salvación de Destreza y Carisma, con armas sencillas y con tres instrumentos musicales de tu elección. Tienes entrenamiento con armaduras ligeras y eliges tres habilidades cualesquiera."
+    },
+    {
+      "slug": "inspiracion-bardica",
+      "nombre": "Inspiración bárdica",
+      "nivel": 1,
+      "descripcion": "Con tus palabras, tu música o tu danza inspiras de forma sobrenatural a los demás. Como acción adicional, das un dado de Inspiración bárdica a otra criatura que esté a 18 m o menos y que pueda verte u oírte (cada criatura solo puede tener uno). Una vez durante la hora siguiente, cuando falle una prueba con d20, puede tirar ese dado y sumarlo al d20, lo que podría convertir el fallo en un éxito. Puedes conceder este dado tantas veces como tu modificador por Carisma (mínimo una) y recuperas los usos al terminar un descanso largo.",
+      "escalado": {
+        "etiqueta": "Dado de Inspiración bárdica",
+        "valores": [
+          {
+            "nivel": 1,
+            "valor": "d6"
+          },
+          {
+            "nivel": 5,
+            "valor": "d8"
+          },
+          {
+            "nivel": 10,
+            "valor": "d10"
+          },
+          {
+            "nivel": 15,
+            "valor": "d12"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "lanzamiento-de-conjuros",
+      "nombre": "Lanzamiento de conjuros",
+      "nivel": 1,
+      "descripcion": "Lanzas conjuros de la lista de bardo con el Carisma como aptitud mágica y puedes usar un instrumento musical como canalizador. Empiezas con dos trucos (se recomiendan burla dañina y luces danzantes) y cuatro conjuros de nivel 1 preparados (se recomiendan hechizar persona, palabra de curación, rociada de color y susurros discordantes). La tabla de Magia indica tus trucos, conjuros preparados y espacios por nivel. Recuperas los espacios al terminar un descanso largo y, cada vez que subes de nivel, puedes cambiar un truco y un conjuro preparado."
+    },
+    {
+      "slug": "aprendiz-de-mucho",
+      "nombre": "Aprendiz de mucho",
+      "nivel": 2,
+      "descripcion": "Sumas la mitad de tu bonificador por competencia (redondeando hacia abajo) a cualquier prueba de característica con una habilidad en la que no seas competente y que no use ya tu bonificador por competencia. Por ejemplo, una prueba de Fuerza (Atletismo) sin ser competente en Atletismo."
+    },
+    {
+      "slug": "pericia",
+      "nombre": "Pericia",
+      "nivel": 2,
+      "descripcion": "Ganas pericia en dos habilidades en las que seas competente (se recomiendan Interpretación y Persuasión): duplicas tu bonificador por competencia en esas pruebas. En el nivel 9 ganas pericia en otras dos."
+    },
+    {
+      "slug": "subclase-de-bardo",
+      "nombre": "Subclase de bardo",
+      "nivel": 3,
+      "descripcion": "Eliges un colegio de bardo (en el SRD, el Colegio del conocimiento). A partir de ahora obtienes todos los rasgos de tu subclase de tu nivel de bardo e inferiores."
+    },
+    {
+      "slug": "mejora-de-caracteristica",
+      "nombre": "Mejora de característica",
+      "nivel": 4,
+      "descripcion": "Obtienes la dote Mejora de característica u otra dote de tu elección para la que cumplas los requisitos. Vuelves a obtener este rasgo en los niveles 8, 12 y 16."
+    },
+    {
+      "slug": "fuente-de-inspiracion",
+      "nombre": "Fuente de inspiración",
+      "nivel": 5,
+      "descripcion": "Recuperas todos los usos de Inspiración bárdica al terminar un descanso corto o largo. Además, puedes gastar un espacio de conjuro (no requiere acción) para recuperar un uso gastado."
+    },
+    {
+      "slug": "rasgo-de-subclase",
+      "nombre": "Rasgo de subclase",
+      "nivel": 6,
+      "descripcion": "En los niveles 6 y 14 obtienes rasgos de tu colegio de bardo (en el SRD, el Colegio del conocimiento)."
+    },
+    {
+      "slug": "contraencantamiento",
+      "nombre": "Contraencantamiento",
+      "nivel": 7,
+      "descripcion": "Con notas musicales o palabras de poder interrumpes los efectos que afectan a la mente. Si tú o una criatura a 9 m o menos falláis una tirada de salvación contra un efecto que causa el estado asustado o hechizado, puedes usar tu reacción para repetir la tirada con ventaja."
+    },
+    {
+      "slug": "secretos-magicos",
+      "nombre": "Secretos mágicos",
+      "nivel": 10,
+      "descripcion": "Cada vez que alcanzas un nivel de bardo (incluido este) en el que aumentan tus conjuros preparados, puedes elegir los nuevos de las listas de bardo, clérigo, druida y mago; cuentan como conjuros de bardo. Al sustituir un conjuro preparado también puedes elegir de esas listas."
+    },
+    {
+      "slug": "inspiracion-superior",
+      "nombre": "Inspiración superior",
+      "nivel": 18,
+      "descripcion": "Cuando tiras iniciativa, recuperas usos gastados de Inspiración bárdica hasta tener dos, si tenías menos."
+    },
+    {
+      "slug": "don-epico",
+      "nombre": "Don épico",
+      "nivel": 19,
+      "descripcion": "Obtienes una dote de don épico u otra dote de tu elección para la que cumplas los requisitos (se recomienda Don del recuerdo de conjuros)."
+    },
+    {
+      "slug": "palabras-de-creacion",
+      "nombre": "Palabras de creación",
+      "nivel": 20,
+      "descripcion": "Dominas las palabras de la vida y de la muerte: siempre tienes preparados palabra de poder: sanar y palabra de poder: matar. Al lanzar uno de ellos puedes elegir como objetivo a una segunda criatura que esté a 3 m o menos de la primera."
+    }
+  ],
+  "subclase": {
+    "intro": "En el nivel 3 eliges un colegio de bardo. Te otorga rasgos en los niveles 3, 6 y 14. Con una cuenta puedes elegir también las subclases del Manual del jugador 2024 en la ficha.",
+    "opciones": [
+      {
+        "nombre": "Colegio del conocimiento",
+        "origen": "Reglas básicas",
+        "descripcion": "Bardos que reúnen conjuros y secretos de tratados, ritos místicos y cuentos populares. Ganan competencia en tres habilidades y Palabras cortantes, una reacción que resta su dado de Inspiración a la tirada de otra criatura. En el nivel 6 aprenden dos conjuros de las listas de clérigo, druida o mago, y en el 14 pueden sumar su Inspiración a sus propias pruebas fallidas."
+      }
+    ]
+  },
+  "fuente": {
+    "texto": "Contenido adaptado del SRD 5.2.1 de Wizards of the Coast, bajo licencia CC BY 4.0.",
+    "url": "https://www.dndbeyond.com/srd"
+  }
+}

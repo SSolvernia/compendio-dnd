@@ -4,20 +4,39 @@
   "private": true,
   "description": "Compendio de D&D (reglas 2024) en español: grimorio, guías de clases y fichas de personaje.",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "start": "next start",
+    "dev": "vite dev --port 3000",
+    "build": "vite build --mode local-preview",
+    "build:production": "vite build --mode production",
+    "preview": "vite preview --port 3000",
+    "predeploy": "node scripts/check-deploy-build.mjs",
+    "deploy": "cf deploy --prebuilt --no-provision",
+    "test:workers": "node --test --test-concurrency=1 tests/workers/",
+    "db:migrate:local": "cf d1 migrations apply 00000000-0000-4000-8000-00000000d00d --local --dir migrations",
+    "admin:create": "node scripts/create-admin.mjs",
     "srd:extract": "node scripts/extract-srd.mjs && node scripts/slice-srd.mjs",
     "srd:build": "node scripts/assemble-classes.mjs && node scripts/validate-srd.mjs",
     "spells:areas": "node scripts/derive-spell-areas.mjs"
   },
   "dependencies": {
+    "@vinext/cloudflare": "^1.5.1",
+    "better-auth": "1.7.30",
     "next": "^16.5.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.8"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@tailwindcss/postcss": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.24.0 || ^24.22.0 || ^26.12.0"
   }
 }

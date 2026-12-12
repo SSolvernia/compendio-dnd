@@ -2,7 +2,7 @@
 
 import { ESCUELA_COLOR, nivelCorto } from "@/lib/dnd";
 
-export default function SpellCard({ spell, onClick, style }) {
+export default function SpellCard({ spell, onClick, style, favorite = false }) {
   const color = ESCUELA_COLOR[spell.escuela] || "#d8b15a";
 
   return (
@@ -36,6 +36,11 @@ export default function SpellCard({ spell, onClick, style }) {
 
       {/* Marcadores */}
       <span className="flex shrink-0 items-center gap-1">
+        {favorite ? (
+          <span title="Favorito" className="text-sm text-gold">
+            ★
+          </span>
+        ) : null}
         {spell.ritual ? (
           <span
             title="Ritual"

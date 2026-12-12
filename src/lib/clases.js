@@ -7,7 +7,13 @@ export const CLASES_INDEX = [
     color: "#c0563a",
     lema: "La furia es tu mejor arma.",
   },
-  { slug: "bardo", nombre: "Bardo", disponible: false },
+  {
+    slug: "bardo",
+    nombre: "Bardo",
+    disponible: true,
+    color: "#e0913a",
+    lema: "Cada palabra, una nota de poder.",
+  },
   { slug: "brujo", nombre: "Brujo", disponible: false },
   {
     slug: "clerigo",

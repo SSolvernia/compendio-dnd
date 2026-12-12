@@ -2,6 +2,7 @@
 
 import { setIn } from "@/lib/character/schema";
 import { ABILITIES, SUBCLASS_LEVEL } from "@/lib/character/constants";
+import { useSubclassOptions } from "@/lib/character/extra-subclasses";
 import { Section, Label, TextField, NumberField, SelectField } from "./ui";
 
 const ALIGNMENTS = [
@@ -14,6 +15,16 @@ export default function Identity({ character, derived, srd, update, setCharacter
   const id = character.identity;
   const charClass = srd.classes?.[id.classSlug] || null;
   const subclassUnlocked = derived.level >= SUBCLASS_LEVEL;
+  // SRD subclasses plus, when signed in, the PHB 2024 ones of this class.
+  const subclasses = useSubclassOptions(charClass);
+  const subclassOptions = subclasses.map((s) => ({
+    value: s.slug,
+    label: s.phb ? `${s.nombre} · PHB 2024` : s.nombre,
+  }));
+  // A saved PHB subclass stays visible while the list loads (or when signed out).
+  if (id.subclassSlug && !subclassOptions.some((o) => o.value === id.subclassSlug)) {
+    subclassOptions.push({ value: id.subclassSlug, label: "Subclase del PHB 2024 (inicia sesión)" });
+  }
 
   const opts = (list) => (list || []).map((x) => ({ value: x.slug, label: x.nombre }));
 
@@ -52,7 +63,7 @@ export default function Identity({ character, derived, srd, update, setCharacter
             label="Subclase"
             value={id.subclassSlug}
             onChange={(v) => update(["identity", "subclassSlug"], v)}
-            options={(charClass?.subclases || []).map((s) => ({ value: s.slug, label: s.nombre }))}
+            options={subclassOptions}
             placeholder={charClass ? "Elige subclase" : "—"}
           />
         ) : (
