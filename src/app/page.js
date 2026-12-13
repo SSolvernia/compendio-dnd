@@ -1,6 +1,7 @@
 import Link from "next/link";
 import spells from "@/data/spells.json";
 import { CLASES_DISPONIBLES } from "@/lib/clases";
+import HomeCombatCard from "@/components/HomeCombatCard";
 
 export default function Home() {
   const secciones = [
@@ -75,6 +76,7 @@ export default function Home() {
           </Link>
         ))}
       </div>
+      <HomeCombatCard />
     </div>
   );
 }

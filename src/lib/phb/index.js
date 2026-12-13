@@ -1,7 +1,7 @@
 // Player's Handbook 2024 data (NOT SRD, copyrighted): subclasses, backgrounds and origin
 // feats. They are NOT in this public repo: they live in the private repo
 // SSolvernia/compendio-dnd-phb and are read here, on the server, only for signed-in
-// users (/turno props and the /api/phb/* routes). Server-only so it can never end up in
+// users (/combate props and the /api/phb/* routes). Server-only so it can never end up in
 // a client bundle.
 //
 // Sources, in order:

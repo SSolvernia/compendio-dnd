@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import spells from "@/data/spells.json";
 import { normaliza, nivelLabel } from "@/lib/dnd";
+import { createPortal } from "react-dom";
 
 export default function SpellPicker({ character, derived, srd, setCharacter, onClose, onViewDetail }) {
   const [search, setSearch] = useState("");
@@ -33,7 +34,9 @@ export default function SpellPicker({ character, derived, srd, setCharacter, onC
       return { ...prev, spells: { ...prev.spells, known: newKnown, prepared: newPrepared } };
     });
 
-  return (
+  // Portal to <body>: page wrappers are stacking contexts (relative z-10) that would
+  // otherwise keep the dialog under the sticky site header.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -116,6 +119,7 @@ export default function SpellPicker({ character, derived, srd, setCharacter, onC
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

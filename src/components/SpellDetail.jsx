@@ -12,6 +12,7 @@ import {
 } from "@/lib/dnd";
 import SpellAreaDiagram from "@/components/SpellAreaDiagram";
 import FavoriteButton from "@/components/FavoriteButton";
+import { createPortal } from "react-dom";
 
 function Dato({ etiqueta, children }) {
   return (
@@ -48,7 +49,9 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
   if (!spell) return null;
   const color = ESCUELA_COLOR[spell.escuela] || "#d8b15a";
 
-  return (
+  // Portal to <body>: page wrappers are stacking contexts (relative z-10) that would
+  // otherwise keep the dialog under the sticky site header.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -226,6 +229,7 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

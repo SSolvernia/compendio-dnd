@@ -6,7 +6,7 @@ import { env } from "cloudflare:workers";
 import { checkHostPolicy, isReadMethod, isSameOrigin } from "@/lib/server/hosts";
 
 // Per-user or private responses: never stored by shared caches or the service worker.
-const PRIVATE_PATHS = [/^\/api\//, /^\/cuenta(\/|$)/, /^\/admin(\/|$)/, /^\/entrar$/, /^\/registro$/, /^\/turno(\/|$)/, /^\/personaje\/./];
+const PRIVATE_PATHS = [/^\/api\//, /^\/cuenta(\/|$)/, /^\/admin(\/|$)/, /^\/entrar$/, /^\/registro$/, /^\/combate(\/|$)/, /^\/turno(\/|$)/, /^\/personaje\/./];
 
 export function proxy(request) {
   const { pathname, hostname } = request.nextUrl;

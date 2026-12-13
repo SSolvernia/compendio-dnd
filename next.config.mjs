@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // /turno was renamed to /combate; old links and bookmarks keep working (query included).
+  async redirects() {
+    return [{ source: "/turno", destination: "/combate", permanent: true }];
+  },
   async headers() {
     return [
       {

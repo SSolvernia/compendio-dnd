@@ -1,12 +1,15 @@
 "use client";
 
 import RuleIcon from "./RuleIcon";
+import { createPortal } from "react-dom";
 
 // Explanation of one thing you can do on your turn: a bottom sheet on phones, a
 // centred dialog from `sm` up. Shared by the basic rules and the class/species entries.
 // previous / next: { key, label, name, icon } of the neighbours in the same list, or null.
 export default function DetailSheet({ title, eyebrow, icon, previous, next, onGo, onClose, resetKey, children }) {
-  return (
+  // Portal to <body>: page wrappers are stacking contexts (relative z-10) that would
+  // otherwise keep the dialog under the sticky site header.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -59,7 +62,8 @@ export default function DetailSheet({ title, eyebrow, icon, previous, next, onGo
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

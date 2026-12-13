@@ -34,6 +34,8 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
   const [pending, setPending] = useState(false);
   const [selectedSpell, setSelectedSpell] = useState(null);
   const [units, setUnits] = useState("metrico");
+  // Level, subclass and weapon editors: folded until asked for.
+  const [editing, setEditing] = useState(false);
 
   const update = (path, value) => setCharacter((c) => setIn(c, path, value));
   const dirty = character !== saved.character;
@@ -54,7 +56,7 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
 
   const onSelect = (e) => {
     if (dirty && !confirm("Hay cambios sin guardar en esta ficha. ¿Cambiar de ficha igualmente?")) return;
-    router.push(e.target.value ? `/turno?ficha=${e.target.value}` : "/turno");
+    router.push(e.target.value ? `/combate?ficha=${e.target.value}` : "/combate");
   };
 
   const onSave = async () => {
@@ -68,54 +70,80 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
     setSaved({ character, updatedAt: result.data.updatedAt });
   };
 
+  const id = character?.identity;
+  const charClass = id ? SRD.classes[id.classSlug] || null : null;
+  const species = id ? SRD.species[id.speciesSlug] || null : null;
+  const summary = character
+    ? [
+        charClass ? `${charClass.nombre} ${derived.level}` : "Sin clase",
+        turn.subclass?.nombre,
+        species ? `${species.nombre}${derived.lineage ? ` (${derived.lineage.nombre})` : ""}` : null,
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : null;
+
   return (
-    <div className="relative z-10 mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 sm:py-8">
-      <header className="mb-4 text-center sm:mb-6">
-        <p className="font-display text-[0.7rem] uppercase tracking-[0.35em] text-gold-dim">
-          Sección privada
-        </p>
-        <h1 className="mt-1 bg-gradient-to-b from-gold-soft to-gold-dim bg-clip-text font-display text-3xl font-bold tracking-wide text-transparent sm:mt-2 sm:text-5xl">
-          En tu turno
-        </h1>
-        <p className="mx-auto mt-2 hidden max-w-xl text-sm text-parch-dim sm:block">
-          Qué puedes hacer en tu turno según tu especie, clase, subclase, nivel, armas y conjuros preparados.
-        </p>
+    <div className="relative z-10 mx-auto max-w-screen-2xl px-4 pt-5 pb-10 sm:px-6 sm:pt-8">
+      {/* Compact app header: who you're playing on the left, the tools on the right */}
+      <header className="flex flex-col gap-4 border-b border-line/70 pb-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+        <div className="min-w-0">
+          <p className="flex items-center gap-2 font-display text-[0.68rem] uppercase tracking-[0.3em] text-gold-dim">
+            <span className="text-gold">⚔</span> Combate · tu turno
+          </p>
+          <h1 className="mt-1 truncate font-display text-2xl font-bold tracking-wide text-parch sm:text-3xl">
+            {character ? id.name || "Personaje sin nombre" : "Combate"}
+          </h1>
+          <p className="mt-0.5 truncate text-parch-dim">
+            {summary ?? "Movimiento, acción, acción adicional y reacción de tu personaje, con tus números ya calculados."}
+          </p>
+        </div>
+
+        {sheets.length ? (
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center lg:shrink-0 lg:justify-end">
+            <label className="col-span-2 flex min-w-0 items-center gap-2 sm:col-span-1">
+              <span className="sr-only">Personaje</span>
+              <select value={sheet?.id ?? ""} onChange={onSelect} className={`${SELECT} w-full min-w-0 sm:w-56`}>
+                {sheet ? null : <option value="">Elige una ficha…</option>}
+                {sheets.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {sheet ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setEditing((v) => !v)}
+                  aria-expanded={editing}
+                  aria-controls={editing ? "combate-ajustes" : undefined}
+                  className={`${BTN} ${editing ? "border-gold/50 text-gold-soft" : ""}`}
+                >
+                  {editing ? "Cerrar ajustes" : "Ajustes rápidos"}
+                </button>
+                <Link href={`/personaje/${sheet.id}`} className={BTN}>
+                  Ficha completa
+                </Link>
+                <button
+                  onClick={onSave}
+                  disabled={pending || !dirty}
+                  className={`${BTN.replace("disabled:cursor-wait", pending ? "disabled:cursor-wait" : "disabled:cursor-default")} col-span-2 sm:col-span-1 ${
+                    dirty ? "border-gold/60 bg-gold/15 font-semibold text-gold-soft" : ""
+                  }`}
+                >
+                  {pending ? "Guardando…" : dirty ? "☁ Guardar cambios" : "✓ Guardado"}
+                </button>
+              </>
+            ) : null}
+          </div>
+        ) : null}
       </header>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {sheets.length ? (
-          <label className="flex w-full items-center gap-2 text-sm text-parch-dim sm:w-auto">
-            Ficha
-            <select value={sheet?.id ?? ""} onChange={onSelect} className={`${SELECT} min-w-0 flex-1`}>
-              {sheet ? null : <option value="">Elige una ficha…</option>}
-              {sheets.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
-        {sheet ? (
-          <>
-            <button
-              onClick={onSave}
-              disabled={pending || !dirty}
-              className={`${BTN} flex-1 border-gold/40 text-gold-soft sm:flex-none`}
-            >
-              {pending ? "Guardando…" : "☁ Guardar cambios"}
-            </button>
-            {dirty && !pending ? (
-              <span className="order-last w-full text-center text-xs text-gold-dim sm:order-none sm:w-auto">
-                Cambios sin guardar
-              </span>
-            ) : null}
-            <Link href={`/personaje/${sheet.id}`} className={`${BTN} flex-1 sm:ml-auto sm:flex-none`}>
-              Abrir ficha completa
-            </Link>
-          </>
-        ) : null}
-      </div>
+      {character && editing ? (
+        <QuickSettings character={character} derived={derived} update={update} extraSubclasses={extraSubclasses} />
+      ) : null}
 
       {!character ? (
         <Section className="mt-5">
@@ -134,14 +162,7 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
           </p>
         </Section>
       ) : (
-        <TurnBody
-          character={character}
-          derived={derived}
-          turn={turn}
-          update={update}
-          extraSubclasses={extraSubclasses}
-          onSpell={setSelectedSpell}
-        />
+        <TurnBody derived={derived} turn={turn} onSpell={setSelectedSpell} />
       )}
 
       {selectedSpell ? (
@@ -156,12 +177,11 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
   );
 }
 
-function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }) {
-  // Phones: the level, subclass and weapon editors stay folded so the turn comes first.
-  const [editing, setEditing] = useState(false);
+// Level, subclass and weapons: what changes between sessions, folded away by default
+// so the turn itself comes first. Changes stay local until "Guardar cambios".
+function QuickSettings({ character, derived, update, extraSubclasses }) {
   const id = character.identity;
   const charClass = SRD.classes[id.classSlug] || null;
-  const species = SRD.species[id.speciesSlug] || null;
   const subclassOptions = [
     ...(charClass?.subclases || []).map((s) => ({ value: s.slug, label: s.nombre, group: "SRD" })),
     ...extraSubclasses
@@ -171,78 +191,58 @@ function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }
   const knownSubclass = subclassOptions.some((o) => o.value === id.subclassSlug);
 
   return (
-    <div className="mt-5 space-y-5">
-      {/* Who */}
-      <Section
-        title={id.name || "Personaje sin nombre"}
-        action={
-          <button
-            type="button"
-            onClick={() => setEditing((v) => !v)}
-            aria-expanded={editing}
-            aria-controls="turno-ajustes"
-            className="-my-2 inline-flex min-h-11 shrink-0 items-center gap-1 px-1 text-xs text-parch-dim underline decoration-dotted underline-offset-2 md:hidden"
-          >
-            {editing ? "Ocultar ajustes" : "Nivel, subclase y armas"}
-          </button>
-        }
-      >
-        <p className="text-sm text-parch-dim">
-          {charClass ? `${charClass.nombre} ${derived.level}` : "Sin clase"}
-          {turn.subclass ? ` · ${turn.subclass.nombre}` : ""}
-          {species ? ` · ${species.nombre}${derived.lineage ? ` (${derived.lineage.nombre})` : ""}` : ""}
-        </p>
-        <div
-          id="turno-ajustes"
-          className={`mt-4 grid-cols-[5.5rem_minmax(0,1fr)] gap-4 md:grid md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)] ${
-            editing ? "grid" : "hidden"
-          }`}
-        >
-          <NumberField
-            label="Nivel"
-            value={id.level}
-            min={1}
-            max={20}
-            onChange={(v) => update(["identity", "level"], v || 1)}
+    <Section id="combate-ajustes" title="Ajustes rápidos" className="surgir mt-4">
+      <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)]">
+        <NumberField
+          label="Nivel"
+          value={id.level}
+          min={1}
+          max={20}
+          onChange={(v) => update(["identity", "level"], v || 1)}
+        />
+        <label className="block">
+          <Label className="mb-1 block">Subclase</Label>
+          {charClass && derived.level >= SUBCLASS_LEVEL ? (
+            <select
+              value={knownSubclass ? id.subclassSlug : ""}
+              onChange={(e) => update(["identity", "subclassSlug"], e.target.value)}
+              className={`${SELECT} w-full`}
+            >
+              <option value="">Elige subclase</option>
+              {["SRD", "Manual del jugador 2024"].map((group) => (
+                <optgroup key={group} label={group}>
+                  {subclassOptions
+                    .filter((o) => o.group === group)
+                    .map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                </optgroup>
+              ))}
+            </select>
+          ) : (
+            <div className="rounded-lg border border-dashed border-line bg-ink-2/50 px-3 py-2 text-sm text-parch-dim/70">
+              {charClass ? `Se desbloquea a nivel ${SUBCLASS_LEVEL}` : "Elige clase en la ficha"}
+            </div>
+          )}
+        </label>
+        <div className="col-span-2 md:col-span-1">
+          <Label className="mb-1 block">Armas</Label>
+          <WeaponPicker
+            weapons={character.equipment.weapons}
+            catalog={SRD.equipment.armas}
+            onChange={(list) => update(["equipment", "weapons"], list)}
           />
-          <label className="block">
-            <Label className="mb-1 block">Subclase</Label>
-            {charClass && derived.level >= SUBCLASS_LEVEL ? (
-              <select
-                value={knownSubclass ? id.subclassSlug : ""}
-                onChange={(e) => update(["identity", "subclassSlug"], e.target.value)}
-                className={`${SELECT} w-full`}
-              >
-                <option value="">Elige subclase</option>
-                {["SRD", "Manual del jugador 2024"].map((group) => (
-                  <optgroup key={group} label={group}>
-                    {subclassOptions
-                      .filter((o) => o.group === group)
-                      .map((o) => (
-                        <option key={o.value} value={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                  </optgroup>
-                ))}
-              </select>
-            ) : (
-              <div className="rounded-lg border border-dashed border-line bg-ink-2/50 px-3 py-2 text-sm text-parch-dim/70">
-                {charClass ? `Se desbloquea a nivel ${SUBCLASS_LEVEL}` : "Elige clase en la ficha"}
-              </div>
-            )}
-          </label>
-          <div className="col-span-2 md:col-span-1">
-            <Label className="mb-1 block">Armas</Label>
-            <WeaponPicker
-              weapons={character.equipment.weapons}
-              catalog={SRD.equipment.armas}
-              onChange={(list) => update(["equipment", "weapons"], list)}
-            />
-          </div>
         </div>
-      </Section>
+      </div>
+    </Section>
+  );
+}
 
+function TurnBody({ derived, turn, onSpell }) {
+  return (
+    <div className="mt-5 space-y-5">
       {/* Quick numbers: one tight strip on phones, boxes from `sm` up */}
       <dl className="grid grid-cols-4 divide-x divide-line rounded-xl border border-line bg-ink-2 py-2.5 text-center sm:hidden">
         {[
@@ -284,7 +284,7 @@ function TurnBody({ character, derived, turn, update, extraSubclasses, onSpell }
       {/* Jump buttons, pinned while scrolling the one-column layout */}
       <nav
         aria-label="Partes del turno"
-        className="sticky top-0 z-30 -mx-4 border-y border-line/70 bg-ink/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 xl:hidden"
+        className="sticky top-[var(--nav-h)] z-30 -mx-4 border-y border-line/70 bg-ink/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 xl:hidden"
       >
         <ul className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {TURN_SLOTS.map((slot) => (

@@ -12,7 +12,7 @@ Aplicación web (PWA) que reúne un **compendio de Dungeons & Dragons (reglas 20
 - **Ficha** (`/personaje`) — hoja de personaje interactiva con **cálculo automático**, con un diseño inspirado en la hoja oficial 2024: banda de identidad+combate arriba, columna de características con salvaciones y habilidades agrupadas por característica, y stats/rasgos/conjuros/equipo a la derecha. Modificadores, bonificador por competencia, CA, salvaciones, habilidades, PG, percepción pasiva, CD y ataque de conjuros y espacios de conjuro se calculan solos (reglas 2024), con ayudas explicativas al pasar el cursor. Incluye selector de conjuros (integrado con el Grimorio), equipo, armas y dotes, y el linaje de cada especie (legado infernal del tiefling, linaje élfico y gnomo, ascendencia dracónida y de gigante) con sus conjuros por nivel. Sin sesión la ficha vive en memoria; con cuenta se guarda en ella (`/personaje/<id>`) y los selectores de subclase, trasfondo y dote añaden los del *Manual del jugador 2024* (ver abajo).
 
 - **Cuentas** (`/entrar`, `/registro`, `/cuenta`, `/admin`) — acceso solo por invitación: un admin genera códigos de un solo uso y cada persona crea su cuenta con usuario y contraseña. En la cuenta: fichas guardadas, conjuros favoritos (★ en el Grimorio) y cambio de contraseña. El panel de admin gestiona invitaciones y miembros.
-- **En tu turno** (`/turno`, requiere cuenta) — a partir de una de tus fichas guardadas muestra qué puedes hacer en tu turno: movimiento, acción (con tus ataques calculados), acción adicional, reacción y efectos sin coste, según especie, clase, subclase, nivel, dotes, armas y conjuros preparados. Ver más abajo.
+- **Combate** (`/combate`, requiere cuenta; aparece en la barra de navegación solo con sesión iniciada. `/turno` redirige aquí) — a partir de una de tus fichas guardadas muestra qué puedes hacer en tu turno: movimiento, acción (con tus ataques calculados), acción adicional, reacción y efectos sin coste, según especie, clase, subclase, nivel, dotes, armas y conjuros preparados. Ver más abajo.
 
 ## Cómo ejecutarlo
 
@@ -27,29 +27,29 @@ npm run dev                          # http://localhost:3000 (workerd local)
 Tests end-to-end en workerd con D1 local desechable: `npm run test:workers`.
 Despliegue, recursos de Cloudflare y recuperación: ver [`docs/cloudflare.md`](docs/cloudflare.md).
 
-## En tu turno (sección privada)
+## Combate (sección privada)
 
-`/turno` y los selectores de la ficha usan, además del SRD, las **subclases, los trasfondos y las dotes de origen del *Manual del jugador 2024***, que **no** son contenido libre.
+`/combate` y los selectores de la ficha usan, además del SRD, las **subclases, los trasfondos y las dotes de origen del *Manual del jugador 2024***, que **no** son contenido libre.
 Por eso **no están en este repositorio**: viven en el repo privado `SSolvernia/compendio-dnd-phb`.
 
 - La página exige **sesión** (cualquier cuenta; las cuentas solo existen por invitación). Sin sesión
   redirige a `/entrar`.
 - `src/lib/phb` (`server-only`) las descarga del repo privado con la API de GitHub usando el secreto del
   Worker `PHB_GITHUB_TOKEN` (token *fine-grained* de solo lectura sobre ese repo; caché de 1 h por
-  isolate) y llegan al navegador **después** de comprobar la sesión: como props en `/turno` y, en la
+  isolate) y llegan al navegador **después** de comprobar la sesión: como props en `/combate` y, en la
   ficha, desde `GET /api/phb/subclases/<clase>` y `GET /api/phb/origenes` (trasfondos y dotes; privados,
   `no-store`); nunca forman parte de los
   bundles. El guard de despliegue (`scripts/check-deploy-build.mjs`) comprueba que el build no contiene
   texto del PHB. La ruta no se indexa ni se cachea (ni en el CDN ni en el service worker).
 - En `npm run dev`, sin token, se leen de `src/data/phb/` (`subclases/`, `trasfondos.json`, `dotes.json`; ignorada por git; copia del repo
-  privado). Los builds nunca la incluyen. Sin ninguna de las dos fuentes, `/turno` funciona solo con el SRD.
+  privado). Los builds nunca la incluyen. Sin ninguna de las dos fuentes, `/combate` funciona solo con el SRD.
 - Las etiquetas de economía de acción de los rasgos del SRD viven en `src/data/srd/acciones/` (públicas) y el
   cálculo en `src/lib/character/turn.js` (puro, sin React). La ficha se elige entre las guardadas en tu cuenta.
 
 ## PWA
 
 - `src/app/manifest.js` genera el `manifest.webmanifest` (instalable, tema oscuro, iconos en `public/`).
-- `public/sw.js` es un service worker con estrategia *stale-while-revalidate* para GET del mismo origen: tras la primera visita, las páginas y recursos ya vistos funcionan sin conexión. Las rutas de cuenta, `/turno` y `/api/*` van siempre a la red. Se registra desde `src/app/layout.js` (sin `useEffect`).
+- `public/sw.js` es un service worker con estrategia *stale-while-revalidate* para GET del mismo origen: tras la primera visita, las páginas y recursos ya vistos funcionan sin conexión. Las rutas de cuenta, `/combate` y `/api/*` van siempre a la red. Se registra desde `src/app/layout.js` (sin `useEffect`).
 
 ## Stack
 
@@ -67,7 +67,7 @@ src/
     grimorio/page.js
     clases/page.js · clases/<slug>/page.js
     personaje/page.js
-    turno/page.js                    (sección privada: requiere cuenta)
+    combate/page.js                  (sección privada: requiere cuenta)
     entrar · registro · cuenta · admin  (cuentas por invitación)
     personaje/[id]/page.js           (ficha guardada)
     api/  auth/[...all] (Better Auth) · session · favorites · sheets · register · admin/*
@@ -139,7 +139,7 @@ Este proyecto se apoya en trabajo de otras personas y organizaciones. Gracias a 
 | Texto de las clases (español) | [nivel20.com](https://nivel20.com/games/dnd-2024) (TwinCoders) | Marcas/IP de WotC bajo la *Fan Site Policy* |
 | Ilustraciones de clase | [D&D Beyond](https://www.dndbeyond.com/) | © Wizards of the Coast |
 | Tipografías | [Cinzel](https://fonts.google.com/specimen/Cinzel) y [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) (Google Fonts) | SIL Open Font License 1.1 |
-| Subclases del *Manual del jugador 2024* (solo con cuenta: `/turno` y la ficha) | Resúmenes propios en español; estructura de referencia de [AuroraLegacy/elements](https://github.com/AuroraLegacy/elements) | © Wizards of the Coast; uso privado, no se distribuye |
+| Subclases del *Manual del jugador 2024* (solo con cuenta: `/combate` y la ficha) | Resúmenes propios en español; estructura de referencia de [AuroraLegacy/elements](https://github.com/AuroraLegacy/elements) | © Wizards of the Coast; uso privado, no se distribuye |
 | Icono / favicon | Proyecto propio *dark-dawn-dnd* | Del autor |
 | Framework e librerías | [Next.js](https://nextjs.org/), [Vinext](https://github.com/cloudflare/vinext), [React](https://react.dev/), [Better Auth](https://www.better-auth.com/), [Tailwind CSS](https://tailwindcss.com/) | MIT |
 

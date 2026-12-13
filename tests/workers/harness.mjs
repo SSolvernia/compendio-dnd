@@ -53,7 +53,7 @@ async function setup(persist) {
   const port = await freePort();
   const origin = `http://localhost:${port}`;
 
-  // No PHB token: /turno must work with SRD data only
+  // No PHB token: /combate must work with SRD data only
   writeFileSync(DEV_VARS, `BETTER_AUTH_SECRET=${randomBytes(48).toString("base64")}\nPHB_GITHUB_TOKEN=\n`, {
     mode: 0o600,
   });

@@ -2,13 +2,14 @@
 // Estrategia: "stale-while-revalidate" para GET del mismo origen.
 // Permite navegar páginas y assets ya visitados sin conexión.
 
-const CACHE = "compendio-dnd-v3";
+const CACHE = "compendio-dnd-v4";
 
 // Private or per-user routes: always network, never cache (avoids serving someone
 // else's account, or a stale redirect after signing out).
 const NETWORK_ONLY = [
   /^\/api\//,
-  /^\/turno(\/|$)/,
+  /^\/combate(\/|$)/,
+  /^\/turno(\/|$)/, // old name, now a redirect to /combate
   /^\/cuenta(\/|$)/,
   /^\/admin(\/|$)/,
   /^\/entrar$/,

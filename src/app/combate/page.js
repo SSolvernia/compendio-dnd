@@ -6,15 +6,15 @@ import TurnPlanner from "@/components/turn/TurnPlanner";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "En tu turno",
+  title: "Combate",
   robots: { index: false, follow: false },
 };
 
 // Private section (any signed-in account): the PHB data only leaves the server,
 // as props, after the session check.
-export default async function TurnPage({ searchParams }) {
+export default async function CombatPage({ searchParams }) {
   const { ficha } = await searchParams;
-  const user = await requireUser(ficha ? `/turno?ficha=${ficha}` : "/turno");
+  const user = await requireUser(ficha ? `/combate?ficha=${ficha}` : "/combate");
   const db = getDB();
   const [sheets, extraSubclasses] = await Promise.all([listSheets(db, user.id), getPhbSubclasses()]);
   // Explicit choice, or the most recently updated sheet.

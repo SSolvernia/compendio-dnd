@@ -18,8 +18,15 @@
 }
 
 @layer base {
+  /* Height of the sticky site header: sticky toolbars and scroll targets sit below it. */
+  :root {
+    --nav-h: 3.5rem;
+  }
+
   html {
     color-scheme: dark;
+    /* In-page jumps (scrollIntoView, #anchors) land below the sticky header. */
+    scroll-padding-top: var(--nav-h);
     overflow-x: clip;
   }
 

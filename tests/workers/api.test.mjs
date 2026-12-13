@@ -92,12 +92,16 @@ describe("public pages and headers", () => {
 
   test("private pages redirect anonymous visitors to sign in", async () => {
     const anon = new Client(h.origin);
-    for (const [path, next] of [["/cuenta", "/cuenta"], ["/turno", "/turno"]]) {
+    for (const [path, next] of [["/cuenta", "/cuenta"], ["/combate", "/combate"]]) {
       const res = await anon.request(path);
       assert.ok([302, 303, 307, 308].includes(res.status), `${path} ${res.status}`);
       assert.equal(res.headers.get("location"), `/entrar?next=${encodeURIComponent(next)}`);
       assert.match(res.headers.get("cache-control") || "", /no-store/);
     }
+    // Old name: /turno is a permanent redirect to /combate, query included.
+    const old = await anon.request("/turno?ficha=abc");
+    assert.ok([301, 308].includes(old.status), `/turno ${old.status}`);
+    assert.equal(new URL(old.headers.get("location"), h.origin).pathname + new URL(old.headers.get("location"), h.origin).search, "/combate?ficha=abc");
     assert.equal((await anon.request("/admin")).status, 404);
     assert.equal((await anon.request("/personaje/00000000-0000-4000-8000-000000000000")).status, 307);
   });
@@ -301,17 +305,17 @@ describe("character sheets", () => {
     assert.deepEqual((await bob.request("/api/sheets")).data.sheets, []);
     assert.equal((await admin.request(`/api/sheets/${id}`)).status, 404, "admins don't read other sheets either");
 
-    const turn = await bob.request(`/turno?ficha=${id}`);
+    const turn = await bob.request(`/combate?ficha=${id}`);
     assert.equal(turn.status, 200);
     assert.doesNotMatch(turn.data, /Privada/);
 
     assert.equal((await alice.request(`/api/sheets/${id}`)).data.character.identity.name, "Privada");
   });
 
-  test("/turno and /cuenta render the signed-in user's sheets, never cached", async () => {
+  test("/combate and /cuenta render the signed-in user's sheets, never cached", async () => {
     const alice = await signedIn(ALICE);
     await alice.request("/api/sheets", { method: "POST", body: { character: character("Turnera") } });
-    const turn = await alice.request("/turno");
+    const turn = await alice.request("/combate");
     assert.equal(turn.status, 200);
     assert.match(turn.data, /Turnera/);
     assert.match(turn.headers.get("cache-control"), /private, no-store/);

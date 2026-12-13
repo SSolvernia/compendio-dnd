@@ -12,10 +12,10 @@ how to deploy it and how to recover it.
 | --- | --- | --- |
 | Runtime | Next.js App Router code built by **Vinext** (Vite) and served by one Worker (`grimorio`) | Vinext is the default for Next.js on Workers. `npx vinext check` reported 100% compatibility, so OpenNext was not needed. |
 | Data | **D1** `grimorio`: users, invite codes, character sheets, favorite spells | Per-account storage; there is no JSON export/import. |
-| Auth | **Better Auth** with the `username` plugin; sessions in D1 (`auth_session`), scrypt password hashes | Invite-only accounts. `/turno` needs any signed-in account. |
-| PHB 2024 data | Private repo `SSolvernia/compendio-dnd-phb` read with the `PHB_GITHUB_TOKEN` Worker secret; cached in the isolate for 1 h. Served only to signed-in accounts: `/turno` (props), `GET /api/phb/subclases/<class>` (the sheet's subclass picker) and `GET /api/phb/origenes` (backgrounds and origin feats: `trasfondos.json`, `dotes.json`) | The data never enters Git or a bundle (deploy guard, §4). |
+| Auth | **Better Auth** with the `username` plugin; sessions in D1 (`auth_session`), scrypt password hashes | Invite-only accounts. `/combate` needs any signed-in account. |
+| PHB 2024 data | Private repo `SSolvernia/compendio-dnd-phb` read with the `PHB_GITHUB_TOKEN` Worker secret; cached in the isolate for 1 h. Served only to signed-in accounts: `/combate` (props), `GET /api/phb/subclases/<class>` (the sheet's subclass picker) and `GET /api/phb/origenes` (backgrounds and origin feats: `trasfondos.json`, `dotes.json`) | The data never enters Git or a bundle (deploy guard, §4). |
 | Static assets | Workers Static Assets: `/_next/static/*` is served without invoking the Worker | |
-| Caching | Public compendium pages are cached by Vinext; account pages, `/turno`, `/personaje/<id>` and `/api/*` send `Cache-Control: private, no-store` and the service worker never caches them | |
+| Caching | Public compendium pages are cached by Vinext; account pages, `/combate`, `/personaje/<id>` and `/api/*` send `Cache-Control: private, no-store` and the service worker never caches them | |
 | Domain | `grimorio.solvernia.dev`, a **Worker Custom Domain** | |
 | CI/CD | **Workers Builds** on `main` only | |
 
@@ -111,7 +111,7 @@ Secrets:
 - Secrets are never build-time variables.
 - Rotating `BETTER_AUTH_SECRET` signs everyone out.
 - `PHB_GITHUB_TOKEN` is a fine-grained, read-only token on
-  `SSolvernia/compendio-dnd-phb`. Without it `/turno` shows SRD data only.
+  `SSolvernia/compendio-dnd-phb`. Without it `/combate` shows SRD data only.
 
 ## 4. Deployments
 

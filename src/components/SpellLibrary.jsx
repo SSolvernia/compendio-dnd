@@ -84,7 +84,7 @@ export default function SpellLibrary() {
 
       {/* Cuerpo */}
       <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
-        <div className="lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-1">
+        <div className="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:self-start lg:max-h-[calc(100vh-var(--nav-h)-3rem)] lg:overflow-y-auto lg:pr-1">
           <Filters
             clase={clase}
             setClase={setClase}
