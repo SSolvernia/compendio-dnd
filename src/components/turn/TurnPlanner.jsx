@@ -15,8 +15,10 @@ import { saveSheetRequest } from "@/lib/api-client";
 import { Section, Label, NumberField, StatBox } from "@/components/character/ui";
 import WeaponPicker from "@/components/character/WeaponPicker";
 import SpellDetail from "@/components/SpellDetail";
+import { emptyTurn, turnStarted } from "@/lib/character/turn-tracker";
 import { ActionList, AttackTable, SpellList } from "./TurnParts";
 import { BasicRuleGrid } from "./BasicRules";
+import TurnTracker from "./TurnTracker";
 
 const BTN =
   "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft disabled:cursor-wait disabled:opacity-60 sm:min-h-0";
@@ -36,6 +38,11 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
   const [units, setUnits] = useState("metrico");
   // Level, subclass and weapon editors: folded until asked for.
   const [editing, setEditing] = useState(false);
+  // "opciones": what you can do; "turno": what you've already done this turn.
+  // The turn record lives here, not in the sheet, so switching tabs keeps it and it
+  // never marks the sheet as unsaved.
+  const [view, setView] = useState("opciones");
+  const [turnState, setTurnState] = useState(emptyTurn);
 
   const update = (path, value) => setCharacter((c) => setIn(c, path, value));
   const dirty = character !== saved.character;
@@ -118,7 +125,7 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
                   type="button"
                   onClick={() => setEditing((v) => !v)}
                   aria-expanded={editing}
-                  aria-controls={editing ? "combate-ajustes" : undefined}
+                  aria-controls="combate-ajustes"
                   className={`${BTN} ${editing ? "border-gold/50 text-gold-soft" : ""}`}
                 >
                   {editing ? "Cerrar ajustes" : "Ajustes rápidos"}
@@ -141,8 +148,14 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
         ) : null}
       </header>
 
-      {character && editing ? (
-        <QuickSettings character={character} derived={derived} update={update} extraSubclasses={extraSubclasses} />
+      {character ? (
+        // Stays mounted so it folds away as smoothly as it opens; `inert` keeps the
+        // closed fields out of the tab order.
+        <div data-open={editing ? "" : undefined} inert={!editing} className="fold">
+          <div>
+            <QuickSettings character={character} derived={derived} update={update} extraSubclasses={extraSubclasses} />
+          </div>
+        </div>
       ) : null}
 
       {!character ? (
@@ -162,7 +175,23 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
           </p>
         </Section>
       ) : (
-        <TurnBody derived={derived} turn={turn} onSpell={setSelectedSpell} />
+        <>
+          <ViewTabs view={view} onChange={setView} started={turnStarted(turnState)} />
+          {/* Keyed by tab so the new panel fades in when switching. */}
+          <div
+            key={view}
+            id={`combate-panel-${view}`}
+            role="tabpanel"
+            aria-labelledby={`combate-tab-${view}`}
+            className="step-in"
+          >
+            {view === "turno" ? (
+              <TurnTracker turn={turn} state={turnState} setState={setTurnState} />
+            ) : (
+              <TurnBody derived={derived} turn={turn} onSpell={setSelectedSpell} />
+            )}
+          </div>
+        </>
       )}
 
       {selectedSpell ? (
@@ -173,6 +202,51 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
           setUnidad={setUnits}
         />
       ) : null}
+    </div>
+  );
+}
+
+const VIEWS = [
+  { key: "opciones", label: "Qué puedo hacer" },
+  { key: "turno", label: "Mi turno" },
+];
+
+function ViewTabs({ view, onChange, started }) {
+  return (
+    <div role="tablist" aria-label="Vista de combate" className="relative mt-5 grid grid-cols-2 gap-1 rounded-xl border border-line bg-ink-2 p-1 sm:inline-grid sm:w-96">
+      {/* Highlight that slides under the active tab: one cell wide, one cell plus the gap per step. */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-y-1 left-1 w-[calc(50%-0.375rem)] rounded-lg bg-gold/15 ring-1 ring-gold/50 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          view === VIEWS[1].key ? "translate-x-[calc(100%+0.25rem)]" : ""
+        }`}
+      />
+      {VIEWS.map((v) => {
+        const active = v.key === view;
+        return (
+          <button
+            key={v.key}
+            id={`combate-tab-${v.key}`}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            aria-controls={active ? `combate-panel-${v.key}` : undefined}
+            onClick={() => onChange(v.key)}
+            className={`relative min-h-11 rounded-lg px-3 font-display text-sm font-semibold tracking-wide transition sm:min-h-9 ${
+              active ? "text-gold-soft" : "text-parch-dim hover:text-parch"
+            }`}
+          >
+            {v.label}
+            {/* A turn in progress, seen from the other tab */}
+            {v.key === "turno" && started && !active ? (
+              <>
+                <span className="sr-only"> (en curso)</span>
+                <span aria-hidden="true" className="absolute top-1.5 right-2 h-2 w-2 rounded-full bg-gold" />
+              </>
+            ) : null}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -191,7 +265,7 @@ function QuickSettings({ character, derived, update, extraSubclasses }) {
   const knownSubclass = subclassOptions.some((o) => o.value === id.subclassSlug);
 
   return (
-    <Section id="combate-ajustes" title="Ajustes rápidos" className="surgir mt-4">
+    <Section id="combate-ajustes" title="Ajustes rápidos" className="mt-4">
       <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)]">
         <NumberField
           label="Nivel"

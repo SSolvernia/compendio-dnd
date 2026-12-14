@@ -4,9 +4,12 @@ import { useMemo, useState } from "react";
 import spells from "@/data/spells.json";
 import { normaliza, nivelLabel } from "@/lib/dnd";
 import { createPortal } from "react-dom";
+import { useClosing } from "@/lib/ui/useClosing";
 
 export default function SpellPicker({ character, derived, srd, setCharacter, onClose, onViewDetail }) {
   const [search, setSearch] = useState("");
+  const { closing, requestClose, onAnimationEnd } = useClosing(onClose);
+  const closingAttr = closing ? "" : undefined;
   const className = srd.classes?.[character.identity.classSlug]?.nombre || null;
   const maxLevel = derived.caster?.maxSpellLevel ?? 9;
   const known = new Set(character.spells.known);
@@ -42,13 +45,19 @@ export default function SpellPicker({ character, derived, srd, setCharacter, onC
       aria-modal="true"
       aria-label="Añadir conjuros"
       tabIndex={-1}
-      onKeyDown={(e) => e.key === "Escape" && onClose()}
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6 print:hidden"
+      onKeyDown={(e) => e.key === "Escape" && requestClose()}
+      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6 print:hidden"
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="surgir flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
+        aria-hidden="true"
+        onClick={requestClose}
+        data-closing={closingAttr}
+        className="overlay-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm"
+      />
+      <div
+        data-closing={closingAttr}
+        onAnimationEnd={onAnimationEnd}
+        className="overlay-panel relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
       >
         <div className="flex items-center gap-3 border-b border-line p-4">
           <div className="min-w-0 flex-1">
@@ -59,7 +68,7 @@ export default function SpellPicker({ character, derived, srd, setCharacter, onC
           </div>
           <button
             autoFocus
-            onClick={onClose}
+            onClick={requestClose}
             aria-label="Cerrar"
             className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
           >

@@ -4,15 +4,18 @@ import { useState } from "react";
 import Link from "next/link";
 
 export default function ClassGuide({ data }) {
-  const [abierto, setAbierto] = useState(null);
+  // `instant`: a jump from the table opens its rasgo without animating, so the smooth
+  // scroll is not thrown off by a rasgo above it still folding away.
+  const [open, setOpen] = useState({ slug: null, instant: false });
+  const abierto = open.slug;
   const color = data.color || "#d8b15a";
 
   const rasgoPorSlug = Object.fromEntries(data.rasgos.map((r) => [r.slug, r]));
 
-  const toggle = (slug) => setAbierto((a) => (a === slug ? null : slug));
+  const toggle = (slug) => setOpen((o) => ({ slug: o.slug === slug ? null : slug, instant: false }));
 
   const abrirYDesplazar = (slug) => {
-    setAbierto(slug);
+    setOpen({ slug, instant: true });
     requestAnimationFrame(() => {
       const el = document.getElementById(`rasgo-${slug}`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -350,32 +353,39 @@ export default function ClassGuide({ data }) {
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </button>
-                {activo ? (
-                  <div className="border-t border-line/70 px-4 py-3.5">
-                    <p className="leading-relaxed text-parch-dim">{r.descripcion}</p>
-                    {r.escalado ? (
-                      <div className="mt-3">
-                        <div className="font-display text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-gold-dim">
-                          {r.escalado.etiqueta}
-                        </div>
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {r.escalado.valores.map((v) => (
-                            <span
-                              key={v.nivel}
-                              className="inline-flex items-center gap-1.5 rounded-lg border bg-ink-2 px-2 py-1 text-xs"
-                              style={{ borderColor: `${color}40` }}
-                            >
-                              <span className="text-parch-dim">Nv {v.nivel}</span>
-                              <span className="font-semibold" style={{ color }}>
-                                {v.valor}
+                <div
+                  data-open={activo ? "" : undefined}
+                  data-instant={open.instant ? "" : undefined}
+                  inert={!activo}
+                  className="fold"
+                >
+                  <div>
+                    <div className="border-t border-line/70 px-4 py-3.5">
+                      <p className="leading-relaxed text-parch-dim">{r.descripcion}</p>
+                      {r.escalado ? (
+                        <div className="mt-3">
+                          <div className="font-display text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-gold-dim">
+                            {r.escalado.etiqueta}
+                          </div>
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            {r.escalado.valores.map((v) => (
+                              <span
+                                key={v.nivel}
+                                className="inline-flex items-center gap-1.5 rounded-lg border bg-ink-2 px-2 py-1 text-xs"
+                                style={{ borderColor: `${color}40` }}
+                              >
+                                <span className="text-parch-dim">Nv {v.nivel}</span>
+                                <span className="font-semibold" style={{ color }}>
+                                  {v.valor}
+                                </span>
                               </span>
-                            </span>
-                          ))}
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    ) : null}
+                      ) : null}
+                    </div>
                   </div>
-                ) : null}
+                </div>
               </div>
             );
           })}

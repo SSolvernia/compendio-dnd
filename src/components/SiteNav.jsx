@@ -6,7 +6,9 @@
 // (the page itself still checks the session on the server).
 //
 // No useEffect: a menu stores the pathname it was opened on, so navigating closes
-// it by derivation, and Escape / outside taps close it from event handlers.
+// it by derivation, and Escape / outside taps close it from event handlers. Both
+// menus stay mounted and `data-open` drives their CSS transitions (globals.css),
+// so they animate on the way out as well as in.
 
 import { useRef, useState } from "react";
 import Link from "next/link";
@@ -59,8 +61,6 @@ const ICONS = {
   ),
   logout: <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />,
   login: <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />,
-  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-  close: <path d="M6 6l12 12M18 6 6 18" />,
   chevron: <path d="m6 9 6 6 6-6" />,
 };
 
@@ -130,14 +130,16 @@ export default function SiteNav() {
 
   return (
     <>
-      {openKind ? (
-        // Outside tap closes the menu. Outside the header: its backdrop-filter would
-        // otherwise turn it into the containing block of this fixed layer.
-        <div
-          aria-hidden="true"
-          onClick={close}
-          className={`fixed inset-0 z-[35] print:hidden ${openKind === "mobile" ? "bg-black/60 md:hidden" : ""}`}
-        />
+      {/* Outside taps close a menu. Outside the header: its backdrop-filter would
+          otherwise turn it into the containing block of these fixed layers. */}
+      <div
+        aria-hidden="true"
+        onClick={close}
+        data-open={openKind === "mobile" ? "" : undefined}
+        className="scrim fixed inset-0 z-[35] bg-black/60 md:hidden print:hidden"
+      />
+      {openKind === "account" ? (
+        <div aria-hidden="true" onClick={close} className="fixed inset-0 z-[35] print:hidden" />
       ) : null}
 
       <header
@@ -208,20 +210,20 @@ export default function SiteNav() {
                       className={`h-3.5 w-3.5 transition ${openKind === "account" ? "rotate-180" : ""}`}
                     />
                   </button>
-                  {openKind === "account" ? (
-                    <div
-                      id="menu-cuenta"
-                      className="surgir absolute top-full right-0 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-panel shadow-2xl shadow-black/60"
-                    >
-                      <AccountEntries
-                        user={user}
-                        pathname={pathname}
-                        onNavigate={close}
-                        onSignOut={onSignOut}
-                        signingOut={signingOut}
-                      />
-                    </div>
-                  ) : null}
+                  <div
+                    id="menu-cuenta"
+                    data-open={openKind === "account" ? "" : undefined}
+                    inert={openKind !== "account"}
+                    className="menu-pop absolute top-full right-0 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-panel shadow-2xl shadow-black/60"
+                  >
+                    <AccountEntries
+                      user={user}
+                      pathname={pathname}
+                      onNavigate={close}
+                      onSignOut={onSignOut}
+                      signingOut={signingOut}
+                    />
+                  </div>
                 </>
               ) : (
                 <Link
@@ -252,79 +254,91 @@ export default function SiteNav() {
                   : "border-line text-parch-dim hover:text-parch"
               }`}
             >
-              <Icon name={openKind === "mobile" ? "close" : "menu"} className="h-5 w-5" />
+              <MenuGlyph open={openKind === "mobile"} />
             </button>
           </div>
         </nav>
 
-        {openKind === "mobile" ? (
-          <div
-            id="menu-movil"
-            className="surgir absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto border-b border-line bg-ink shadow-2xl shadow-black/70 md:hidden"
-          >
-            <ul className="space-y-1 px-3 pt-3 pb-2">
-              {tools.map((t) => {
-                const active = isActive(pathname, t.href);
-                return (
-                  <li key={t.href}>
-                    <Link
-                      href={t.href}
-                      onClick={close}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex min-h-14 items-center gap-3 rounded-xl border px-3 py-2 transition ${
-                        active
-                          ? "border-gold/40 bg-gold/10"
-                          : "border-transparent hover:border-line hover:bg-panel"
+        <div
+          id="menu-movil"
+          data-open={openKind === "mobile" ? "" : undefined}
+          inert={openKind !== "mobile"}
+          className="menu-drawer absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto border-b border-line bg-ink shadow-2xl shadow-black/70 md:hidden"
+        >
+          <ul className="space-y-1 px-3 pt-3 pb-2">
+            {tools.map((t) => {
+              const active = isActive(pathname, t.href);
+              return (
+                <li key={t.href}>
+                  <Link
+                    href={t.href}
+                    onClick={close}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-14 items-center gap-3 rounded-xl border px-3 py-2 transition ${
+                      active
+                        ? "border-gold/40 bg-gold/10"
+                        : "border-transparent hover:border-line hover:bg-panel"
+                    }`}
+                  >
+                    <span
+                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border ${
+                        active ? "border-gold/50 text-gold" : "border-line text-gold-dim"
                       }`}
                     >
+                      <Icon name={t.icon} className="h-[1.1rem] w-[1.1rem]" />
+                    </span>
+                    <span className="min-w-0">
                       <span
-                        className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border ${
-                          active ? "border-gold/50 text-gold" : "border-line text-gold-dim"
+                        className={`block font-display text-base tracking-wide ${
+                          active ? "text-gold-soft" : "text-parch"
                         }`}
                       >
-                        <Icon name={t.icon} className="h-[1.1rem] w-[1.1rem]" />
+                        {t.label}
                       </span>
-                      <span className="min-w-0">
-                        <span
-                          className={`block font-display text-base tracking-wide ${
-                            active ? "text-gold-soft" : "text-parch"
-                          }`}
-                        >
-                          {t.label}
-                        </span>
-                        <span className="block truncate text-sm text-parch-dim">{t.hint}</span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+                      <span className="block truncate text-sm text-parch-dim">{t.hint}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-            <div className="mx-3 mb-3 border-t border-line/80 pt-2">
-              {account.status === "loading" ? null : authed ? (
-                <AccountEntries
-                  user={user}
-                  pathname={pathname}
-                  onNavigate={close}
-                  onSignOut={onSignOut}
-                  signingOut={signingOut}
-                  large
-                />
-              ) : (
-                <Link
-                  href="/entrar"
-                  onClick={close}
-                  className="mt-1 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-gold/50 bg-gold/15 px-4 font-semibold text-gold-soft"
-                >
-                  <Icon name="login" />
-                  Entrar a tu cuenta
-                </Link>
-              )}
-            </div>
+          <div className="mx-3 mb-3 border-t border-line/80 pt-2">
+            {account.status === "loading" ? null : authed ? (
+              <AccountEntries
+                user={user}
+                pathname={pathname}
+                onNavigate={close}
+                onSignOut={onSignOut}
+                signingOut={signingOut}
+                large
+              />
+            ) : (
+              <Link
+                href="/entrar"
+                onClick={close}
+                className="mt-1 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-gold/50 bg-gold/15 px-4 font-semibold text-gold-soft"
+              >
+                <Icon name="login" />
+                Entrar a tu cuenta
+              </Link>
+            )}
           </div>
-        ) : null}
+        </div>
       </header>
     </>
+  );
+}
+
+// Hamburger whose three bars fold into a cross while the phone menu is open.
+function MenuGlyph({ open }) {
+  const bar = "absolute left-0 h-0.5 w-5 rounded-full bg-current transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+  return (
+    <span aria-hidden="true" className="relative block h-4 w-5">
+      <span className={`${bar} top-0 ${open ? "translate-y-[7px] rotate-45" : ""}`} />
+      <span className={`${bar} top-[7px] ${open ? "scale-x-0 opacity-0" : ""}`} />
+      <span className={`${bar} top-[14px] ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
+    </span>
   );
 }
 

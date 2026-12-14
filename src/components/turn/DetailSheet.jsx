@@ -2,11 +2,15 @@
 
 import RuleIcon from "./RuleIcon";
 import { createPortal } from "react-dom";
+import { useClosing } from "@/lib/ui/useClosing";
 
 // Explanation of one thing you can do on your turn: a bottom sheet on phones, a
 // centred dialog from `sm` up. Shared by the basic rules and the class/species entries.
 // previous / next: { key, label, name, icon } of the neighbours in the same list, or null.
 export default function DetailSheet({ title, eyebrow, icon, previous, next, onGo, onClose, resetKey, children }) {
+  const { closing, requestClose, onAnimationEnd } = useClosing(onClose);
+  const closingAttr = closing ? "" : undefined;
+
   // Portal to <body>: page wrappers are stacking contexts (relative z-10) that would
   // otherwise keep the dialog under the sticky site header.
   return createPortal(
@@ -16,14 +20,20 @@ export default function DetailSheet({ title, eyebrow, icon, previous, next, onGo
       aria-label={title}
       tabIndex={-1}
       onKeyDown={(e) => {
-        if (e.key === "Escape") onClose();
+        if (e.key === "Escape") requestClose();
       }}
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6"
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="surgir flex max-h-[85dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
+        aria-hidden="true"
+        onClick={requestClose}
+        data-closing={closingAttr}
+        className="overlay-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm"
+      />
+      <div
+        data-closing={closingAttr}
+        onAnimationEnd={onAnimationEnd}
+        className="overlay-panel relative flex max-h-[85dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
       >
         <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line sm:hidden" aria-hidden="true" />
 
@@ -40,7 +50,7 @@ export default function DetailSheet({ title, eyebrow, icon, previous, next, onGo
           <button
             type="button"
             autoFocus
-            onClick={onClose}
+            onClick={requestClose}
             aria-label="Cerrar"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line text-parch-dim outline-none transition hover:border-gold/50 hover:text-gold-soft focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/40"
           >
@@ -50,8 +60,8 @@ export default function DetailSheet({ title, eyebrow, icon, previous, next, onGo
           </button>
         </div>
 
-        {/* Keyed so the scroll position resets when stepping to a neighbour. */}
-        <div key={resetKey} className="overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
+        {/* Keyed so the scroll position resets, and the text fades in, when stepping. */}
+        <div key={resetKey} className="step-in overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
           {children}
         </div>
 

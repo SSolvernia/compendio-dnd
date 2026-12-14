@@ -13,6 +13,7 @@ import {
 import SpellAreaDiagram from "@/components/SpellAreaDiagram";
 import FavoriteButton from "@/components/FavoriteButton";
 import { createPortal } from "react-dom";
+import { useClosing } from "@/lib/ui/useClosing";
 
 function Dato({ etiqueta, children }) {
   return (
@@ -46,6 +47,8 @@ function Termino({ texto, ayuda, setAyuda, children }) {
 
 export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
   const [ayuda, setAyuda] = useState(null);
+  const { closing, requestClose, onAnimationEnd } = useClosing(onClose);
+  const closingAttr = closing ? "" : undefined;
   if (!spell) return null;
   const color = ESCUELA_COLOR[spell.escuela] || "#d8b15a";
 
@@ -58,14 +61,20 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
       aria-label={spell.nombre}
       tabIndex={-1}
       onKeyDown={(e) => {
-        if (e.key === "Escape") onClose();
+        if (e.key === "Escape") requestClose();
       }}
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="surgir relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
+        aria-hidden="true"
+        onClick={requestClose}
+        data-closing={closingAttr}
+        className="overlay-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm"
+      />
+      <div
+        data-closing={closingAttr}
+        onAnimationEnd={onAnimationEnd}
+        className="overlay-panel relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
         style={{ boxShadow: `0 0 0 1px ${color}22, 0 24px 70px rgba(0,0,0,0.7)` }}
       >
         {/* franja de color de escuela */}
@@ -91,7 +100,7 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
           <FavoriteButton spellId={spell.id} />
           <button
             autoFocus
-            onClick={onClose}
+            onClick={requestClose}
             aria-label="Cerrar"
             className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
           >

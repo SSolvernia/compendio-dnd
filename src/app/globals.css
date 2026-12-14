@@ -129,9 +129,201 @@
   animation: surgir 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ---- Opening and closing ----------------------------------------------------
+   Dialogs (bottom sheet on phones, centred from `sm`): backdrop and panel animate
+   apart. Closing is two-step (see useClosing): `data-closing` plays the exit and the
+   panel's animationend unmounts it. Under reduced motion useClosing skips the exit. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.overlay-backdrop {
+  animation: fade-in 0.28s ease-out both;
+}
+.overlay-backdrop[data-closing] {
+  animation: fade-out 0.22s ease-in both;
+}
+.overlay-panel {
+  animation: sheet-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.overlay-panel[data-closing] {
+  animation: sheet-out 0.24s cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+@media (min-width: 40rem) {
+  .overlay-panel {
+    animation-name: dialog-in;
+    animation-duration: 0.3s;
+  }
+  .overlay-panel[data-closing] {
+    animation-name: dialog-out;
+    animation-duration: 0.18s;
+  }
+}
+/* A mark that has just been set (a ✓ in the turn tracker). */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+.pop-in {
+  animation: pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Content that replaces itself in place (stepping between entries of a sheet). */
+.step-in {
+  animation: step-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) backwards; /* no fill afterwards: a held transform would trap sticky and fixed children */
+}
+
+/* Height fold that stays mounted: 0fr <-> 1fr animates to the content's own height.
+   The only child clips; keep margins, borders and padding inside it. Pair with
+   `inert` on the closed fold so its controls leave the tab order. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+.fold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.fold[data-instant] {
+  transition: none;
+}
+
+/* Dropdown under its toggle; it stays mounted, `data-open` shows it. */
+.menu-pop {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity 0.16s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.2s;
+}
+.menu-pop[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* Phone menu panel: unrolls downwards from the header. */
+.menu-drawer {
+  visibility: hidden;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    visibility 0s linear 0.3s;
+}
+.menu-drawer[data-open] {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0 0 -2rem 0); /* room for the drop shadow */
+  transition-delay: 0s;
+}
+
+/* Scrim behind the phone menu. */
+.scrim {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.scrim[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Native <details>: animated where the browser can size to `auto`, the usual snap
+   elsewhere (never hidden content). */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.22s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .surgir {
+  .surgir,
+  .step-in,
+  .pop-in {
     animation: none;
+  }
+  .overlay-backdrop,
+  .overlay-panel {
+    animation: fade-in 0.15s ease-out both;
+  }
+  .fold,
+  .menu-pop,
+  .menu-drawer,
+  .scrim,
+  details::details-content {
+    transition: none;
+  }
+  .menu-pop,
+  .menu-drawer {
+    transform: none;
   }
 }
 
@@ -145,7 +337,11 @@
   body::before {
     display: none; /* quita la veladura de grano */
   }
-  .surgir {
+  .surgir,
+  .step-in,
+  .pop-in,
+  .overlay-backdrop,
+  .overlay-panel {
     animation: none;
   }
   .filete {
