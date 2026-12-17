@@ -3,7 +3,10 @@
 import { setIn } from "@/lib/character/schema";
 import { ABILITIES, SUBCLASS_LEVEL } from "@/lib/character/constants";
 import { useSubclassOptions } from "@/lib/character/phb-extras";
-import { Section, Label, TextField, NumberField, SelectField } from "./ui";
+import { Section, Label, TextField, SelectField } from "./ui";
+
+// D&D tops out at level 20: a select avoids the mobile number input that can't be cleared below 1.
+const LEVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }));
 
 const ALIGNMENTS = [
   "Legal bueno", "Neutral bueno", "Caótico bueno",
@@ -90,12 +93,12 @@ export default function Identity({ character, derived, srd, update, setCharacter
             </div>
           </div>
         )}
-        <NumberField
+        <SelectField
           label="Nivel"
-          value={id.level}
-          min={1}
-          max={20}
-          onChange={(v) => update(["identity", "level"], v || 1)}
+          value={String(id.level || 1)}
+          onChange={(v) => update(["identity", "level"], Number(v) || 1)}
+          options={LEVEL_OPTIONS}
+          placeholder={null}
         />
         <SelectField
           label="Especie"

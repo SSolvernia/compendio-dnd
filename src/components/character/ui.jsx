@@ -75,7 +75,7 @@ export function SelectField({ label, value, onChange, options, placeholder = "â€
         onChange={(e) => onChange(e.target.value)}
         className={`${INPUT} appearance-none`}
       >
-        <option value="">{placeholder}</option>
+        {placeholder === null ? null : <option value="">{placeholder}</option>}
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
