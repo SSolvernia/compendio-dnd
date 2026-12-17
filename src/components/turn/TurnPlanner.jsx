@@ -12,13 +12,14 @@ import { SUBCLASS_LEVEL } from "@/lib/character/constants";
 import { setIn } from "@/lib/character/schema";
 import { withSign } from "@/lib/character/calculations";
 import { saveSheetRequest } from "@/lib/api-client";
-import { Section, Label, NumberField, StatBox } from "@/components/character/ui";
+import { Section, Label, LevelField, StatBox } from "@/components/character/ui";
 import WeaponPicker from "@/components/character/WeaponPicker";
 import SpellDetail from "@/components/SpellDetail";
 import { emptyTurn, turnStarted } from "@/lib/character/turn-tracker";
 import { ActionList, AttackTable, SpellList } from "./TurnParts";
 import { BasicRuleGrid } from "./BasicRules";
 import TurnTracker from "./TurnTracker";
+import SpellSlots from "./SpellSlots";
 
 const BTN =
   "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft disabled:cursor-wait disabled:opacity-60 sm:min-h-0";
@@ -176,6 +177,8 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
         </Section>
       ) : (
         <>
+          {/* Above the tabs: a resource for the whole fight, seen from either view. */}
+          <SpellSlots caster={derived.caster} spells={character.spells} update={update} />
           <ViewTabs view={view} onChange={setView} started={turnStarted(turnState)} />
           {/* Keyed by tab so the new panel fades in when switching. */}
           <div
@@ -267,13 +270,7 @@ function QuickSettings({ character, derived, update, extraSubclasses }) {
   return (
     <Section id="combate-ajustes" title="Ajustes rápidos" className="mt-4">
       <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)]">
-        <NumberField
-          label="Nivel"
-          value={id.level}
-          min={1}
-          max={20}
-          onChange={(v) => update(["identity", "level"], v || 1)}
-        />
+        <LevelField value={id.level} onChange={(v) => update(["identity", "level"], v)} />
         <label className="block">
           <Label className="mb-1 block">Subclase</Label>
           {charClass && derived.level >= SUBCLASS_LEVEL ? (

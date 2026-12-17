@@ -86,6 +86,22 @@ export function SelectField({ label, value, onChange, options, placeholder = "â€
   );
 }
 
+// D&D tops out at level 20. A select instead of a number input: on phones the number
+// field couldn't be cleared below 1 to type a new level.
+const LEVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }));
+
+export function LevelField({ value, onChange, label = "Nivel" }) {
+  return (
+    <SelectField
+      label={label}
+      value={String(value || 1)}
+      onChange={(v) => onChange(Number(v) || 1)}
+      options={LEVEL_OPTIONS}
+      placeholder={null}
+    />
+  );
+}
+
 // Large stat box (AC, initiative, â€¦). `help` adds an explanatory popover.
 // `size="lg"` renders a taller box with a bigger number (used for AC on the
 // combat band, mirroring the prominent boxes of the official sheet).
