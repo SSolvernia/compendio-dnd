@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { nivelCorto } from "@/lib/dnd";
 import DetailSheet, { SheetLead, SheetPoints } from "./DetailSheet";
 
 function Badge({ children, tone = "gold" }) {
@@ -246,24 +245,59 @@ function AttackGrid({ attacks }) {
   );
 }
 
+// Consecutive runs of the same level, in the order given (the engine sorts by level).
+export function groupByLevel(list, levelOf) {
+  const groups = [];
+  for (const item of list) {
+    const level = levelOf(item) ?? 0;
+    const last = groups[groups.length - 1];
+    if (last && last.level === level) last.items.push(item);
+    else groups.push({ level, items: [item] });
+  }
+  return groups;
+}
+
+export const levelHeading = (level) => (level === 0 ? "Trucos" : `Nivel ${level}`);
+
+// Small heading over each level group: "Trucos · a voluntad", "Nivel 2 · gasta un espacio".
+export function LevelHeading({ level, count }) {
+  return (
+    <p className="mb-1 flex items-baseline gap-1.5 text-[0.7rem] text-parch-dim">
+      <span className="font-display font-semibold uppercase tracking-[0.14em] text-gold-dim">{levelHeading(level)}</span>
+      <span aria-hidden="true">·</span>
+      <span>{level === 0 ? "a voluntad" : `gasta un espacio de nivel ${level}+`}</span>
+      {count != null ? <span className="ml-auto text-parch-dim/70">{count}</span> : null}
+    </p>
+  );
+}
+
 export function SpellList({ spells, onSpell }) {
   return (
-    <ul className="mt-1.5 flex flex-wrap gap-1.5">
-      {spells.map((s) => (
-        <li key={s.id}>
-          <button
-            onClick={() => onSpell(s)}
-            className="rounded-lg border border-line bg-ink-2 px-3 py-2 text-left text-sm text-parch transition hover:border-gold/50 hover:text-gold-soft sm:px-2.5 sm:py-1"
-          >
-            {s.nombre}
-            <span className="ml-1.5 text-xs text-parch-dim">
-              {nivelCorto(s.nivel)}
-              {s.concentracion ? " · C" : ""}
-              {s.ritual ? " · R" : ""}
-            </span>
-          </button>
-        </li>
+    <div className="mt-1.5 space-y-2.5">
+      {groupByLevel(spells, (s) => s.nivel).map((group) => (
+        <div key={group.level}>
+          <LevelHeading level={group.level} />
+          <ul className="flex flex-wrap gap-1.5">
+            {group.items.map((s) => (
+              <li key={s.id}>
+                <button
+                  onClick={() => onSpell(s)}
+                  className={`rounded-lg border bg-ink-2 px-3 py-2 text-left text-sm text-parch transition hover:border-gold/50 hover:text-gold-soft sm:px-2.5 sm:py-1 ${
+                    group.level === 0 ? "border-line" : "border-gold/25"
+                  }`}
+                >
+                  {s.nombre}
+                  {s.concentracion || s.ritual ? (
+                    <span className="ml-1.5 text-xs text-parch-dim">
+                      {[s.concentracion ? "C" : null, s.ritual ? "R" : null].filter(Boolean).join(" · ")}
+                    </span>
+                  ) : null}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }

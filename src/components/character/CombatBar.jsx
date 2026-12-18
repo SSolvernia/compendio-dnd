@@ -3,7 +3,7 @@
 import { Section, Label, StatBox } from "./ui";
 
 // Header combat band, mirroring the top of the official 2024 sheet: AC | HP | hit dice.
-export default function CombatBar({ character, derived, update, className = "" }) {
+export default function CombatBar({ character, derived, update, className = "", id }) {
   const hp = character.hp;
   // Resolved at render (no effects). If the max drops (level/CON), current clamps.
   const current = Math.min(hp.current ?? derived.maxHP, derived.maxHP);
@@ -16,8 +16,8 @@ export default function CombatBar({ character, derived, update, className = "" }
     : `Sin armadura: 10 + tu modificador de Destreza${character.equipment.equippedShield ? " + 2 de escudo" : ""} (las clases con defensa sin armadura usan su propia fórmula si es mayor). Un ataque te impacta si iguala o supera este número.`;
 
   return (
-    <Section title="Combate" className={className}>
-      <div className="grid gap-2 sm:grid-cols-2">
+    <Section id={id} title="Combate" className={`scroll-mt-16 ${className}`}>
+      <div className="grid grid-cols-2 gap-2">
         <StatBox label="Clase de armadura" value={derived.ac} help={acHelp} size="lg" />
         <StatBox
           label="Dados de golpe"
@@ -40,7 +40,7 @@ export default function CombatBar({ character, derived, update, className = "" }
               <button
                 key={mode}
                 onClick={() => update(["hp", "mode"], mode)}
-                className={`px-2 py-0.5 transition ${
+                className={`min-h-8 px-2.5 py-0.5 transition ${
                   hp.mode === mode ? "bg-gold/20 text-gold-soft" : "text-parch-dim hover:text-parch"
                 }`}
               >
@@ -53,18 +53,18 @@ export default function CombatBar({ character, derived, update, className = "" }
         <div className="mt-2 flex items-center justify-center gap-4">
           <button
             onClick={() => adjustCurrent(-1)}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-lg text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
+            className="grid h-12 w-12 place-items-center rounded-lg border border-line text-lg text-parch-dim transition hover:border-gold/50 hover:text-gold-soft sm:h-10 sm:w-10"
             aria-label="Restar 1 PG"
           >
             −
           </button>
           <div className="text-center">
-            <span className="font-display text-6xl font-bold text-parch">{current}</span>
-            <span className="text-3xl text-parch-dim"> / {derived.maxHP}</span>
+            <span className="font-display text-5xl font-bold text-parch sm:text-6xl">{current}</span>
+            <span className="text-2xl text-parch-dim sm:text-3xl"> / {derived.maxHP}</span>
           </div>
           <button
             onClick={() => adjustCurrent(1)}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-lg text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
+            className="grid h-12 w-12 place-items-center rounded-lg border border-line text-lg text-parch-dim transition hover:border-gold/50 hover:text-gold-soft sm:h-10 sm:w-10"
             aria-label="Sumar 1 PG"
           >
             +
@@ -83,7 +83,7 @@ export default function CombatBar({ character, derived, update, className = "" }
                   update(["hp", "maxOverride"], e.target.value === "" ? null : Number(e.target.value))
                 }
                 placeholder={`${derived.maxHP}`}
-                className="w-full rounded-lg border border-line bg-panel px-2 py-1 text-center text-sm text-parch outline-none focus:border-gold/60"
+                className="w-full rounded-lg border border-line bg-panel px-2 py-1 text-center text-base text-parch sm:text-sm outline-none focus:border-gold/60"
               />
             </label>
           ) : (
@@ -101,7 +101,7 @@ export default function CombatBar({ character, derived, update, className = "" }
               min={0}
               value={hp.temp ?? 0}
               onChange={(e) => update(["hp", "temp"], Math.max(0, Number(e.target.value) || 0))}
-              className="w-full rounded-lg border border-line bg-panel px-2 py-1 text-center text-sm text-parch outline-none focus:border-gold/60"
+              className="w-full rounded-lg border border-line bg-panel px-2 py-1 text-center text-base text-parch sm:text-sm outline-none focus:border-gold/60"
             />
           </label>
         </div>

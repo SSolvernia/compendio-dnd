@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import spells from "@/data/spells.json";
 import { withSign } from "@/lib/character/calculations";
 import { SALVACION_LABEL, nivelLabel } from "@/lib/dnd";
-import { Section, Label, StatBox } from "./ui";
+import { Section, Label, HelpTip } from "./ui";
 import SpellPicker from "./SpellPicker";
 import SpellDetail from "@/components/SpellDetail";
 
 const byId = new Map(spells.map((s) => [s.id, s]));
 
-export default function Spells({ character, derived, srd, setCharacter, update }) {
+export default function Spells({ character, derived, srd, setCharacter, update, id }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [selected, setSelected] = useState(null); // spell open in the detail modal
   const [units, setUnits] = useState("metrico");
@@ -41,7 +41,7 @@ export default function Spells({ character, derived, srd, setCharacter, update }
 
   if (!caster) {
     return (
-      <Section title="Conjuros">
+      <Section id={id} title="Conjuros" className="scroll-mt-16">
         <p className="text-sm text-parch-dim">
           Esta clase no lanza conjuros de forma innata. (Algunas subclases sí pueden hacerlo.)
         </p>
@@ -82,7 +82,9 @@ export default function Spells({ character, derived, srd, setCharacter, update }
 
   return (
     <Section
+      id={id}
       title="Conjuros"
+      className="scroll-mt-16"
       action={
         <button
           onClick={() => setPickerOpen(true)}
@@ -92,24 +94,8 @@ export default function Spells({ character, derived, srd, setCharacter, update }
         </button>
       }
     >
-      {/* Estadísticas de lanzamiento */}
-      <div className="grid grid-cols-3 gap-2">
-        <StatBox
-          label="Característica"
-          value={SALVACION_LABEL[caster.ability].slice(0, 3)}
-          help={`Tu aptitud mágica es ${SALVACION_LABEL[caster.ability]}: su modificador alimenta la CD y el ataque de tus conjuros.`}
-        />
-        <StatBox
-          label="CD de salvación"
-          value={caster.dc}
-          help={`Dificultad que deben superar las salvaciones contra tus conjuros: 8 + competencia (${withSign(derived.prof)}) + modificador de ${SALVACION_LABEL[caster.ability]} (${withSign(derived.mods[caster.ability])}).`}
-        />
-        <StatBox
-          label="Ataque"
-          value={withSign(caster.attack)}
-          help={`Bono de tus tiradas de ataque con conjuros: competencia (${withSign(derived.prof)}) + modificador de ${SALVACION_LABEL[caster.ability]} (${withSign(derived.mods[caster.ability])}).`}
-        />
-      </div>
+      {/* Estadísticas de lanzamiento: one divided strip, fits a phone */}
+      <CasterStats caster={caster} derived={derived} />
 
       {/* Contadores de la tabla de clase */}
       {caster.knownCantrips != null || caster.maxPrepared != null ? (
@@ -162,9 +148,9 @@ export default function Spells({ character, derived, srd, setCharacter, update }
               return (
                 <div
                   key={level}
-                  className="flex items-center gap-2 rounded-lg border border-line bg-ink-2 px-2.5 py-1.5 text-sm"
+                  className="flex items-center gap-1.5 rounded-lg border border-line bg-ink-2 px-2.5 py-1.5 text-sm"
                 >
-                  <span className="text-parch-dim">Nv {level}</span>
+                  <span className="whitespace-nowrap text-parch-dim">Nv {level}</span>
                   <UsageCounter
                     className="ml-auto"
                     used={character.spells.usedSlots[level] || 0}
@@ -191,7 +177,13 @@ export default function Spells({ character, derived, srd, setCharacter, update }
           <div className="mt-1.5 space-y-2">
             {byLevel.map(([level, list]) => (
               <div key={level}>
-                <p className="mb-1 text-xs text-parch-dim">{nivelLabel(level)}</p>
+                <p className="mb-1 flex items-baseline gap-1.5 text-[0.7rem] text-parch-dim">
+                  <span className="font-display font-semibold uppercase tracking-[0.14em] text-gold-dim">
+                    {level === 0 ? "Trucos" : nivelLabel(level)}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{level === 0 ? "a voluntad" : `${list.filter((x) => prepared.has(x.id)).length} de ${list.length} preparados`}</span>
+                </p>
                 <ul className="space-y-1">
                   {list.map((s) => (
                     <li
@@ -202,7 +194,9 @@ export default function Spells({ character, derived, srd, setCharacter, update }
                         <button
                           onClick={() => togglePrepared(s.id)}
                           title={prepared.has(s.id) ? "Preparado" : "No preparado"}
-                          className={`text-base transition ${
+                          aria-pressed={prepared.has(s.id)}
+                          aria-label={`${s.nombre}: ${prepared.has(s.id) ? "preparado" : "no preparado"}`}
+                          className={`-my-1.5 -ml-1 grid h-9 w-9 shrink-0 place-items-center text-base transition sm:m-0 sm:h-auto sm:w-auto ${
                             prepared.has(s.id) ? "text-gold-soft" : "text-parch-dim/50 hover:text-gold-dim"
                           }`}
                         >
@@ -223,8 +217,8 @@ export default function Spells({ character, derived, srd, setCharacter, update }
                       <span className="shrink-0 text-xs text-parch-dim">{s.escuela}</span>
                       <button
                         onClick={() => removeSpell(s.id)}
-                        aria-label="Quitar"
-                        className="shrink-0 text-parch-dim/60 transition hover:text-red-400"
+                        aria-label={`Quitar ${s.nombre}`}
+                        className="-my-1.5 -mr-1.5 grid h-9 w-9 shrink-0 place-items-center text-parch-dim/60 transition hover:text-red-400 sm:m-0 sm:h-auto sm:w-auto"
                       >
                         ✕
                       </button>
@@ -321,5 +315,48 @@ function UsageCounter({ used: rawUsed, max, onChange, className = "" }) {
         +
       </button>
     </span>
+  );
+}
+
+// Casting ability, save DC and spell attack in three narrow cells. Kept local instead
+// of StatBox: the long labels ("CD de salvación") overflow three boxes on a phone.
+function CasterStats({ caster, derived }) {
+  const abilityName = SALVACION_LABEL[caster.ability];
+  const mod = withSign(derived.mods[caster.ability]);
+  const prof = withSign(derived.prof);
+  const cells = [
+    {
+      label: "Aptitud",
+      value: caster.ability,
+      sub: abilityName,
+      help: `Tu aptitud mágica es ${abilityName}: su modificador (${mod}) alimenta la CD y el ataque de tus conjuros.`,
+    },
+    {
+      label: "CD",
+      value: caster.dc,
+      sub: "salvación",
+      help: `Dificultad que deben superar las salvaciones contra tus conjuros: 8 + competencia (${prof}) + ${abilityName} (${mod}).`,
+    },
+    {
+      label: "Ataque",
+      value: withSign(caster.attack),
+      sub: "con conjuros",
+      help: `Bono de tus tiradas de ataque con conjuros: competencia (${prof}) + ${abilityName} (${mod}).`,
+    },
+  ];
+  return (
+    <div className="grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-ink-2 py-2.5 text-center">
+      {cells.map((c, i) => (
+        <div key={c.label} className="min-w-0 px-1">
+          <HelpTip text={c.help} block align={i === 0 ? "start" : "center"}>
+            <span className="block truncate font-display text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-gold-dim">
+              {c.label}
+            </span>
+            <span className="block font-display text-2xl leading-tight font-bold text-parch">{c.value}</span>
+            <span className="block truncate text-[0.68rem] leading-tight text-parch-dim">{c.sub}</span>
+          </HelpTip>
+        </div>
+      ))}
+    </div>
   );
 }

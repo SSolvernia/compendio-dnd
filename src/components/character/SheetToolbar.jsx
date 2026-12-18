@@ -7,8 +7,12 @@ import { createCharacter } from "@/lib/character/schema";
 import { useAccount } from "@/lib/auth/hooks";
 import { saveSheetRequest } from "@/lib/api-client";
 
-const BTN =
-  "inline-flex items-center gap-1.5 rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft disabled:cursor-wait disabled:opacity-60";
+// Shape only; the colours come from QUIET or LOUD so two tones never compete.
+const SHAPE =
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition sm:min-h-0";
+const QUIET = "border-line bg-ink-2 text-parch-dim hover:border-gold/50 hover:text-gold-soft disabled:opacity-60";
+const LOUD = "border-gold/60 bg-gold/15 font-semibold text-gold-soft hover:bg-gold/25";
+const BTN = `${SHAPE} ${QUIET}`;
 
 const TIME_FMT = new Intl.DateTimeFormat("es", { timeStyle: "short" });
 
@@ -46,16 +50,29 @@ function SaveToAccount({ character, sheetId, initialUpdatedAt, initialCharacter 
     setSaved({ character, updatedAt: result.data.updatedAt, at: new Date() });
   };
 
+  // One button whose label carries the state, so becoming dirty adds nothing and the
+  // toolbar never reflows: "Guardar cambios" → "Guardando…" → "✓ Guardado 18:04".
+  const label = pending
+    ? "Guardando…"
+    : !sheetId
+      ? "☁ Guardar en mi cuenta"
+      : dirty
+        ? "☁ Guardar cambios"
+        : saved.at
+          ? `✓ Guardado ${TIME_FMT.format(saved.at)}`
+          : "✓ Guardado";
+
   return (
-    <span className="inline-flex items-center gap-2">
-      <button onClick={onSave} disabled={pending || (sheetId && !dirty)} className={`${BTN} border-gold/40 text-gold-soft`}>
-        {pending ? "Guardando…" : sheetId ? "☁ Guardar cambios" : "☁ Guardar en mi cuenta"}
-      </button>
-      {sheetId && dirty && !pending ? <span className="text-xs text-gold-dim">Cambios sin guardar</span> : null}
-      {sheetId && !dirty && saved.at ? (
-        <span className="text-xs text-parch-dim">Guardado {TIME_FMT.format(saved.at)}</span>
-      ) : null}
-    </span>
+    <button
+      onClick={onSave}
+      disabled={pending || (sheetId && !dirty)}
+      aria-live="polite"
+      className={`${SHAPE} ${!sheetId || dirty || pending ? LOUD : QUIET} ${sheetId ? "col-span-2 sm:col-span-1" : ""} ${
+        pending ? "cursor-wait" : "disabled:cursor-default"
+      }`}
+    >
+      {label}
+    </button>
   );
 }
 
@@ -70,7 +87,8 @@ export default function SheetToolbar({ character, setCharacter, sheetId = null, 
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2 print:hidden">
+    // Phones: save on its own full-width row, the other two sharing the next one.
+    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center print:hidden">
       <SaveToAccount
         character={character}
         sheetId={sheetId}
@@ -82,7 +100,7 @@ export default function SheetToolbar({ character, setCharacter, sheetId = null, 
           ← Mis fichas
         </Link>
       ) : null}
-      <button onClick={onNew} className={`${BTN} ml-auto`}>
+      <button onClick={onNew} className={`${BTN} sm:ml-auto`}>
         ✦ Nueva
       </button>
     </div>

@@ -15,6 +15,8 @@ import {
 } from "@/lib/character/turn-tracker";
 import { Section, Label } from "@/components/character/ui";
 import RuleIcon from "./RuleIcon";
+import SpellSlots from "./SpellSlots";
+import { groupByLevel, LevelHeading } from "./TurnParts";
 
 // Metres with a decimal comma ("4,5").
 const metres = (n) => String(Math.round(n * 100) / 100).replace(".", ",");
@@ -24,7 +26,8 @@ const STEP = 1.5;
 // "Mi turno": mark what you have already done this turn. Marking an action blocks the
 // other actions (same for the bonus action and the reaction) until you tap it again to
 // undo it, or start a new turn. The state lives in TurnPlanner, never in the sheet.
-export default function TurnTracker({ turn, state, setState }) {
+// Spell slots sit at the bottom: they last the whole fight, so "Nuevo turno" leaves them alone.
+export default function TurnTracker({ turn, state, setState, caster, spells, update }) {
   const options = useMemo(() => trackerOptions(turn), [turn]);
   const cap = movementCap(state, turn.speed.total);
   const surge = surgeActive(state);
@@ -83,6 +86,8 @@ export default function TurnTracker({ turn, state, setState }) {
           <FreeChecks options={options.free} state={state} onToggle={(o) => setState((s) => toggleFree(s, o))} />
         ) : null}
       </div>
+
+      <SpellSlots caster={caster} spells={spells} update={update} />
     </div>
   );
 }
@@ -250,7 +255,14 @@ function PickSlot({ title, slot, options, note, state, onPick, onAttacks, attack
               Ya gastaste un espacio de conjuro este turno: aquí solo te quedan trucos.
             </p>
           ) : null}
-          <ul className="mt-1.5 flex flex-wrap gap-1.5">{spells.map(button)}</ul>
+          <div className="mt-1.5 space-y-2.5">
+            {groupByLevel(spells, (o) => o.spellLevel).map((group) => (
+              <div key={group.level}>
+                <LevelHeading level={group.level} />
+                <ul className="flex flex-wrap gap-1.5">{group.items.map(button)}</ul>
+              </div>
+            ))}
+          </div>
         </div>
       ) : null}
     </Section>
@@ -302,7 +314,6 @@ function OptionButton({ option, picked, blocked, onClick }) {
           <>
             {check}
             {option.label}
-            <span className="text-xs text-parch-dim">{option.spellLevel ? `nv. ${option.spellLevel}` : "truco"}</span>
           </>
         ) : (
           <>

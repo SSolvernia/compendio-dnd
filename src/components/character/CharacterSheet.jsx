@@ -36,14 +36,14 @@ export default function CharacterSheet({ sheetId = null, initialUpdatedAt = null
 
   return (
     <div className="relative z-10 mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 sm:py-8">
-      <header className="mb-6 text-center print:hidden">
+      <header className="mb-4 text-center sm:mb-6 print:hidden">
         <p className="font-display text-[0.7rem] uppercase tracking-[0.35em] text-gold-dim">
           Dungeons &amp; Dragons · Reglas 2024
         </p>
-        <h1 className="mt-2 bg-gradient-to-b from-gold-soft to-gold-dim bg-clip-text font-display text-4xl font-bold tracking-wide text-transparent sm:text-5xl">
+        <h1 className="mt-2 bg-gradient-to-b from-gold-soft to-gold-dim bg-clip-text font-display text-3xl font-bold tracking-wide text-transparent sm:text-5xl">
           Ficha de personaje
         </h1>
-        <p className="mx-auto mt-2 max-w-xl text-sm text-parch-dim">
+        <p className="mx-auto mt-2 hidden max-w-xl text-sm text-parch-dim sm:block">
           Edita los campos y todo se calcula solo: modificadores, CA, competencia,
           salvaciones, CD de conjuros y más.
         </p>
@@ -57,23 +57,25 @@ export default function CharacterSheet({ sheetId = null, initialUpdatedAt = null
         initialCharacter={initialCharacter}
       />
 
+      <SectionNav />
+
       <div className="mt-5 space-y-5">
         {/* Banda superior: identidad + combate (como la cabecera de la hoja oficial) */}
         <div className="grid items-start gap-5 xl:grid-cols-[2fr_3fr]">
-          <Identity {...props} className="xl:order-last" />
-          <CombatBar {...props} />
+          <Identity {...props} id="ficha-identidad" className="xl:order-last" />
+          <CombatBar {...props} id="ficha-combate" />
         </div>
 
         {/* Cuerpo: columna de características | contenido */}
         <div className="grid items-start gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
-          <AbilityColumn {...props} />
+          <AbilityColumn {...props} id="ficha-atributos" />
           <div className="min-w-0 space-y-5">
             <StatsRow {...props} />
             <div className="grid items-start gap-5 2xl:grid-cols-2">
-              <Features {...props} />
+              <Features {...props} id="ficha-rasgos" />
               <div className="min-w-0 space-y-5">
-                <Spells {...props} />
-                <Equipment {...props} />
+                <Spells {...props} id="ficha-conjuros" />
+                <Equipment {...props} id="ficha-equipo" />
               </div>
             </div>
           </div>
@@ -104,5 +106,40 @@ export default function CharacterSheet({ sheetId = null, initialUpdatedAt = null
         </p>
       </footer>
     </div>
+  );
+}
+
+const SECTIONS = [
+  ["ficha-identidad", "Identidad"],
+  ["ficha-combate", "Combate"],
+  ["ficha-atributos", "Atributos"],
+  ["ficha-rasgos", "Rasgos"],
+  ["ficha-conjuros", "Conjuros"],
+  ["ficha-equipo", "Equipo"],
+];
+
+// Phones and tablets: the sheet is one long column, so a pinned row of jump buttons
+// (same pattern as Combate). Buttons, not #links: no history entry per tap.
+function SectionNav() {
+  return (
+    <nav
+      aria-label="Secciones de la ficha"
+      className="sticky top-[var(--nav-h)] z-30 -mx-4 mt-4 border-y border-line/70 bg-ink/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden print:hidden"
+    >
+      {/* The right edge fades: more chips scroll in from there. */}
+      <ul className="flex gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none]">
+        {SECTIONS.map(([target, label]) => (
+          <li key={target} className="shrink-0 last:pr-6">
+            <button
+              type="button"
+              onClick={() => document.getElementById(target)?.scrollIntoView()}
+              className="flex min-h-9 items-center rounded-full border border-line bg-ink-2 px-2.5 font-display text-[0.68rem] font-semibold whitespace-nowrap text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
+            >
+              {label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

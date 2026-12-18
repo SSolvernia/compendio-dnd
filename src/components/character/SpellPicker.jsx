@@ -57,9 +57,9 @@ export default function SpellPicker({ character, derived, srd, setCharacter, onC
       <div
         data-closing={closingAttr}
         onAnimationEnd={onAnimationEnd}
-        className="overlay-panel relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
+        className="overlay-panel relative flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
       >
-        <div className="flex items-center gap-3 border-b border-line p-4">
+        <div className="flex shrink-0 items-center gap-3 border-b border-line p-4">
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-lg font-semibold text-parch">Añadir conjuros</h2>
             <p className="text-xs text-parch-dim">
@@ -70,23 +70,23 @@ export default function SpellPicker({ character, derived, srd, setCharacter, onC
             autoFocus
             onClick={requestClose}
             aria-label="Cerrar"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line text-parch-dim transition hover:border-gold/50 hover:text-gold-soft sm:h-9 sm:w-9"
           >
             ✕
           </button>
         </div>
 
-        <div className="border-b border-line p-3">
+        <div className="shrink-0 border-b border-line p-3">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar conjuro…"
-            className="w-full rounded-lg border border-line bg-ink-2 px-3 py-2 text-parch placeholder:text-parch-dim/60 outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/40"
+            className="w-full rounded-lg border border-line bg-ink-2 px-3 py-2 text-base text-parch placeholder:text-parch-dim/60 outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/40"
           />
         </div>
 
-        <div className="overflow-y-auto p-3">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
           {filtered.length === 0 ? (
             <p className="py-10 text-center text-sm text-parch-dim">Ningún conjuro coincide.</p>
           ) : (
@@ -126,6 +126,17 @@ export default function SpellPicker({ character, derived, srd, setCharacter, onC
               })}
             </ul>
           )}
+        </div>
+
+        {/* Phones: finish within thumb reach; the header can sit under the browser's bars. */}
+        <div className="shrink-0 border-t border-line px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:hidden">
+          <button
+            type="button"
+            onClick={requestClose}
+            className="flex min-h-11 w-full items-center justify-center rounded-lg border border-gold/50 bg-gold/10 text-sm font-semibold text-gold-soft transition hover:bg-gold/20"
+          >
+            Listo
+          </button>
         </div>
       </div>
     </div>,

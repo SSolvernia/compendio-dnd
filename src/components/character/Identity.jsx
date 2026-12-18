@@ -11,7 +11,7 @@ const ALIGNMENTS = [
   "Legal malvado", "Neutral malvado", "Caótico malvado",
 ];
 
-export default function Identity({ character, derived, srd, update, setCharacter, className = "" }) {
+export default function Identity({ character, derived, srd, update, setCharacter, className = "", id: sectionId }) {
   const id = character.identity;
   const charClass = srd.classes?.[id.classSlug] || null;
   const subclassUnlocked = derived.level >= SUBCLASS_LEVEL;
@@ -58,7 +58,7 @@ export default function Identity({ character, derived, srd, update, setCharacter
     );
 
   return (
-    <Section title="Identidad" className={className}>
+    <Section id={sectionId} title="Identidad" className={`scroll-mt-16 ${className}`}>
       <div className="grid grid-cols-2 gap-3">
         <TextField
           className="col-span-2"

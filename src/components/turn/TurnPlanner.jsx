@@ -19,10 +19,15 @@ import { emptyTurn, turnStarted } from "@/lib/character/turn-tracker";
 import { ActionList, AttackTable, SpellList } from "./TurnParts";
 import { BasicRuleGrid } from "./BasicRules";
 import TurnTracker from "./TurnTracker";
-import SpellSlots from "./SpellSlots";
+import { SpellSlotSummary } from "./SpellSlots";
 
-const BTN =
-  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-ink-2 px-3 py-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft disabled:cursor-wait disabled:opacity-60 sm:min-h-0";
+// Shape only; the colours come from QUIET or LOUD so two tones never compete
+// (Tailwind does not let the later class win when both set the same property).
+const SHAPE =
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition sm:min-h-0";
+const QUIET = "border-line bg-ink-2 text-parch-dim hover:border-gold/50 hover:text-gold-soft disabled:opacity-60";
+const LOUD = "border-gold/60 bg-gold/15 font-semibold text-gold-soft hover:bg-gold/25";
+const BTN = `${SHAPE} ${QUIET}`;
 
 // `text-base` on phones: iOS zooms the page when a focused control is under 16px.
 const SELECT =
@@ -127,7 +132,7 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
                   onClick={() => setEditing((v) => !v)}
                   aria-expanded={editing}
                   aria-controls="combate-ajustes"
-                  className={`${BTN} ${editing ? "border-gold/50 text-gold-soft" : ""}`}
+                  className={`${SHAPE} ${editing ? "border-gold/50 bg-ink-2 text-gold-soft" : QUIET}`}
                 >
                   {editing ? "Cerrar ajustes" : "Ajustes rápidos"}
                 </button>
@@ -137,8 +142,8 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
                 <button
                   onClick={onSave}
                   disabled={pending || !dirty}
-                  className={`${BTN.replace("disabled:cursor-wait", pending ? "disabled:cursor-wait" : "disabled:cursor-default")} col-span-2 sm:col-span-1 ${
-                    dirty ? "border-gold/60 bg-gold/15 font-semibold text-gold-soft" : ""
+                  className={`${SHAPE} ${dirty || pending ? LOUD : QUIET} col-span-2 sm:col-span-1 ${
+                    pending ? "cursor-wait" : "disabled:cursor-default"
                   }`}
                 >
                   {pending ? "Guardando…" : dirty ? "☁ Guardar cambios" : "✓ Guardado"}
@@ -177,8 +182,6 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
         </Section>
       ) : (
         <>
-          {/* Above the tabs: a resource for the whole fight, seen from either view. */}
-          <SpellSlots caster={derived.caster} spells={character.spells} update={update} />
           <ViewTabs view={view} onChange={setView} started={turnStarted(turnState)} />
           {/* Keyed by tab so the new panel fades in when switching. */}
           <div
@@ -189,9 +192,26 @@ export default function TurnPlanner({ sheets = [], sheet = null, extraSubclasses
             className="step-in"
           >
             {view === "turno" ? (
-              <TurnTracker turn={turn} state={turnState} setState={setTurnState} />
+              <TurnTracker
+                turn={turn}
+                state={turnState}
+                setState={setTurnState}
+                caster={derived.caster}
+                spells={character.spells}
+                update={update}
+              />
             ) : (
-              <TurnBody derived={derived} turn={turn} onSpell={setSelectedSpell} />
+              <TurnBody
+                derived={derived}
+                turn={turn}
+                onSpell={setSelectedSpell}
+                spellState={character.spells}
+                onTrackSlots={() => {
+                  setView("turno");
+                  // The click's render is committed by the next frame: then jump to the slots.
+                  requestAnimationFrame(() => document.getElementById("combate-espacios")?.scrollIntoView());
+                }}
+              />
             )}
           </div>
         </>
@@ -311,7 +331,7 @@ function QuickSettings({ character, derived, update, extraSubclasses }) {
   );
 }
 
-function TurnBody({ derived, turn, onSpell }) {
+function TurnBody({ derived, turn, onSpell, spellState, onTrackSlots }) {
   return (
     <div className="mt-5 space-y-5">
       {/* Quick numbers: one tight strip on phones, boxes from `sm` up */}
@@ -351,6 +371,8 @@ function TurnBody({ derived, turn, onSpell }) {
           sub={turn.caster ? `Ataque ${withSign(turn.caster.attack)}` : "Sin lanzamiento"}
         />
       </div>
+
+      <SpellSlotSummary caster={derived.caster} spells={spellState} onTrack={onTrackSlots} />
 
       {/* Jump buttons, pinned while scrolling the one-column layout */}
       <nav

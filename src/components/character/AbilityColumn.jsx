@@ -12,7 +12,7 @@ const GRADE_LABEL = { none: "Sin competencia", proficient: "Competente", expert:
 
 // Column matching the official 2024 sheet: proficiency bonus on top, one block per
 // ability with its saving throw and skills inside, equipment training at the bottom.
-export default function AbilityColumn({ character, derived, srd, update }) {
+export default function AbilityColumn({ character, derived, srd, update, id }) {
   const grades = character.proficiencies.skills;
   const charClass = srd.classes?.[character.identity.classSlug];
   const background = srd.backgrounds?.[character.identity.backgroundSlug];
@@ -28,7 +28,7 @@ export default function AbilityColumn({ character, derived, srd, update }) {
   };
 
   return (
-    <div className="space-y-3">
+    <div id={id} className="scroll-mt-16 space-y-3">
       {/* Bonificador por competencia (arriba, como la hoja oficial) */}
       <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-panel/60 px-4 py-3">
         <HelpTip
@@ -98,7 +98,11 @@ export default function AbilityColumn({ character, derived, srd, update }) {
 
       <p className="px-1 text-[0.65rem] text-parch-dim/70">
         Pulsa el círculo para alternar: ○ nada · ● competente · ★ experto. ✦ = habilidad
-        ofrecida por tu clase. Pasa el cursor por los nombres para ver qué hacen.
+        ofrecida por tu clase.
+        {derived.jackOfAllTrades ? (
+          <> ◐ = sin competencia, pero sumas {withSign(derived.jackOfAllTrades)} por Aprendiz de mucho (ya incluido).</>
+        ) : null}{" "}
+        Toca los nombres para ver qué hacen.
       </p>
     </div>
   );
@@ -121,9 +125,11 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
 
   return (
     <div className="rounded-xl border border-line bg-panel/60 p-3">
-      {/* Cabecera: nombre arriba; modificador grande y puntuación centrados (como la hoja oficial) */}
-      <Label className="block text-center">{SALVACION_LABEL[abi]}</Label>
-      <div className="mt-1 flex items-center justify-center gap-3">
+      {/* Cabecera: en móvil, una fila (nombre · modificador · puntuación) para ahorrar alto;
+          desde lg, nombre arriba y números centrados como la hoja oficial. */}
+      <div className="flex items-center gap-3 lg:flex-col lg:gap-1">
+      <Label className="min-w-0 flex-1 text-[0.7rem] lg:flex-none lg:text-center lg:text-[0.62rem]">{SALVACION_LABEL[abi]}</Label>
+      <div className="flex items-center justify-center gap-3">
         <span className="font-display text-3xl font-bold leading-tight text-gold-soft">
           {withSign(derived.mods[abi])}
         </span>
@@ -140,6 +146,7 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
           className="w-14 rounded-lg border border-line bg-ink-2 px-2 py-1 text-center font-display text-lg text-parch outline-none transition focus:border-gold/60 focus:ring-1 focus:ring-gold/40"
         />
       </div>
+      </div>
 
       {/* Salvación + habilidades de esta característica */}
       <ul className="mt-2 space-y-1 border-t border-line pt-2">
@@ -147,7 +154,7 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
           <button
             onClick={() => update(["proficiencies", "saves", abi], !saveProficient)}
             aria-label={`Competencia en salvación de ${SALVACION_LABEL[abi]}`}
-            className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border text-[0.6rem] transition ${
+            className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[0.7rem] transition sm:h-5 sm:w-5 sm:text-[0.6rem] ${
               saveProficient
                 ? "border-gold bg-gold text-ink"
                 : "border-line text-transparent hover:border-gold/40"
@@ -166,18 +173,21 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
           const bonus = derived.skills[s.slug];
           const isOffered = allOffered || offeredSet.has(s.label);
           const compBonus = gradeBonus(grade, derived.prof);
+          // Bard's "Aprendiz de mucho": half proficiency where you have none (see derive.js).
+          const jack = grade === "none" ? derived.jackOfAllTrades : 0;
           return (
             <li key={s.slug} className="flex items-center gap-2 rounded-lg bg-ink-2 px-2 py-1.5">
               <button
                 onClick={() => cycleSkill(s.slug)}
-                title={GRADE_LABEL[grade]}
-                className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border text-xs transition ${
+                title={jack ? "Sin competencia · Aprendiz de mucho (+½)" : GRADE_LABEL[grade]}
+                aria-label={`${s.label}: ${GRADE_LABEL[grade]}${jack ? ", con Aprendiz de mucho" : ""}`}
+                className={`grid h-7 w-7 shrink-0 place-items-center rounded-md border text-xs transition sm:h-5 sm:w-5 ${
                   grade === "none"
-                    ? "border-line text-parch-dim/60 hover:border-gold/40"
+                    ? `border-line hover:border-gold/40 ${jack ? "text-gold-dim" : "text-parch-dim/60"}`
                     : "border-gold/60 bg-gold/10 text-gold-soft"
                 }`}
               >
-                {GLYPH[grade]}
+                {jack ? "◐" : GLYPH[grade]}
               </button>
               <span className="min-w-0 flex-1 text-sm leading-tight text-parch">
                 <HelpTip
@@ -187,8 +197,8 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
                       <b className="text-parch">{s.label}</b> ({SALVACION_LABEL[abi]}). {s.description}
                       <span className="mt-1.5 block border-t border-line pt-1.5 text-gold-soft">
                         Bono: {withSign(derived.mods[abi])} ({abi})
-                        {compBonus ? ` ${withSign(compBonus)} (${GRADE_LABEL[grade].toLowerCase()})` : ""}{" "}
-                        = {withSign(bonus)}
+                        {compBonus ? ` ${withSign(compBonus)} (${GRADE_LABEL[grade].toLowerCase()})` : ""}
+                        {jack ? ` ${withSign(jack)} (Aprendiz de mucho)` : ""} = {withSign(bonus)}
                       </span>
                     </>
                   }

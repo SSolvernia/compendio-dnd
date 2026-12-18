@@ -34,6 +34,14 @@ export function gradeBonus(grade, prof) {
   return 0;
 }
 
+// Bard's "Aprendiz de mucho" (Jack of All Trades): half the proficiency bonus, rounded
+// down, on checks with a skill you are not proficient in. Only for grade "none": a
+// trained skill (and the legacy "half" grade) already uses the proficiency bonus.
+// Initiative is not included: it is a Dexterity check that uses no skill.
+export function untrainedSkillBonus(grade, prof, jackOfAllTrades = false) {
+  return jackOfAllTrades && (grade ?? "none") === "none" ? Math.floor(prof / 2) : 0;
+}
+
 // Number of die faces from "d8" or 8.
 export function dieFaces(hitDie) {
   if (typeof hitDie === "number") return hitDie;
@@ -41,14 +49,14 @@ export function dieFaces(hitDie) {
   return m ? Number(m[1]) : 8;
 }
 
-// Total skill bonus: ability mod + proficiency grade + extra.
-export function skillBonus(slug, abilities, proficiencies, level, extra = 0) {
+// Total skill bonus: ability mod + proficiency grade (or Jack of All Trades) + extra.
+export function skillBonus(slug, abilities, proficiencies, level, extra = 0, jackOfAllTrades = false) {
   const def = SKILLS.find((s) => s.slug === slug);
   if (!def) return 0;
   const mod = abilityModifier(abilities[def.ability]);
   const prof = proficiencyBonus(level);
   const grade = proficiencies?.skills?.[slug] ?? "none";
-  return mod + gradeBonus(grade, prof) + (Number(extra) || 0);
+  return mod + gradeBonus(grade, prof) + untrainedSkillBonus(grade, prof, jackOfAllTrades) + (Number(extra) || 0);
 }
 
 // Saving throw bonus: mod + (proficient ? prof : 0).
@@ -59,8 +67,8 @@ export function saveBonus(abi, abilities, proficiencies, level) {
 }
 
 // Passive Perception = 10 + Perception skill bonus.
-export function passivePerception(abilities, proficiencies, level, extra = 0) {
-  return 10 + skillBonus("percepcion", abilities, proficiencies, level, extra);
+export function passivePerception(abilities, proficiencies, level, extra = 0, jackOfAllTrades = false) {
+  return 10 + skillBonus("percepcion", abilities, proficiencies, level, extra, jackOfAllTrades);
 }
 
 // Initiative = DEX modifier + extra.

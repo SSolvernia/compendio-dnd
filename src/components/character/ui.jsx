@@ -110,11 +110,11 @@ export function StatBox({ label, value, sub, help, size = "md" }) {
   const box = (
     <div
       className={`flex h-full flex-col items-center justify-center rounded-xl border border-line bg-ink-2 px-2 text-center ${
-        lg ? "py-6" : "py-3"
+        lg ? "py-4 sm:py-6" : "py-3"
       }`}
     >
       <Label>{label}</Label>
-      <span className={`mt-1 font-display font-bold text-parch ${lg ? "text-5xl" : "text-2xl"}`}>
+      <span className={`mt-1 font-display font-bold text-parch ${lg ? "text-4xl sm:text-5xl" : "text-2xl"}`}>
         {value}
       </span>
       {sub ? <span className="text-[0.65rem] text-parch-dim">{sub}</span> : null}
@@ -142,7 +142,7 @@ export function HelpTip({ text, children, block = false, align = "center", class
         tabIndex={0}
         className={`${
           block
-            ? "block cursor-help outline-none"
+            ? "block h-full cursor-help outline-none"
             : "inline cursor-help underline decoration-dotted decoration-gold-dim/60 underline-offset-2 outline-none transition hover:text-gold-soft hover:decoration-gold/70 focus-visible:text-gold-soft"
         }`}
       >

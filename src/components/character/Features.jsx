@@ -67,7 +67,7 @@ function FeatureList({ features }) {
   );
 }
 
-export default function Features({ character, derived, srd, update }) {
+export default function Features({ character, derived, srd, update, id: sectionId }) {
   const id = character.identity;
   const charClass = srd.classes?.[id.classSlug] || null;
   const species = srd.species?.[id.speciesSlug] || null;
@@ -95,7 +95,7 @@ export default function Features({ character, derived, srd, update }) {
     update(["traits", "featSlugs"], chosenFeats.filter((x) => x !== slug));
 
   return (
-    <Section title="Rasgos y trasfondo">
+    <Section id={sectionId} title="Rasgos y trasfondo" className="scroll-mt-16">
       {/* Rasgos de clase */}
       <div>
         <Label>

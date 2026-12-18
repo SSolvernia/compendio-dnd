@@ -74,22 +74,22 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
       <div
         data-closing={closingAttr}
         onAnimationEnd={onAnimationEnd}
-        className="overlay-panel relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
+        className="overlay-panel relative flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-gold/30 bg-panel shadow-[0_-10px_60px_rgba(0,0,0,0.7)] sm:rounded-2xl"
         style={{ boxShadow: `0 0 0 1px ${color}22, 0 24px 70px rgba(0,0,0,0.7)` }}
       >
         {/* franja de color de escuela */}
-        <div className="h-1 w-full" style={{ background: color }} />
+        <div className="h-1 w-full shrink-0" style={{ background: color }} />
 
         {/* Encabezado */}
-        <div className="flex items-start gap-4 border-b border-line p-5 sm:p-6">
+        <div className="flex shrink-0 items-start gap-3 border-b border-line p-4 sm:gap-4 sm:p-6">
           <span
-            className="grid h-14 w-14 shrink-0 place-items-center rounded-xl font-display text-2xl font-semibold"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl font-display text-xl font-semibold sm:h-14 sm:w-14 sm:text-2xl"
             style={{ color, background: `${color}1a`, border: `1px solid ${color}55` }}
           >
             {spell.nivel === 0 ? "T" : spell.nivel}
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-2xl font-semibold leading-tight text-parch">
+            <h2 className="font-display text-xl font-semibold leading-tight text-parch sm:text-2xl">
               {spell.nombre}
             </h2>
             <p className="mt-1 text-sm">
@@ -102,7 +102,7 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
             autoFocus
             onClick={requestClose}
             aria-label="Cerrar"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line text-parch-dim transition hover:border-gold/50 hover:text-gold-soft sm:h-9 sm:w-9"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 6 6 18M6 6l12 12" />
@@ -111,7 +111,7 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
         </div>
 
         {/* Cuerpo desplazable */}
-        <div className="overflow-y-auto p-5 sm:p-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {/* Toggle de unidades */}
           <div className="mb-4 flex items-center justify-end gap-2 text-xs">
             <span className="text-parch-dim">Unidades</span>
@@ -236,6 +236,21 @@ export default function SpellDetail({ spell, onClose, unidad, setUnidad }) {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Phones: a second close within thumb reach. Browser bars and tabs can cover
+            the top of a bottom sheet, so the header's ✕ is not enough on its own. */}
+        <div className="shrink-0 border-t border-line px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:hidden">
+          <button
+            type="button"
+            onClick={requestClose}
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-line bg-ink-2 text-sm text-parch-dim transition hover:border-gold/50 hover:text-gold-soft"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+            Cerrar
+          </button>
         </div>
       </div>
     </div>,

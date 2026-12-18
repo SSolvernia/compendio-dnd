@@ -28,8 +28,13 @@ export function deriveCharacter(character, srd = {}) {
     ABILITIES.map((a) => [a, C.saveBonus(a, abilities, proficiencies, level)])
   );
 
+  // Bard 2+ "Aprendiz de mucho": read from the class data, never stored in the sheet.
+  const jackOfAllTrades = (charClass?.rasgosPorNivel || []).some(
+    (f) => f.slug === "aprendiz-de-mucho" && f.nivel <= level
+  );
+
   const skills = Object.fromEntries(
-    SKILLS.map((s) => [s.slug, C.skillBonus(s.slug, abilities, proficiencies, level)])
+    SKILLS.map((s) => [s.slug, C.skillBonus(s.slug, abilities, proficiencies, level, 0, jackOfAllTrades)])
   );
 
   const ac = C.calculateAC(
@@ -77,7 +82,9 @@ export function deriveCharacter(character, srd = {}) {
     ac,
     maxHP,
     initiative: C.initiative(abilities, character.combat?.initiativeBonus || 0),
-    passivePerception: C.passivePerception(abilities, proficiencies, level),
+    passivePerception: C.passivePerception(abilities, proficiencies, level, 0, jackOfAllTrades),
+    // Half proficiency on untrained skills (0 when the class lacks the feature).
+    jackOfAllTrades: jackOfAllTrades ? Math.floor(prof / 2) : 0,
     carryingCapacity: C.carryingCapacity(abilities),
     speed: lineage?.velocidad ?? species?.velocidad ?? BASE_SPEED,
     lineage,
