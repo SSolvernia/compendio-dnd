@@ -4,6 +4,7 @@
 import * as C from "./calculations.js";
 import { ABILITIES, SKILLS, BASE_SPEED } from "./constants.js";
 import { maxNivelConjuro } from "@/lib/dnd";
+import { effectiveSkillGrades, manualSkillPicks, skillSources } from "./skill-proficiencies.js";
 
 // character: see schema.js. srd: { classes, species, backgrounds, feats, tools, equipment }.
 export function deriveCharacter(character, srd = {}) {
@@ -33,8 +34,20 @@ export function deriveCharacter(character, srd = {}) {
     (f) => f.slug === "aprendiz-de-mucho" && f.nivel <= level
   );
 
+  // Skill proficiencies: the background's apply on their own (derived, never stored);
+  // class, species and feat choices are the grades the player marked.
+  const background = srd.backgrounds?.[character.identity.backgroundSlug] || null;
+  const sources = skillSources({
+    charClass,
+    background,
+    species,
+    featSlugs: character.traits?.featSlugs || [],
+  });
+  const skillGrades = effectiveSkillGrades(proficiencies?.skills, sources.granted);
+  const effective = { ...proficiencies, skills: skillGrades };
+
   const skills = Object.fromEntries(
-    SKILLS.map((s) => [s.slug, C.skillBonus(s.slug, abilities, proficiencies, level, 0, jackOfAllTrades)])
+    SKILLS.map((s) => [s.slug, C.skillBonus(s.slug, abilities, effective, level, 0, jackOfAllTrades)])
   );
 
   const ac = C.calculateAC(
@@ -82,7 +95,10 @@ export function deriveCharacter(character, srd = {}) {
     ac,
     maxHP,
     initiative: C.initiative(abilities, character.combat?.initiativeBonus || 0),
-    passivePerception: C.passivePerception(abilities, proficiencies, level, 0, jackOfAllTrades),
+    passivePerception: C.passivePerception(abilities, effective, level, 0, jackOfAllTrades),
+    skillGrades,
+    skillSources: sources,
+    manualSkills: manualSkillPicks(proficiencies?.skills, sources.granted),
     // Half proficiency on untrained skills (0 when the class lacks the feature).
     jackOfAllTrades: jackOfAllTrades ? Math.floor(prof / 2) : 0,
     carryingCapacity: C.carryingCapacity(abilities),

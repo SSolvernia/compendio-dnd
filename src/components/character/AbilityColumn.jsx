@@ -22,9 +22,13 @@ export default function AbilityColumn({ character, derived, srd, update, id }) {
   const allOffered = offered.includes("Cualquiera");
   const offeredSet = new Set(offered);
 
+  const granted = derived.skillSources.granted;
+  // A skill your background grants is always proficient: its toggle only adds or
+  // removes expertise on top (stored "expert" ↔ none).
   const cycleSkill = (slug) => {
     const current = grades[slug] ?? "none";
-    update(["proficiencies", "skills", slug], CYCLE[current]);
+    const next = granted[slug] ? (current === "expert" ? "none" : "expert") : CYCLE[current];
+    update(["proficiencies", "skills", slug], next);
   };
 
   return (
@@ -42,6 +46,8 @@ export default function AbilityColumn({ character, derived, srd, update, id }) {
         </span>
       </div>
 
+      <SkillSourcesSummary derived={derived} />
+
       {/* Un bloque por característica */}
       {ABILITIES.map((abi) => (
         <AbilityBlock
@@ -50,7 +56,8 @@ export default function AbilityColumn({ character, derived, srd, update, id }) {
           character={character}
           derived={derived}
           update={update}
-          grades={grades}
+          grades={derived.skillGrades}
+          granted={granted}
           cycleSkill={cycleSkill}
           allOffered={allOffered}
           offeredSet={offeredSet}
@@ -98,7 +105,8 @@ export default function AbilityColumn({ character, derived, srd, update, id }) {
 
       <p className="px-1 text-[0.65rem] text-parch-dim/70">
         Pulsa el círculo para alternar: ○ nada · ● competente · ★ experto. ✦ = habilidad
-        ofrecida por tu clase.
+        ofrecida por tu clase. «Trasfondo» = competencia automática de tu trasfondo (el círculo
+        solo añade o quita pericia).
         {derived.jackOfAllTrades ? (
           <> ◐ = sin competencia, pero sumas {withSign(derived.jackOfAllTrades)} por Aprendiz de mucho (ya incluido).</>
         ) : null}{" "}
@@ -108,7 +116,7 @@ export default function AbilityColumn({ character, derived, srd, update, id }) {
   );
 }
 
-function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, allOffered, offeredSet }) {
+function AbilityBlock({ abi, character, derived, update, grades, granted, cycleSkill, allOffered, offeredSet }) {
   const skills = SKILLS.filter((s) => s.ability === abi);
   const saveProficient = !!character.proficiencies.saves[abi];
 
@@ -173,14 +181,21 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
           const bonus = derived.skills[s.slug];
           const isOffered = allOffered || offeredSet.has(s.label);
           const compBonus = gradeBonus(grade, derived.prof);
+          const grantedBy = granted[s.slug];
           // Bard's "Aprendiz de mucho": half proficiency where you have none (see derive.js).
           const jack = grade === "none" ? derived.jackOfAllTrades : 0;
           return (
             <li key={s.slug} className="flex items-center gap-2 rounded-lg bg-ink-2 px-2 py-1.5">
               <button
                 onClick={() => cycleSkill(s.slug)}
-                title={jack ? "Sin competencia · Aprendiz de mucho (+½)" : GRADE_LABEL[grade]}
-                aria-label={`${s.label}: ${GRADE_LABEL[grade]}${jack ? ", con Aprendiz de mucho" : ""}`}
+                title={
+                  grantedBy
+                    ? `${GRADE_LABEL[grade]} · competencia de ${grantedBy.join(", ")}${grade === "expert" ? "" : ". Toca para añadir pericia"}`
+                    : jack
+                      ? "Sin competencia · Aprendiz de mucho (+½)"
+                      : GRADE_LABEL[grade]
+                }
+                aria-label={`${s.label}: ${GRADE_LABEL[grade]}${grantedBy ? `, por ${grantedBy.join(", ")}` : ""}${jack ? ", con Aprendiz de mucho" : ""}`}
                 className={`grid h-7 w-7 shrink-0 place-items-center rounded-md border text-xs transition sm:h-5 sm:w-5 ${
                   grade === "none"
                     ? `border-line hover:border-gold/40 ${jack ? "text-gold-dim" : "text-parch-dim/60"}`
@@ -197,7 +212,9 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
                       <b className="text-parch">{s.label}</b> ({SALVACION_LABEL[abi]}). {s.description}
                       <span className="mt-1.5 block border-t border-line pt-1.5 text-gold-soft">
                         Bono: {withSign(derived.mods[abi])} ({abi})
-                        {compBonus ? ` ${withSign(compBonus)} (${GRADE_LABEL[grade].toLowerCase()})` : ""}
+                        {compBonus
+                          ? ` ${withSign(compBonus)} (${GRADE_LABEL[grade].toLowerCase()}${grantedBy && grade !== "expert" ? `: ${grantedBy.join(", ")}` : ""})`
+                          : ""}
                         {jack ? ` ${withSign(jack)} (Aprendiz de mucho)` : ""} = {withSign(bonus)}
                       </span>
                     </>
@@ -205,7 +222,14 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
                 >
                   {s.label}
                 </HelpTip>
-                {isOffered ? (
+                {grantedBy ? (
+                  <span
+                    title={grantedBy.join(", ")}
+                    className="ml-1.5 rounded border border-gold/40 bg-gold/10 px-1 align-[0.1em] font-display text-[0.55rem] font-semibold uppercase tracking-[0.08em] text-gold-soft"
+                  >
+                    Trasfondo
+                  </span>
+                ) : isOffered ? (
                   <span title="Habilidad ofrecida por tu clase" className="ml-1 text-gold-dim">
                     ✦
                   </span>
@@ -216,6 +240,67 @@ function AbilityBlock({ abi, character, derived, update, grades, cycleSkill, all
           );
         })}
       </ul>
+    </div>
+  );
+}
+
+const SKILL_LABEL = Object.fromEntries(SKILLS.map((s) => [s.slug, s.label]));
+
+// Where your skill proficiencies come from: the automatic ones (background) and the
+// choices still made by hand (class list, species trait, Habilidoso), with a count of
+// the skills you marked so you can tell whether any is missing.
+function SkillSourcesSummary({ derived }) {
+  const { granted, picks } = derived.skillSources;
+  const grantedList = Object.entries(granted);
+  if (!grantedList.length && !picks.length) return null;
+
+  const bySource = {};
+  for (const [slug, sources] of grantedList) for (const src of sources) (bySource[src] ||= []).push(SKILL_LABEL[slug]);
+  const required = picks.filter((p) => !p.orTools).reduce((n, p) => n + p.count, 0);
+  const optional = picks.filter((p) => p.orTools).reduce((n, p) => n + p.count, 0);
+  const marked = derived.manualSkills.length;
+  const missing = Math.max(0, required - marked);
+  const extra = Math.max(0, marked - required - optional);
+
+  return (
+    <div className="rounded-xl border border-line bg-panel/60 px-4 py-3 text-sm">
+      <Label>Competencias en habilidades</Label>
+      <ul className="mt-2 space-y-1.5">
+        {Object.entries(bySource).map(([source, labels]) => (
+          <li key={source} className="flex items-start gap-2">
+            <span aria-hidden="true" className="mt-0.5 text-gold-soft">✓</span>
+            <span className="min-w-0 text-parch-dim">
+              <span className="text-parch">{source}:</span> {labels.join(", ")}{" "}
+              <span className="text-xs text-gold-dim">(automáticas)</span>
+            </span>
+          </li>
+        ))}
+        {picks.map((p, i) => (
+          <li key={`${p.source}-${i}`} className="flex items-start gap-2">
+            <span aria-hidden="true" className="mt-0.5 text-parch-dim">✎</span>
+            <span className="min-w-0 text-parch-dim">
+              <span className="text-parch">{p.source}:</span>{" "}
+              {p.orTools ? `hasta ${p.count} habilidades o herramientas` : `elige ${p.count}`}
+              {p.options ? ` entre ${p.options.map((o) => SKILL_LABEL[o]).join(", ")}` : p.orTools ? "" : " (cualquiera)"}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {picks.length ? (
+        <p
+          className={`mt-2.5 rounded-lg border px-2.5 py-1.5 text-xs ${
+            missing || extra ? "border-amber-400/40 bg-amber-400/10 text-amber-200" : "border-gold/30 bg-gold/10 text-gold-soft"
+          }`}
+        >
+          Marcadas a mano: <span className="font-semibold">{marked}</span> de {required}
+          {optional ? ` (+ hasta ${optional} de Habilidoso)` : ""}.{" "}
+          {missing
+            ? `Te ${missing === 1 ? "falta 1" : `faltan ${missing}`}: márcalas con el círculo.`
+            : extra
+              ? `Hay ${extra} de más: revisa cuáles te corresponden.`
+              : "Todo cuadra."}
+        </p>
+      ) : null}
     </div>
   );
 }
