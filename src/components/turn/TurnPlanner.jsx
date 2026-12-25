@@ -283,8 +283,9 @@ function QuickSettings({ character, derived, update, extraSubclasses }) {
     ...(charClass?.subclases || []).map((s) => ({ value: s.slug, label: s.nombre, group: "SRD" })),
     ...extraSubclasses
       .filter((s) => s.claseSlug === id.classSlug)
-      .map((s) => ({ value: s.slug, label: s.nombre, group: "Manual del jugador 2024" })),
+      .map((s) => ({ value: s.slug, label: s.nombre, group: s.fuente || "Manual del jugador 2024" })),
   ];
+  const groups = [...new Set(subclassOptions.map((o) => o.group))];
   const knownSubclass = subclassOptions.some((o) => o.value === id.subclassSlug);
 
   return (
@@ -300,7 +301,7 @@ function QuickSettings({ character, derived, update, extraSubclasses }) {
               className={`${SELECT} w-full`}
             >
               <option value="">Elige subclase</option>
-              {["SRD", "Manual del jugador 2024"].map((group) => (
+              {groups.map((group) => (
                 <optgroup key={group} label={group}>
                   {subclassOptions
                     .filter((o) => o.group === group)

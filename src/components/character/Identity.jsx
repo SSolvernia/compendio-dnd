@@ -16,15 +16,15 @@ export default function Identity({ character, derived, srd, update, setCharacter
   const charClass = srd.classes?.[id.classSlug] || null;
   const subclassUnlocked = derived.level >= SUBCLASS_LEVEL;
   const species = srd.species?.[id.speciesSlug] || null;
-  // SRD subclasses plus, when signed in, the PHB 2024 ones of this class.
+  // SRD subclasses plus, when signed in, the private (non-SRD) ones of this class.
   const subclasses = useSubclassOptions(charClass);
   const subclassOptions = subclasses.map((s) => ({
     value: s.slug,
-    label: s.phb ? `${s.nombre} · PHB 2024` : s.nombre,
+    label: s.phb ? `${s.nombre} · ${s.fuente}` : s.nombre,
   }));
   // A saved PHB subclass stays visible while the list loads (or when signed out).
   if (id.subclassSlug && !subclassOptions.some((o) => o.value === id.subclassSlug)) {
-    subclassOptions.push({ value: id.subclassSlug, label: "Subclase del PHB 2024 (inicia sesión)" });
+    subclassOptions.push({ value: id.subclassSlug, label: "Subclase de otro libro (inicia sesión)" });
   }
 
   const opts = (list) => (list || []).map((x) => ({ value: x.slug, label: x.nombre }));

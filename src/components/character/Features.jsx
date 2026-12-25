@@ -113,7 +113,7 @@ export default function Features({ character, derived, srd, update, id: sectionI
       {/* Subclase (solo desde el nivel de desbloqueo) */}
       {charClass && subclassUnlocked ? (
         <div className="mt-4">
-          <Label>Subclase{subclass ? ` · ${subclass.nombre}${subclass.phb ? " (PHB 2024)" : ""}` : ""}</Label>
+          <Label>Subclase{subclass ? ` · ${subclass.nombre}${subclass.phb ? ` (${subclass.fuente})` : ""}` : ""}</Label>
           {subclass ? (
             <>
               {subclass.descripcion ? (

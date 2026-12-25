@@ -60,6 +60,8 @@ const normalizeSubclasses = (data) =>
       descripcion: s.descripcion || "",
       rasgos: (s.rasgos || []).map((r) => ({ ...r, descripcion: r.descripcion || r.resumen || "" })),
       phb: true,
+      // Book it comes from; most private subclasses are PHB 2024 (no `fuente` field).
+      fuente: s.fuente || "PHB 2024",
     }))
   );
 
